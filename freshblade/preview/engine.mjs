@@ -110,9 +110,10 @@ export function createSite({ Liquid, Tokenizer, files, content, base }) {
     const items = lines.map((l, index) => { const v = product.variants.find((x) => x.id === l.id); return { index, quantity: l.quantity, product, variant: v, title: v.title, url: v.url, image: v.featured_image, original_line_price: v.price * l.quantity, final_line_price: v.price * l.quantity, line_level_discount_allocations: [], url_to_remove: '#' }; });
     return { items, item_count: items.reduce((a, b) => a + b.quantity, 0), total_price: items.reduce((a, b) => a + b.final_line_price, 0), cart_level_discount_applications: [], currency: { iso_code: 'EUR' } };
   };
+  const searchFor = (q) => { const hit = q && `${product.title} ${product.variants.map((v) => v.title)}`.toLowerCase().includes(q.toLowerCase()); return { performed: !!q, terms: q || '', results: hit ? [product] : [], results_count: hit ? 1 : 0 }; };
   const globalsFor = (route, lines) => ({
     settings, shop, routes, linklists, product: route.type === 'product' ? product : undefined, collection: route.type === 'collection' ? collection : undefined,
-    page: route.page, cart: cartObject(lines), search: { performed: false, terms: '' }, collections: [collection],
+    page: route.page, cart: cartObject(lines), search: searchFor(route.q), collections: [collection],
     page_title: route.title, page_description: '', canonical_url: '', request: { page_type: route.type, locale: { iso_code: 'nl' }, design_mode: false }, template: { name: route.type },
   });
   const routeOf = (path) => {
@@ -121,7 +122,7 @@ export function createSite({ Liquid, Tokenizer, files, content, base }) {
     if (clean.startsWith('/products/')) return { type: 'product', template: 'product', title: product.title, variant: new URLSearchParams(query).get('variant') };
     if (clean.startsWith('/collections')) return { type: 'collection', template: 'collection', title: collection.title };
     if (clean === '/cart') return { type: 'cart', template: 'cart', title: 'Winkelwagen' };
-    if (clean === '/search') return { type: 'search', template: 'search', title: 'Zoeken' };
+    if (clean === '/search') return { type: 'search', template: 'search', title: 'Zoeken', q: new URLSearchParams(query).get('q') };
     if (clean.startsWith('/policies/')) return { type: 'page', template: 'page', title: 'Beleid', page: { title: clean.includes('privacy') ? 'Privacybeleid' : 'Algemene voorwaarden', content: '<p>Deze tekst komt straks uit Shopify, bij Instellingen en dan Beleid.</p>' } };
     const pg = pages[clean.replace('/pages/', '')];
     if (pg) return { type: 'page', template: pg.template_suffix ? `page.${pg.template_suffix}` : 'page', title: pg.title, page: pg };

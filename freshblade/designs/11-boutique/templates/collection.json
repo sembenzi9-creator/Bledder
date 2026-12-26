@@ -67,10 +67,63 @@
       "settings": {
         "heading": "Veelgestelde vragen"
       }
+    },
+    "duo": {
+      "type": "duo",
+      "settings": {
+        "product": "toi-et-moi-armband",
+        "heading": "Stel jullie set samen",
+        "text": "<p>Kies een maand voor jou en een voor haar. Je moeder, je zus, je dochter of je beste vriendin.</p>",
+        "label_second": "Toi",
+        "label_first": "Moi",
+        "second_month": 12
+      }
+    },
+    "steps": {
+      "type": "steps",
+      "settings": {
+        "heading": "Zo werkt het",
+        "product": "toi-et-moi-armband",
+        "days_min": 8,
+        "days_max": 18
+      },
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Kies je maand",
+            "text": "Elke maand heeft twee eigen kleuren.",
+            "visual": "stones"
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Wij sturen hem op",
+            "text": "Gratis in Nederland. Je krijgt een e-mail zodra hij onderweg is.",
+            "visual": "timeline"
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Maak hem passend",
+            "text": "Met de extra ogen bij de sluiting draag je hem strakker of losser.",
+            "visual": "clasp"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ]
     }
   },
   "order": [
     "main",
+    "duo",
+    "steps",
     "faq"
   ]
 }

@@ -31,3 +31,6 @@ Dit ontwerp volgt de opbouw van de grote sieradenwinkels: maanden in tabs, hoge 
 
 - **Set van twee**: de klant kiest twee maanden en krijgt twee losse regels in de winkelwagen. Er zit geen korting op. Aan of uit te zetten in de sectie Product.
 - **Beoordelingen**: de sectie blijft verborgen tot er echte beoordelingen van klanten in staan.
+- **Zoekbalk**: schuift van boven in beeld en toont tijdens het typen de maanden die bij een maand of kleur passen. Vindt hij niets, dan zoekt hij in de hele winkel.
+- **Snelheid**: winkelwagen, zoekbalk, menu en vragen openen langzaam. De tijd staat in de thema-editor bij Header (standaard 1000 ms, hoger is langzamer).
+- **Valentijnsblok**: verdwijnt vanzelf na 26 januari 2027. De datum staat in de sectie Cadeau.

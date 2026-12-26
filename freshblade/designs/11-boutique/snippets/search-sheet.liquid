@@ -1,0 +1,34 @@
+{%- comment -%} Zoekbalk die van boven naar beneden schuift. Gebruik: render 'search-sheet', product: product {%- endcomment -%}
+<dialog class="sheet" id="SearchSheet" aria-label="{{ 'search.title' | t }}">
+  <month-search data-none="{{ 'search.none' | t: terms: '%q%' | escape }}" data-one="{{ 'search.found' | t: count: 1 | escape }}" data-many="{{ 'search.found' | t: count: 99 | escape }}" data-all="{{ 'search.all' | t | escape }}">
+    <form class="sheet__bar" action="{{ routes.search_url }}" method="get" role="search">
+      {%- render 'icon', name: 'search' -%}
+      <input type="search" id="sheet-q" name="q" placeholder="{{ 'search.hint' | t }}" aria-label="{{ 'search.hint' | t }}" autocomplete="off" enterkeyhint="search" autofocus>
+      <button class="iconbtn" type="button" data-close aria-label="{{ 'accessibility.close' | t }}">{%- render 'icon', name: 'close' -%}</button>
+    </form>
+    {%- if product != blank -%}
+      {%- capture map -%}{%- render 'month-map', product: product -%}{%- endcapture -%}
+      {%- assign months = map | strip | split: ',' -%}
+      {%- if months.first != 'geen' -%}
+        <div class="sheet__results">
+          <p role="status" data-status>{{ 'search.all' | t }}</p>
+          <ul role="list">
+            {%- for n in (1..12) -%}
+              {%- assign month = n | append: '' -%}
+              {%- for variant in product.variants -%}
+                {%- if months[forloop.index0] == month -%}
+                  {%- assign name_key = 'months.m' | append: month -%}
+                  {%- assign short_key = 'months.short.m' | append: month -%}
+                  {%- assign colour_key = 'month_' | append: month | append: '_name' -%}
+                  <li data-words="{{ name_key | t }} {{ short_key | t }}{% if month == '3' %} mrt{% endif %} {{ settings[colour_key] | escape }} {{ product.title | escape }}">
+                    <a href="{{ variant.url }}" data-month="{{ month }}"><span class="sheet__stone">{%- render 'stone', month: month, lazy: true -%}</span><strong>{{ name_key | t }}</strong><span>{{ settings[colour_key] }}</span></a>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </month-search>
+</dialog>

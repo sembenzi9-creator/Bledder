@@ -1,0 +1,38 @@
+{%- liquid
+  assign show = true
+  if section.settings.hide_after != blank and request.design_mode != true
+    assign now = 'now' | date: '%Y%m%d' | plus: 0
+    assign end = section.settings.hide_after | date: '%Y%m%d' | plus: 0
+    if now > end
+      assign show = false
+    endif
+  endif
+  assign product = section.settings.product
+  assign month = section.settings.month | append: ''
+  capture map
+    render 'month-map', product: product
+  endcapture
+  assign months = map | strip | split: ','
+-%}
+{%- if show -%}
+  <section class="gift" data-month="{{ month }}">
+    <div class="gift__text">
+      <h2>{{ section.settings.heading | escape }}</h2>
+      <div class="rte">{{ section.settings.text }}</div>
+      {%- if section.settings.button != blank -%}<a class="button" href="{{ section.settings.link }}">{{ section.settings.button | escape }}</a>{%- endif -%}
+    </div>
+    <div class="gift__media">
+      {%- for variant in product.variants -%}
+        {%- if months[forloop.index0] == month -%}{%- render 'variant-image', product: product, variant: variant, sizes: '(min-width: 900px) 70vw, 160vw', lazy: true -%}{%- endif -%}
+      {%- endfor -%}
+    </div>
+  </section>
+{%- endif -%}
+{% schema %}
+{ "name": "Cadeau", "settings": [
+  { "type": "product", "id": "product", "label": "Product" }, { "type": "range", "id": "month", "label": "Maand op de foto", "min": 1, "max": 12, "step": 1, "default": 10 },
+  { "type": "text", "id": "heading", "label": "Kop", "default": "Geef een maand cadeau" }, { "type": "richtext", "id": "text", "label": "Tekst" },
+  { "type": "text", "id": "button", "label": "Knop" }, { "type": "url", "id": "link", "label": "Link" },
+  { "type": "text", "id": "hide_after", "label": "Verberg na", "info": "Datum als 2027-01-26. Leeg laten toont dit blok altijd." } ],
+  "presets": [ { "name": "Cadeau" } ] }
+{% endschema %}

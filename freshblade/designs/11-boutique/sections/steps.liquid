@@ -1,0 +1,33 @@
+{%- assign product = section.settings.product -%}
+<section class="steps">
+  <h2>{{ section.settings.heading | escape }}</h2>
+  <ol role="list">
+    {%- for block in section.blocks -%}
+      <li {{ block.shopify_attributes }}>
+        <div class="steps__visual steps__visual--{{ block.settings.visual }}" aria-hidden="true">
+          {%- case block.settings.visual -%}
+            {%- when 'stones' -%}
+              {%- for n in (1..12) -%}{%- assign month = n | append: '' -%}{%- render 'stone', month: month, lazy: true -%}{%- endfor -%}
+            {%- when 'timeline' -%}
+              <div class="timeline" style="--from: {{ section.settings.days_min }}; --to: {{ section.settings.days_max }};">
+                <span class="timeline__bar"></span>
+                <span class="timeline__a">{{ 'steps.today' | t }}</span><span class="timeline__b">{{ 'steps.day' | t: day: section.settings.days_min }}</span><span class="timeline__c">{{ 'steps.day' | t: day: section.settings.days_max }}</span>
+              </div>
+            {%- when 'clasp' -%}
+              {%- if product != blank -%}{%- render 'variant-image', product: product, variant: product.selected_or_first_available_variant, sizes: '(min-width: 900px) 70vw, 200vw', lazy: true -%}{%- endif -%}
+          {%- endcase -%}
+        </div>
+        <h3><span>{{ forloop.index }}</span>{{ block.settings.title | escape }}</h3>
+        <p>{{ block.settings.text | escape }}</p>
+      </li>
+    {%- endfor -%}
+  </ol>
+</section>
+{% schema %}
+{ "name": "Zo werkt het", "settings": [
+  { "type": "text", "id": "heading", "label": "Kop", "default": "Zo werkt het" }, { "type": "product", "id": "product", "label": "Product" },
+  { "type": "range", "id": "days_min", "label": "Levertijd vanaf", "min": 1, "max": 30, "step": 1, "unit": "d", "default": 8 }, { "type": "range", "id": "days_max", "label": "Levertijd tot", "min": 2, "max": 40, "step": 1, "unit": "d", "default": 18 } ], "max_blocks": 3,
+  "blocks": [ { "type": "step", "name": "Stap", "settings": [ { "type": "text", "id": "title", "label": "Titel" }, { "type": "text", "id": "text", "label": "Tekst" },
+    { "type": "select", "id": "visual", "label": "Beeld", "default": "stones", "options": [ { "value": "stones", "label": "Twaalf stenen" }, { "value": "timeline", "label": "Levertijd" }, { "value": "clasp", "label": "Sluiting" } ] } ] } ],
+  "presets": [ { "name": "Zo werkt het" } ] }
+{% endschema %}

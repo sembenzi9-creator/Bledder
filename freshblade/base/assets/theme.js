@@ -99,6 +99,10 @@
       set('[data-colour]', (el) => { el.textContent = v.colour; });
       set('[data-price]', (el) => { if (two) el.textContent = money(v.cents + two.cents); else el.innerHTML = v.price; });
       set('[data-second-title]', (el) => { el.textContent = two ? two.title : ''; });
+      set('[data-second-colour]', (el) => { el.textContent = two ? two.colour : ''; });
+      set('[data-hang-second]', (el) => { if (two) showImage(el, two); });
+      set('[data-side="1"]', (el) => { el.dataset.month = v.month; });
+      set('[data-side="2"]', (el) => { if (two) el.dataset.month = two.month; });
       set('[data-product-link]', (el) => { el.href = `${el.href.split('?')[0]}?variant=${v.id}`; });
       set('[data-add]', (el) => { el.disabled = !available; });
       set('[data-add-label]', (el) => { el.textContent = available ? t.add : t.soon; });
@@ -208,7 +212,7 @@
     const qty = e.target.closest('[data-qty]');
     if (qty) { e.preventDefault(); changeLine(qty.dataset.line, qty.dataset.qty); return; }
     const open = e.target.closest('[data-open]');
-    if (open) { openDialog(open.dataset.open); return; }
+    if (open) { e.preventDefault(); openDialog(open.dataset.open); return; }
     const cart = e.target.closest('[data-cart-open]');
     if (cart && T().drawer && !document.querySelector('.cart')) { e.preventDefault(); openDialog('CartDrawer'); return; }
     const dialog = e.target.closest('dialog');

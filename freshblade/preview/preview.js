@@ -64,6 +64,7 @@ document.addEventListener('click', (e) => {
 document.addEventListener('submit', (e) => {
   if (e.defaultPrevented || e.target.closest('month-form')) return;
   e.preventDefault();
+  if (e.target.getAttribute('role') === 'search') { e.target.closest('dialog')?.close(); go(`/search?q=${encodeURIComponent(new FormData(e.target).get('q'))}`); return; }
   note(['contact', 'customer'].includes(e.target.dataset.form) ? 'Dit formulier werkt zodra de winkel op Shopify staat.' : 'Afrekenen werkt zodra de winkel op Shopify staat.');
 });
 addEventListener('message', (e) => { if (e.data?.freshblade === 'go') go(e.data.path); });

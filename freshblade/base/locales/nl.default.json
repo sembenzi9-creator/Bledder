@@ -84,7 +84,13 @@
       "one": "{{ count }} resultaat voor “{{ terms }}”",
       "other": "{{ count }} resultaten voor “{{ terms }}”"
     },
-    "none": "Niets gevonden voor “{{ terms }}”. Probeer een maand, zoals februari."
+    "none": "Niets gevonden voor “{{ terms }}”. Probeer een maand, zoals februari.",
+    "hint": "Zoek een maand of kleur",
+    "found": {
+      "one": "{{ count }} armband gevonden",
+      "other": "{{ count }} armbanden gevonden"
+    },
+    "all": "Alle maanden"
   },
   "not_found": {
     "title": "Deze pagina bestaat niet",
@@ -140,5 +146,9 @@
       "m11": "nov",
       "m12": "dec"
     }
+  },
+  "steps": {
+    "today": "Vandaag",
+    "day": "Dag {{ day }}"
   }
 }

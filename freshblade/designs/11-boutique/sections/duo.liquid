@@ -1,0 +1,62 @@
+{%- comment -%} Set van twee: twee armbanden die in elkaar haken, elk met een eigen maand. {%- endcomment -%}
+{%- liquid
+  assign product = section.settings.product
+  assign first = product.selected_or_first_available_variant
+  assign second = first
+  capture map
+    render 'month-map', product: product
+  endcapture
+  assign months = map | strip | split: ','
+  assign wanted = section.settings.second_month | append: ''
+  for variant in product.variants
+    if months[forloop.index0] == wanted
+      assign second = variant
+    endif
+  endfor
+  capture first_month
+    render 'month-number', value: first.option1
+  endcapture
+  assign first_month = first_month | strip
+  assign first_key = 'month_' | append: first_month | append: '_name'
+  assign second_key = 'month_' | append: wanted | append: '_name'
+  assign uid2 = section.id | append: '-2'
+-%}
+{%- if product != blank and months.first != 'geen' -%}
+  <section class="duo" id="set-van-twee">
+    <div class="duo__head"><h2>{{ section.settings.heading | escape }}</h2><div class="rte">{{ section.settings.text }}</div></div>
+    <month-form>
+      {%- form 'product', product, id: 'duo-form', novalidate: 'novalidate' -%}
+        <div class="duo__pair">
+          <div class="duo__rings">
+            <span class="duo__half" data-side="2" data-month="{{ wanted }}"></span><span class="duo__half" data-side="1" data-month="{{ first_month }}"></span>
+            <div class="ring ring--toi" data-hang-second>{%- render 'variant-image', product: product, variant: second, sizes: '(min-width: 1000px) 28vw, 60vw', lazy: true -%}</div>
+            <div class="ring ring--moi" data-hang>{%- render 'variant-image', product: product, variant: first, sizes: '(min-width: 1000px) 28vw, 60vw', lazy: true -%}</div>
+            <div class="ring ring--toi ring--link" data-hang-second aria-hidden="true">{%- render 'variant-image', product: product, variant: second, sizes: '(min-width: 1000px) 28vw, 60vw', lazy: true -%}</div>
+          </div>
+          <div class="duo__side duo__side--toi" data-second data-side="2" data-month="{{ wanted }}">
+            <h3>{{ section.settings.label_second | escape }}</h3>
+            <p aria-live="polite"><strong data-second-title>{%- render 'variant-name', variant: second -%}</strong> <span data-second-colour>{{ settings[second_key] }}</span></p>
+            {%- render 'variant-picker', product: product, current: second, uid: uid2, name: 'second' -%}
+          </div>
+          <div class="duo__side duo__side--moi" data-side="1" data-month="{{ first_month }}">
+            <h3>{{ section.settings.label_first | escape }}</h3>
+            <p aria-live="polite"><strong data-title>{%- render 'variant-name', variant: first -%}</strong> <span data-colour>{{ settings[first_key] }}</span></p>
+            {%- render 'variant-picker', product: product, current: first, uid: section.id -%}
+          </div>
+        </div>
+        <div class="duo__buy">
+          <p class="duo__price"><span>{{ 'product.two' | t }}</span> <strong class="price" data-price>{%- assign both = first.price | plus: second.price -%}{{ both | money }}</strong></p>
+          {%- render 'buy-button', variant: first -%}
+        </div>
+        <p class="form-error center" role="alert" data-error hidden></p>
+      {%- endform -%}
+      {%- render 'variant-data', product: product -%}
+    </month-form>
+  </section>
+{%- endif -%}
+{% schema %}
+{ "name": "Set van twee", "settings": [
+  { "type": "product", "id": "product", "label": "Product" }, { "type": "text", "id": "heading", "label": "Kop", "default": "Stel jullie set samen" }, { "type": "richtext", "id": "text", "label": "Tekst" },
+  { "type": "text", "id": "label_second", "label": "Naam links", "default": "Toi" }, { "type": "text", "id": "label_first", "label": "Naam rechts", "default": "Moi" },
+  { "type": "range", "id": "second_month", "label": "Eerste maand links", "min": 1, "max": 12, "step": 1, "default": 12 } ], "presets": [ { "name": "Set van twee" } ] }
+{% endschema %}

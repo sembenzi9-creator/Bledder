@@ -84,7 +84,7 @@
             "image": "shopify://shop_images/twee-armbanden.jpg",
             "title": "Set van twee",
             "button": "Stel je set samen",
-            "link": "shopify://products/toi-et-moi-armband"
+            "link": "#set-van-twee"
           }
         },
         "b3": {
@@ -221,6 +221,69 @@
       "settings": {
         "heading": "Veelgestelde vragen"
       }
+    },
+    "duo": {
+      "type": "duo",
+      "settings": {
+        "product": "toi-et-moi-armband",
+        "heading": "Stel jullie set samen",
+        "text": "<p>Kies een maand voor jou en een voor haar. Je moeder, je zus, je dochter of je beste vriendin.</p>",
+        "label_second": "Toi",
+        "label_first": "Moi",
+        "second_month": 12
+      }
+    },
+    "gift": {
+      "type": "gift",
+      "settings": {
+        "product": "toi-et-moi-armband",
+        "month": 10,
+        "heading": "Op tijd voor Valentijn",
+        "text": "<p>Valentijnsdag is 14 februari. Bestel uiterlijk 26 januari, want de levertijd is 8 tot 18 dagen.</p><p>Je hoeft alleen te weten in welke maand iemand jarig is.</p>",
+        "button": "Kies een maand",
+        "link": "shopify://collections/toi-et-moi-armbanden",
+        "hide_after": "2027-01-26"
+      }
+    },
+    "steps": {
+      "type": "steps",
+      "settings": {
+        "heading": "Zo werkt het",
+        "product": "toi-et-moi-armband",
+        "days_min": 8,
+        "days_max": 18
+      },
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Kies je maand",
+            "text": "Elke maand heeft twee eigen kleuren.",
+            "visual": "stones"
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Wij sturen hem op",
+            "text": "Gratis in Nederland. Je krijgt een e-mail zodra hij onderweg is.",
+            "visual": "timeline"
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Maak hem passend",
+            "text": "Met de extra ogen bij de sluiting draag je hem strakker of losser.",
+            "visual": "clasp"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ]
     }
   },
   "order": [
@@ -229,9 +292,12 @@
     "trust",
     "tabs",
     "banners",
+    "duo",
     "spot",
-    "reviews",
+    "gift",
+    "steps",
     "promise",
+    "reviews",
     "faq"
   ]
 }
