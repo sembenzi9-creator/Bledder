@@ -10,7 +10,7 @@ h1, h2, .picker__month, .sheet__name { font-stretch: 68%; font-weight: 800; lett
 .hero h1 { font-size: clamp(5rem, 13.5vw, 13rem); line-height: .8; }
 .hero .rte { font-size: 1.1875rem; max-width: 32ch; background: var(--bg); }
 .calendar { position: relative; background: #fff; box-shadow: 0 2px 0 #c6d0cc, 0 24px 40px rgb(19 32 28 / .22); width: min(480px, 100%); justify-self: center; margin-top: 78px; }
-.calendar::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 130px; height: 66px; translate: -50% 0; background: linear-gradient(to top right, transparent calc(50% - 1.5px), var(--fg) 0 calc(50% + 1px), transparent 0) 0 0 / 50% 100% no-repeat, linear-gradient(to top left, transparent calc(50% - 1.5px), var(--fg) 0 calc(50% + 1px), transparent 0) 100% 0 / 50% 100% no-repeat; }
+.calendar::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 130px; height: 66px; translate: -50% 0; background: linear-gradient(to top left, transparent calc(50% - 1.5px), var(--fg) 0 calc(50% + 1px), transparent 0) 0 0 / 50% 100% no-repeat, linear-gradient(to top right, transparent calc(50% - 1.5px), var(--fg) 0 calc(50% + 1px), transparent 0) 100% 0 / 50% 100% no-repeat; }
 .calendar::after { content: ""; position: absolute; left: 50%; bottom: calc(100% + 58px); width: 14px; height: 14px; translate: -50% 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #8b9691 60%); }
 .calendar__photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 45%; }
 .sheet { display: none; position: relative; padding: 16px 20px 20px; border-top: 10px solid var(--a); }
