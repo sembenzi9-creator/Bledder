@@ -35,3 +35,5 @@ h1, h2, .picker__month, .card__title, .product__month { line-height: .8; letter-
 .drawer { background: var(--paper); border-left: 14px solid; border-image: var(--air) 14; } .drawer__head h2 { font-size: 3.25rem; } .line__image { background: #ffe9e7; } .page h1, .cart h1 { font-size: clamp(5rem, 12vw, 10rem); } .page .rte h2 { font-size: 2.75rem; }
 .stones-list h2 { font-size: clamp(2.75rem, 5vw, 4.5rem); }
 @media (max-width: 480px) { .announce { font-size: .6875rem; padding-inline: 4px; } }
+.trust { background: var(--paper); } .trust ul { border-top: 2px dashed var(--fg); margin: 0 var(--gutter); padding-inline: 0; } .story h2 { font-size: clamp(4rem, 10vw, 9.5rem); max-width: none; } .story .rte { font-size: 1.0625rem; }
+.header__logo { width: clamp(96px, 9vw, 122px); } .footer__logo { max-width: 760px; }

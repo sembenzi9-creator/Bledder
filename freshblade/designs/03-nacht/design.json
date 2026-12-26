@@ -2,4 +2,4 @@
   { "family": "Italiana", "file": "@fontsource/italiana/files/italiana-latin-400-normal.woff2", "weight": "400" },
   { "family": "Jost", "file": "@fontsource-variable/jost/files/jost-latin-wght-normal.woff2", "weight": "300 700" } ],
   "display": "\"Italiana\", Didot, Georgia, serif", "body": "\"Jost\", \"Century Gothic\", Arial, sans-serif",
-  "settings": { "start_month": "10" }, "index": { "settings": { "hero": { "product": "geboortesteen-armband" } } } }
+  "settings": { "start_month": "10" }, "index": { "settings": { "hero": { "product": "toi-et-moi-armband" } } } }

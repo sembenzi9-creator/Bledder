@@ -1,6 +1,38 @@
-{ "name": "Luchtpost", "fonts": [
-  { "family": "Reenie Beanie", "file": "@fontsource/reenie-beanie/files/reenie-beanie-latin-400-normal.woff2", "weight": "400" },
-  { "family": "Courier Prime", "file": "@fontsource/courier-prime/files/courier-prime-latin-400-normal.woff2", "weight": "400" },
-  { "family": "Courier Prime", "file": "@fontsource/courier-prime/files/courier-prime-latin-700-normal.woff2", "weight": "700", "suffix": "-700" } ],
-  "display": "\"Reenie Beanie\", \"Bradley Hand\", cursive", "body": "\"Courier Prime\", \"Courier New\", monospace",
-  "settings": { "start_month": "2" }, "index": { "order": ["hero", "gift", "picker", "facts", "look", "faq"] } }
+{
+  "name": "Luchtpost",
+  "fonts": [
+    {
+      "family": "Reenie Beanie",
+      "file": "@fontsource/reenie-beanie/files/reenie-beanie-latin-400-normal.woff2",
+      "weight": "400"
+    },
+    {
+      "family": "Courier Prime",
+      "file": "@fontsource/courier-prime/files/courier-prime-latin-400-normal.woff2",
+      "weight": "400"
+    },
+    {
+      "family": "Courier Prime",
+      "file": "@fontsource/courier-prime/files/courier-prime-latin-700-normal.woff2",
+      "weight": "700",
+      "suffix": "-700"
+    }
+  ],
+  "display": "\"Reenie Beanie\", \"Bradley Hand\", cursive",
+  "body": "\"Courier Prime\", \"Courier New\", monospace",
+  "settings": {
+    "start_month": "2"
+  },
+  "index": {
+    "order": [
+      "hero",
+      "gift",
+      "picker",
+      "trust",
+      "story",
+      "facts",
+      "look",
+      "faq"
+    ]
+  }
+}

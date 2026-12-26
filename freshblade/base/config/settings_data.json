@@ -67,7 +67,7 @@
     "month_12_ink": "#03234A"
   },
   "presets": {
-    "Freshblade": {
+    "Standaard": {
       "start_month": "auto",
       "use_brand_fonts": true,
       "contact_email": "mercavos.help@hotmail.com",

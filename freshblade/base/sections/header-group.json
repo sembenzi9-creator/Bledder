@@ -11,7 +11,7 @@
     "header": {
       "type": "header",
       "settings": {
-        "menu": "freshblade-menu"
+        "menu": "mois-menu"
       }
     }
   },

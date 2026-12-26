@@ -56,3 +56,4 @@ h1, h2, .picker__month, .card__title { text-transform: uppercase; line-height: .
 .product__month { font: 400 1.75rem/1 var(--display); text-transform: uppercase; } .product .stones { grid-template-columns: repeat(4, minmax(0, 1fr)); } .product .stone { padding: 10px 4px 8px; } .product .stone__name { font-size: .8125rem; } .product .stone .stone-img { width: 62px; } .product__price .price { font: 400 2rem/1 var(--display); }
 .drawer, .menu { background: var(--pink); } .drawer .button { --btn-bg: var(--fg); } .drawer__head h2 { text-transform: none; font-size: 1.5rem; } .menu li a { text-transform: uppercase; font-size: clamp(1.75rem, 9.4vw, 3rem); }
 .page h1, .cart h1 { font-size: clamp(2.25rem, 7vw, 5.5rem); }
+.trust { background: var(--fg); color: var(--pink); } .story h2 { font-size: clamp(2.125rem, 6vw, 6rem); max-width: none; } .story .rte { font-weight: 500; } .footer__logo { margin-top: 56px; }

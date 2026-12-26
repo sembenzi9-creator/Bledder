@@ -7,7 +7,7 @@ const { createSite } = await import(pathToFileURL(path.join(here, 'engine.mjs'))
 const walk = (d, b = d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name), b) : [path.relative(b, path.join(d, e.name))]));
 const cp = (a, b) => { fs.mkdirSync(path.dirname(b), { recursive: true }); fs.copyFileSync(a, b); };
 const J = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
-const content = { product: J(`${root}/content/product.json`), menus: J(`${root}/content/menus.json`), pages: J(`${root}/content/pages.json`) };
+const content = { product: J(`${root}/content/product.json`), menus: J(`${root}/content/menus.json`), pages: J(`${root}/content/pages.json`), shop: J(`${root}/content/shop.json`) };
 const shared = `${out}/site/shared`; fs.mkdirSync(`${shared}/img`, { recursive: true });
 fs.writeFileSync(`${shared}/content.json`, JSON.stringify(content));
 cp(path.join(tools, 'node_modules/liquidjs/dist/liquid.browser.mjs'), `${shared}/liquid.js`);
@@ -29,8 +29,8 @@ for (const slug of fs.readdirSync(`${root}/designs`).sort()) {
   css += `  :root { --display: ${d.display}; --body: ${d.body}; }\n`;
   fs.writeFileSync(`${theme}/snippets/brand-fonts.liquid`, css);
   // instellingen per ontwerp
-  const sp = `${theme}/config/settings_data.json`; const sd = J(sp); Object.assign(sd.current, d.settings || {}); sd.presets = { Freshblade: { ...sd.current } }; fs.writeFileSync(sp, JSON.stringify(sd, null, 2));
-  const ss = `${theme}/config/settings_schema.json`; const sch = J(ss); sch[0].theme_name = `Freshblade ${d.name}`.slice(0, 25); fs.writeFileSync(ss, JSON.stringify(sch, null, 2));
+  const sp = `${theme}/config/settings_data.json`; const sd = J(sp); Object.assign(sd.current, d.settings || {}); sd.presets = { Standaard: { ...sd.current } }; fs.writeFileSync(sp, JSON.stringify(sd, null, 2));
+  const ss = `${theme}/config/settings_schema.json`; const sch = J(ss); sch[0].theme_name = `Mois & Moi ${d.name}`.slice(0, 25); fs.writeFileSync(ss, JSON.stringify(sch, null, 2));
   if (d.index) {
     const ip = `${theme}/templates/index.json`; const ix = J(ip);
     for (const [id, set] of Object.entries(d.index.settings || {})) Object.assign(ix.sections[id].settings, set);

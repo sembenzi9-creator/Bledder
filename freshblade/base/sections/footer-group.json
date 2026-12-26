@@ -9,21 +9,21 @@
           "type": "menu",
           "settings": {
             "heading": "Winkel",
-            "menu": "freshblade-menu"
+            "menu": "mois-menu"
           }
         },
         "help": {
           "type": "menu",
           "settings": {
             "heading": "Hulp",
-            "menu": "freshblade-hulp"
+            "menu": "mois-hulp"
           }
         },
         "legal": {
           "type": "menu",
           "settings": {
             "heading": "Juridisch",
-            "menu": "freshblade-juridisch"
+            "menu": "mois-juridisch"
           }
         },
         "mail": {

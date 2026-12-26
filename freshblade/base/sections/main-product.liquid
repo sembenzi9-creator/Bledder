@@ -55,6 +55,11 @@
               </div>
             {%- when 'text' -%}
               <div class="rte product__text" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+            {%- when 'points' -%}
+              {%- assign points = block.settings.text | newline_to_br | split: '<br />' -%}
+              <ul class="points" role="list" {{ block.shopify_attributes }}>
+                {%- for point in points -%}{%- assign line = point | strip -%}{%- if line != blank -%}<li>{{ line | escape }}</li>{%- endif -%}{%- endfor -%}
+              </ul>
             {%- when 'description' -%}
               <div class="rte product__text" {{ block.shopify_attributes }}>{{ product.description }}</div>
             {%- when 'fold' -%}
@@ -76,6 +81,7 @@
     { "type": "@app" },
     { "type": "title", "name": "Titel", "limit": 1 }, { "type": "price", "name": "Prijs", "limit": 1 }, { "type": "picker", "name": "Maandkiezer", "limit": 1 },
     { "type": "buy", "name": "Koopknop", "limit": 1, "settings": [ { "type": "checkbox", "id": "dynamic", "label": "Toon snelle betaalknop", "default": false } ] },
+    { "type": "points", "name": "Zekerheden", "limit": 1, "settings": [ { "type": "textarea", "id": "text", "label": "Punten", "info": "Eén punt per regel. Zet hier alleen wat echt klopt." } ] },
     { "type": "description", "name": "Beschrijving", "limit": 1 },
     { "type": "text", "name": "Tekst", "settings": [ { "type": "richtext", "id": "text", "label": "Tekst" } ] },
     { "type": "fold", "name": "Uitklapper", "settings": [ { "type": "text", "id": "heading", "label": "Kop" }, { "type": "richtext", "id": "text", "label": "Tekst" } ] } ] }

@@ -201,3 +201,21 @@ summary::after { content: ""; flex: none; width: 14px; height: 14px; background:
 .look__photo { align-self: start; }
 .product__thumbs button { position: relative; }
 .product__thumbs img { position: absolute; inset: 0; }
+
+/* Logo, zekerheden en verhaal */
+.header__logo { width: clamp(132px, 12vw, 164px); }
+@media (max-width: 860px) { .header__logo { width: 116px; } }
+.trust ul { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 28px var(--gutter); }
+.trust li { display: grid; gap: 2px; align-content: start; }
+.trust strong { font-weight: 700; line-height: 1.25; }
+.trust span { font-size: .9375rem; line-height: 1.35; }
+@media (min-width: 900px) { .trust ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; } }
+.story { display: grid; justify-items: center; gap: 22px; padding: var(--gap) var(--gutter); text-align: center; }
+.story h2 { font-size: clamp(2.75rem, 6.4vw, 6.25rem); max-width: 15ch; }
+.story .rte { font-size: 1.1875rem; max-width: 56ch; }
+.story__stones { width: 210px; min-height: 176px; }
+.story__stones img { display: none; }
+html[data-month="1"] .story [data-n="1"], html[data-month="2"] .story [data-n="2"], html[data-month="3"] .story [data-n="3"], html[data-month="4"] .story [data-n="4"], html[data-month="5"] .story [data-n="5"], html[data-month="6"] .story [data-n="6"], html[data-month="7"] .story [data-n="7"], html[data-month="8"] .story [data-n="8"], html[data-month="9"] .story [data-n="9"], html[data-month="10"] .story [data-n="10"], html[data-month="11"] .story [data-n="11"], html[data-month="12"] .story [data-n="12"] { display: block; }
+.points { display: grid; gap: 8px; }
+.points li { position: relative; padding-left: 28px; }
+.points li::before { content: ""; position: absolute; left: 3px; top: .3em; width: 7px; height: 13px; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); }

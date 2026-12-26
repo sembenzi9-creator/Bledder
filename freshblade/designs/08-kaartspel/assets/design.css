@@ -45,3 +45,4 @@ h1, h2 { line-height: 1; letter-spacing: -.02em; } .button { font-weight: 700; f
 .product__price .price { font: 400 1.875rem/1 var(--display); } .drawer { background: var(--card); color: var(--ink2); --line: rgb(22 17 13 / .2); } .field input, .field textarea { border-color: currentColor; }
 @media (max-width: 480px) { .product .stone::before { content: none; } .fan { left: -4%; } }
 @media (min-width: 600px) and (max-width: 899px) { .picker .stones { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.trust { border-top: 1px solid rgb(255 255 255 / .25); } .story .rte { font-size: 1.375rem; line-height: 1.45; }

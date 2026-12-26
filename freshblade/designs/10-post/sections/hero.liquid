@@ -13,7 +13,7 @@
         <circle cx="85" cy="85" r="80"/><circle cx="85" cy="85" r="52"/>
         <path d="M172 45q20-12 40 0t40 0 40 0 40 0M172 72q20-12 40 0t40 0 40 0 40 0M172 99q20-12 40 0t40 0 40 0 40 0M172 126q20-12 40 0t40 0 40 0 40 0"/>
         <path id="ring" d="M21 85a64 64 0 0 1 128 0" stroke="none"/><path id="ring2" d="M15 85a70 70 0 0 0 140 0" stroke="none"/>
-        <g fill="currentColor" stroke="none" font-family="Courier Prime, monospace" font-weight="700" font-size="19" text-anchor="middle"><text><textPath href="#ring" startOffset="50%">{{ shop.name | upcase }}</textPath></text><text><textPath href="#ring2" startOffset="50%">NEDERLAND</textPath></text><text x="85" y="93" font-size="24">{{ 'now' | date: '%d-%m' }}</text></g>
+        <g fill="currentColor" stroke="none" font-family="Courier Prime, monospace" font-weight="700" font-size="19" text-anchor="middle"><text><textPath href="#ring" startOffset="50%">{{ shop.name | upcase | escape }}</textPath></text><text><textPath href="#ring2" startOffset="50%">NEDERLAND</textPath></text><text x="85" y="93" font-size="24">{{ 'now' | date: '%d-%m' }}</text></g>
       </svg>
     </div>
   </div>

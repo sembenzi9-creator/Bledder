@@ -36,3 +36,4 @@ h1, h2, .picker__month, .card__title, .product__month { font-weight: 300; letter
 .cards { padding: 0 calc(var(--gutter) - 10px); }
 .product h1 { font-size: clamp(2.25rem, 4vw, 3.75rem); } .product__stage { background: var(--soft); padding: 6%; } .product__month { font-size: 1.5rem; } .product .stones { grid-template-columns: repeat(6, minmax(0, 1fr)); } .product .stone .stone-img { width: 54px; }
 .line__image { background: var(--soft); }
+.trust { border-top: 1px solid var(--line); font-size: 1rem; } .trust strong { font-weight: 500; } .trust span { color: #5b5b5b; }

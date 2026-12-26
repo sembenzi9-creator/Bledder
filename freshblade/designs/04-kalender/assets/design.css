@@ -56,3 +56,4 @@ html[data-month="1"] [data-sheet="1"], html[data-month="2"] [data-sheet="2"], ht
 h1, h2, .picker__month, .sheet__name { word-spacing: .09em; }
 @media (max-width: 480px) { .stone { grid-template-columns: minmax(0, 1fr) 56px; } .stone .stone-img { width: 50px; } .stone__name { font-size: 1.3125rem; } .product .stone { grid-template-columns: minmax(0, 1fr) 34px; } .product .stone .stone-img { width: 32px; } .product .stone__name { font-size: .9375rem; padding-left: 8px; } }
 @media (min-width: 481px) and (max-width: 1240px) { .stones .stone { grid-template-columns: minmax(0, 1fr) 54px; } .stones .stone .stone-img { width: 50px; } .stones .stone__name { font-size: 1.25rem; padding-left: 10px; } .stones .mini { padding-inline: 10px; } }
+.trust { background: #fff; border-bottom: 2px solid var(--fg); } .story { background: var(--tiles); } .story .rte { background: var(--bg); }

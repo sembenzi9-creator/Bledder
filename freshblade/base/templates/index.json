@@ -14,7 +14,7 @@
     "picker": {
       "type": "month-picker",
       "settings": {
-        "product": "geboortesteen-armband",
+        "product": "toi-et-moi-armband",
         "heading": "Wanneer ben je jarig?",
         "note": "Gratis verzending in Nederland. Levertijd 8 tot 18 dagen."
       }
@@ -96,7 +96,7 @@
         "heading": "Geef iemands maand cadeau",
         "text": "<p>Je hoeft alleen een verjaardag te weten. Voor Valentijnsdag bestel je uiterlijk 26 januari, want de levertijd is 8 tot 18 dagen.</p>",
         "button": "Bekijk alle maanden",
-        "link": "shopify://collections/geboortesteen-armbanden",
+        "link": "shopify://collections/toi-et-moi-armbanden",
         "hide_after": "2027-02-14"
       }
     },
@@ -157,11 +157,59 @@
       "settings": {
         "heading": "Veelgestelde vragen"
       }
+    },
+    "trust": {
+      "type": "trust",
+      "blocks": {
+        "a": {
+          "type": "point",
+          "settings": {
+            "title": "Gratis verzending",
+            "text": "In heel Nederland"
+          }
+        },
+        "b": {
+          "type": "point",
+          "settings": {
+            "title": "14 dagen bedenktijd",
+            "text": "Vanaf de dag dat je hem hebt"
+          }
+        },
+        "c": {
+          "type": "point",
+          "settings": {
+            "title": "Verstelbaar",
+            "text": "Extra ogen bij de sluiting"
+          }
+        },
+        "d": {
+          "type": "point",
+          "settings": {
+            "title": "Roestvrij staal",
+            "text": "Goudkleurig, met zirkonia"
+          }
+        }
+      },
+      "block_order": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "story": {
+      "type": "story",
+      "settings": {
+        "heading": "Mois is maand. Moi ben jij.",
+        "text": "<p>Twee stenen naast elkaar heten bij juweliers <em>toi et moi</em>: jij en ik. Bij ons staat de vierkante steen voor je geboortemaand. De druppel geeft hem een tweede kleur.</p><p>En mois en moi spreek je precies hetzelfde uit. Mwah, mwah.</p>"
+      }
     }
   },
   "order": [
     "hero",
     "picker",
+    "trust",
+    "story",
     "facts",
     "look",
     "gift",

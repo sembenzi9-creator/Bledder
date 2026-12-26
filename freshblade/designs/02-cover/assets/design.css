@@ -87,3 +87,5 @@ h1, h2 { font-weight: 500; letter-spacing: -.025em; line-height: .95; }
 .stones-list h2 { font-style: italic; }
 .hero__lines { top: auto; bottom: 64px; } .hero h1 { padding-bottom: .1em; }
 @media (max-width: 480px) { .stone__name, .product .stone__name { font-size: 1.0625rem; } .stone, .product .stone { grid-template-columns: 1.375rem minmax(0, 1fr) 36px; } .stone .stone-img, .product .stone .stone-img { width: 36px; } }
+.trust { border-block: 1px solid var(--fg); } .story h2 { font-style: italic; font-weight: 400; }
+.hero__mast { left: calc(var(--gutter) - 4px); }

@@ -1,0 +1,12 @@
+<section class="trust" aria-label="{{ 'accessibility.trust' | t }}">
+  <ul role="list">
+    {%- for block in section.blocks -%}
+      <li {{ block.shopify_attributes }}><strong>{{ block.settings.title | escape }}</strong><span>{{ block.settings.text | escape }}</span></li>
+    {%- endfor -%}
+  </ul>
+</section>
+{% schema %}
+{ "name": "Zekerheden", "settings": [], "max_blocks": 4,
+  "blocks": [ { "type": "point", "name": "Punt", "settings": [ { "type": "text", "id": "title", "label": "Titel" }, { "type": "text", "id": "text", "label": "Tekst" } ] } ],
+  "presets": [ { "name": "Zekerheden" } ] }
+{% endschema %}

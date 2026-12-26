@@ -34,3 +34,7 @@ h1, h2, .picker__month, .card__title, .product__month { font-weight: 800; line-h
 .product .stones { grid-template-columns: repeat(4, minmax(0, 1fr)); border: var(--w) solid var(--fg); background: var(--fg); } .product .stone { min-height: 78px; padding: 8px 4px; } .product .stone .stone-img { width: 58px; } .product .stone__name { font-size: 1.0625rem; } .product__thumbs button { border: 3px solid transparent; } .product__thumbs [aria-current] { border-color: var(--fg); }
 .drawer { border-left: var(--w) solid var(--fg); } .drawer__head h2 { font-size: 2.75rem; } .line__image { background: #fff; border: 3px solid var(--fg); } .line { border-bottom: 3px solid var(--fg); }
 .page h1, .cart h1 { font-size: clamp(3.75rem, 9vw, 8rem); } .stones-list li { border-top: 4px solid var(--fg); }
+.trust { background: var(--fg); border-bottom: var(--w) solid var(--fg); } .trust ul { gap: var(--w); padding: 0; } .trust li { background: #fff; padding: 18px var(--gutter); } .trust li:nth-child(1) { background: var(--yellow); } .story { justify-items: start; text-align: left; border-bottom: var(--w) solid var(--fg); } .story h2 { max-width: none; font-size: clamp(3.5rem, 9vw, 9.5rem); line-height: .9; }
+@media (min-width: 900px) { .trust li { padding-inline: 24px; } }
+.look__photo { align-self: stretch; }
+@media (min-width: 900px) { .picker__question { font-size: clamp(3.75rem, 7.4vw, 7.5rem); } }

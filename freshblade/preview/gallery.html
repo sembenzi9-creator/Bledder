@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Freshblade designs</title>
-<meta name="claude:search" content="Ten clickable shop designs for a birthstone bracelet store in Dutch. Each design opens as a working preview with a home page, product page, collection, birth month picker and cart, at desktop or phone size. The overview shows large colourful screenshots in two columns. Also known as theme previews, store mock-ups or design options.">
+<title>Mois &amp; Moi designs</title>
+<meta name="claude:search" content="Ten clickable shop designs for Mois et Moi, a birthstone bracelet store in Dutch. Each design opens as a working preview with a home page, product page, collection, birth month picker and cart, at desktop or phone size. The overview shows large colourful screenshots in two columns. Also known as theme previews, store mock-ups or design options.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:"Instrument Sans";src:url("d/01/assets/instrument-sans.woff2") format("woff2");font-weight:400 700}
@@ -43,7 +43,7 @@ iframe{width:100%;height:100%;border:0;background:#fff}
 </head>
 <body>
 <main id="list">
-  <h1>Ten designs for Freshblade</h1>
+  <h1>Ten designs for Mois &amp; Moi</h1>
   <p>Same bracelet, photos, Dutch text and price in each one. Open a design, pick a birth month and put it in the cart. Checkout, email and the contact form only work once the shop is on Shopify.</p>
   <ul id="items"></ul>
 </main>
@@ -52,7 +52,7 @@ iframe{width:100%;height:100%;border:0;background:#fff}
     <button type="button" id="back">All designs</button>
     <strong id="name"></strong>
     <div class="group pages" role="group" aria-label="Page">
-      <button type="button" data-go="/">Home</button><button type="button" data-go="/products/geboortesteen-armband">Product</button><button type="button" data-go="/collections/geboortesteen-armbanden">Collection</button>
+      <button type="button" data-go="/">Home</button><button type="button" data-go="/products/toi-et-moi-armband">Product</button><button type="button" data-go="/collections/toi-et-moi-armbanden">Collection</button>
     </div>
     <div class="group size" role="group" aria-label="Screen size">
       <button type="button" id="desk" aria-pressed="true">Desktop</button><button type="button" id="phone" aria-pressed="false">Phone</button>
@@ -81,7 +81,7 @@ const size=()=>{$('stage').classList.toggle('phone',small);$('desk').setAttribut
 function show(){
   const k=location.hash.slice(1),i=D.findIndex(d=>d[0]===k);
   $('list').hidden=i>=0;$('view').hidden=i<0;
-  if(i<0){const was=at;at=-1;$('stage').replaceChildren();document.title='Freshblade designs';if(was>=0)$('items').children[was].querySelector('a').focus();return}
+  if(i<0){const was=at;at=-1;$('stage').replaceChildren();document.title='Mois & Moi designs';if(was>=0)$('items').children[was].querySelector('a').focus();return}
   if(i===at)return;at=i;
   $('name').textContent=`${i+1}. ${D[i][1]}`;
   frame=document.createElement('iframe');frame.src=`d/${pad(i+1)}/index.html`;frame.title=`Preview of ${D[i][1]}`;

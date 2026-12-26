@@ -22,7 +22,7 @@ export function createSite({ Liquid, Tokenizer, files, content, base }) {
 
   // --- winkelgegevens ---
   const p = content.product;
-  const product = { id: p.id, title: p.title, handle: p.handle, url: `/products/${p.handle}`, type: '', vendor: 'Freshblade', object_type: 'product',
+  const product = { id: p.id, title: p.title, handle: p.handle, url: `/products/${p.handle}`, type: '', vendor: content.shop.name, object_type: 'product',
     options: p.options, description: '', has_only_default_variant: false, price_varies: false, available: true };
   product.variants = p.variants.map((v) => ({ ...v, featured_image: { ...image(v.image, ''), attached_to_variant: true }, compare_at_price: null, url: `${product.url}?variant=${v.id}`, product }));
   product.price = product.price_min = product.variants[0].price;
@@ -30,10 +30,10 @@ export function createSite({ Liquid, Tokenizer, files, content, base }) {
   product.media = [...product.variants.map((v) => ({ media_type: 'image', alt: '', preview_image: { ...v.featured_image, 'attached_to_variant?': true } })),
     ...p.extra_images.map((n) => ({ media_type: 'image', alt: product.title, preview_image: { ...image(n), 'attached_to_variant?': false } }))];
   product.featured_image = image(p.extra_images[0]);
-  const collection = { title: 'Geboortesteen armbanden', handle: 'geboortesteen-armbanden', url: '/collections/geboortesteen-armbanden', description: '<p>Twaalf maanden, twaalf kleurenparen. Welke is van jou?</p>', products: [product], products_count: 1, sort_options: [] };
+  const collection = { title: 'Toi et Moi armbanden', handle: 'toi-et-moi-armbanden', url: '/collections/toi-et-moi-armbanden', description: '<p>Twaalf maanden, twaalf kleurenparen. Welke geboortestenen zijn van jou?</p>', products: [product], products_count: 1, sort_options: [] };
   const linklists = Object.fromEntries(Object.entries(content.menus).map(([h, l]) => [h, { handle: h, links: l.map(([title, url]) => ({ title, url })) }]));
   const pages = Object.fromEntries(Object.entries(content.pages).map(([h, x]) => [h, { ...x, handle: h, url: `/pages/${h}` }]));
-  const shop = { name: 'Freshblade', url: '/', description: '', customer_accounts_enabled: false, enabled_payment_types: [], money_format: '€{{amount_with_comma_separator}}' };
+  const shop = { name: content.shop.name, url: '/', description: '', customer_accounts_enabled: false, enabled_payment_types: [], money_format: '€{{amount_with_comma_separator}}' };
   const routes = { root_url: '/', cart_url: '/cart', cart_add_url: '/cart/add', cart_change_url: '/cart/change', account_url: '/account', search_url: '/search', all_products_collection_url: collection.url };
 
   // --- Liquid ---
@@ -117,7 +117,7 @@ export function createSite({ Liquid, Tokenizer, files, content, base }) {
   });
   const routeOf = (path) => {
     const [clean, query = ''] = path.replace(/#.*/, '').split('?');
-    if (clean === '/' || clean === '') return { type: 'index', template: 'index', title: 'Freshblade' };
+    if (clean === '/' || clean === '') return { type: 'index', template: 'index', title: shop.name };
     if (clean.startsWith('/products/')) return { type: 'product', template: 'product', title: product.title, variant: new URLSearchParams(query).get('variant') };
     if (clean.startsWith('/collections')) return { type: 'collection', template: 'collection', title: collection.title };
     if (clean === '/cart') return { type: 'cart', template: 'cart', title: 'Winkelwagen' };
@@ -139,7 +139,7 @@ export function createSite({ Liquid, Tokenizer, files, content, base }) {
     return { html, route };
   };
   const group = (name, lines) => {
-    const j = JSON.parse(files[`sections/${name}.json`]); const g = globalsFor({ type: 'index', title: 'Freshblade' }, lines);
+    const j = JSON.parse(files[`sections/${name}.json`]); const g = globalsFor({ type: 'index', title: shop.name }, lines);
     return j.order.map((id) => sectionHtml(j.sections[id].type, id, j.sections[id], g)).join('');
   };
   const sectionById = (id, lines) => (id === 'cart-drawer' ? sectionHtml('cart-drawer', id, {}, globalsFor({ type: 'index' }, lines))

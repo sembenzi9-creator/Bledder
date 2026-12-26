@@ -1,8 +1,8 @@
 {
-  "freshblade-menu": [
+  "mois-menu": [
     [
       "Armbanden",
-      "/collections/geboortesteen-armbanden"
+      "/collections/toi-et-moi-armbanden"
     ],
     [
       "Kies je maand",
@@ -17,7 +17,7 @@
       "/pages/contact"
     ]
   ],
-  "freshblade-hulp": [
+  "mois-hulp": [
     [
       "Veelgestelde vragen",
       "/pages/veelgestelde-vragen"
@@ -35,7 +35,7 @@
       "/pages/contact"
     ]
   ],
-  "freshblade-juridisch": [
+  "mois-juridisch": [
     [
       "Privacybeleid",
       "/policies/privacy-policy"

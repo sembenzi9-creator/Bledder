@@ -1,4 +1,4 @@
-/* Freshblade: maandkiezer, winkelwagen en menu. Geen bibliotheken nodig. */
+/* Mois & Moi: maandkiezer, winkelwagen en menu. Geen bibliotheken nodig. */
 (() => {
   const root = document.documentElement;
   const T = () => JSON.parse(document.getElementById('theme-data').textContent);

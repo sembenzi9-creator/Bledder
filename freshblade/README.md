@@ -1,6 +1,6 @@
-# Freshblade: tien ontwerpen
+# Mois & Moi: tien ontwerpen
 
-Tien Shopify-thema's (Online Store 2.0) voor de geboortesteen armband op freshblade.nl. Ze delen dezelfde kern en verschillen in vormgeving.
+Tien Shopify-thema's (Online Store 2.0) voor Mois & Moi (voorheen Freshblade). Het product is de Toi et Moi armband met geboortestenen, nu nog te koop op freshblade.nl. Ze delen dezelfde kern en verschillen in vormgeving.
 
 | Map | Inhoud |
 |---|---|
@@ -22,4 +22,5 @@ cd freshblade/preview && npm install && npm run build
 
 - Het thema haalt de geboortemaand uit de variantnaam, in het Nederlands of Engels ("February Dark Purple" wordt Februari).
 - De productfoto's in `content/images/armband-*.png` zijn uitgeknipt uit de foto's op freshblade.nl. Ze horen bij de varianten, omdat veel ontwerpen een gekleurde achtergrond hebben.
-- In het voorbeeld heet het product "Geboortesteen armband". In Shopify staat nog de Engelse naam van CJ.
+- De naam staat in `content/shop.json`. Een andere naam: pas dat bestand aan, draai `python3 preview/wordmark.py "Nieuwe naam"` (nodig: `pip install fonttools brotli`) en bouw opnieuw.
+- In het voorbeeld heet het product "Toi et Moi armband". In Shopify staat nog de Engelse naam van CJ.

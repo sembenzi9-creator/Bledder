@@ -120,3 +120,5 @@ h1, h2, .picker__month, .card__title, .product__month { font-weight: 600; letter
 .stones-list p:first-of-type { display: none; }
 @media (max-width: 860px) { .hero__media::after { background: linear-gradient(to top, color-mix(in srgb, var(--ink) 92%, transparent) 18%, transparent 74%); } .hero__media { height: min(80svh, 680px); } .hero__media img { object-position: 46% 50%; } .hero figcaption { top: 14px; bottom: auto; right: 16px; } }
 .hero figcaption { background: rgb(0 0 0 / .5); padding: 2px 9px; border-radius: 3px; }
+.trust { border-top: 2px solid var(--ink); }
+.story h2 { line-height: .84; }

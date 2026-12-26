@@ -62,3 +62,4 @@ h1, h2 { line-height: .98; }
 .drawer { background: var(--wine); }
 dialog::backdrop { background: rgb(10 2 6 / .7); }
 @media (min-width: 600px) { .hero__ring { width: clamp(540px, 71vw, 1160px); } }
+.trust { border-block: 1px solid color-mix(in srgb, var(--fg) 18%, transparent); }
