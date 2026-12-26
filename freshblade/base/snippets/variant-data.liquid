@@ -15,6 +15,7 @@
     "colour": {% if month != blank %}{{ settings[colour_key] | json }}{% else %}""{% endif %},
     "available": {{ variant.available | json }},
     "price": {{ price | json }},
+    "cents": {{ variant.price }},
     "image": {% if img %}{{ img | image_url: width: 900 | json }}{% else %}null{% endif %},
     "alt": {{ product.title | append: ", " | append: name | json }}
   }{% unless forloop.last %},{% endunless %}

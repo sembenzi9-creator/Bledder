@@ -1,0 +1,6 @@
+{%- if section.settings.product != blank -%}
+  <div class="circles-bar{% if section.settings.phone_only %} circles-bar--phone{% endif %}">{%- render 'month-circles', product: section.settings.product -%}</div>
+{%- endif -%}
+{% schema %}
+{ "name": "Rij met maanden", "settings": [ { "type": "product", "id": "product", "label": "Product" }, { "type": "checkbox", "id": "phone_only", "label": "Alleen op telefoon", "default": true } ], "presets": [ { "name": "Rij met maanden" } ] }
+{% endschema %}

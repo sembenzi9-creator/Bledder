@@ -1,0 +1,40 @@
+<footer class="footer">
+  <div class="footer__cols">
+    <div class="footer__about">
+      <h2>{{ section.settings.about_heading | escape }}</h2>
+      <div class="rte">{{ section.settings.about }}</div>
+      {%- if settings.contact_email != blank -%}<p><a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a></p>{%- endif -%}
+    </div>
+    {%- for block in section.blocks -%}
+      <div {{ block.shopify_attributes }}>
+        <h2>{{ block.settings.heading | escape }}</h2>
+        <ul role="list">{%- for link in block.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}</ul>
+      </div>
+    {%- endfor -%}
+    {%- if section.settings.newsletter -%}
+      <div class="footer__news">
+        <p id="NewsLabel">{{ section.settings.news_text | escape }}</p>
+        {%- form 'customer', id: 'newsletter-form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          {%- if form.posted_successfully? -%}<p role="status">{{ 'footer.subscribed' | t }}</p>{%- endif -%}
+          {%- if form.errors -%}<div role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+          <div class="footer__field"><input type="email" id="news-email" name="contact[email]" autocomplete="email" required placeholder="{{ 'footer.newsletter' | t }}" aria-label="{{ 'footer.newsletter' | t }}"><button class="button" type="submit">{{ 'footer.subscribe' | t }}</button></div>
+        {%- endform -%}
+      </div>
+    {%- endif -%}
+  </div>
+  <div class="footer__end">
+    {%- assign year = 'now' | date: '%Y' -%}
+    <p>{{ 'footer.rights' | t: year: year, shop: shop.name }}</p>
+    {%- if section.settings.show_payment and shop.enabled_payment_types.size > 0 -%}
+      <ul class="payment" role="list" aria-label="{{ 'footer.payment' | t }}">{%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}</ul>
+    {%- endif -%}
+  </div>
+</footer>
+{% schema %}
+{ "name": "Footer", "settings": [
+  { "type": "text", "id": "about_heading", "label": "Kop", "default": "Over ons" }, { "type": "richtext", "id": "about", "label": "Tekst" },
+  { "type": "checkbox", "id": "newsletter", "label": "Toon aanmelden voor nieuwsbrief", "default": true }, { "type": "text", "id": "news_text", "label": "Tekst bij de nieuwsbrief", "default": "Hoor het als eerste als er iets nieuws is." },
+  { "type": "checkbox", "id": "show_payment", "label": "Toon betaalmethoden", "default": true } ],
+  "blocks": [ { "type": "menu", "name": "Menu", "settings": [ { "type": "text", "id": "heading", "label": "Kop" }, { "type": "link_list", "id": "menu", "label": "Menu" } ] } ] }
+{% endschema %}

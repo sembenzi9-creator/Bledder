@@ -1,0 +1,44 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "announcement": {
+      "type": "announcement",
+      "blocks": {
+        "l1": {
+          "type": "line",
+          "settings": {
+            "text": "Gratis verzending in Nederland"
+          }
+        },
+        "l2": {
+          "type": "line",
+          "settings": {
+            "text": "14 dagen bedenktijd"
+          }
+        },
+        "l3": {
+          "type": "line",
+          "settings": {
+            "text": "Levertijd 8 tot 18 dagen"
+          }
+        }
+      },
+      "block_order": [
+        "l1",
+        "l2",
+        "l3"
+      ]
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu": "mois-menu"
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

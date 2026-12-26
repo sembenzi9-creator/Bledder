@@ -1,0 +1,11 @@
+{%- if section.blocks.size > 0 -%}
+  <div class="announce">
+    <ul class="visually-hidden">{%- for block in section.blocks -%}<li>{{ block.settings.text | escape }}</li>{%- endfor -%}</ul>
+    <div class="announce__run" aria-hidden="true">
+      {%- for lap in (1..8) -%}{%- for block in section.blocks -%}<span>{{ block.settings.text | escape }}</span>{%- endfor -%}{%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+{% schema %}
+{ "name": "Lopende balk", "settings": [], "blocks": [ { "type": "line", "name": "Regel", "settings": [ { "type": "text", "id": "text", "label": "Tekst" } ] } ], "presets": [ { "name": "Lopende balk" } ] }
+{% endschema %}

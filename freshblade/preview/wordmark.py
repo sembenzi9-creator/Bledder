@@ -19,7 +19,8 @@ FONTS = {
   '07-snoep': (F + 'bagel-fat-one/files/bagel-fat-one-latin-400-normal.woff2', {}, str),
   '08-kaartspel': (F + 'young-serif/files/young-serif-latin-400-normal.woff2', {}, str),
   '09-stijl': (V + 'big-shoulders/files/big-shoulders-latin-wght-normal.woff2', {'wght': 800}, str),
-  '10-post': (F + 'reenie-beanie/files/reenie-beanie-latin-400-normal.woff2', {}, str)}
+  '10-post': (F + 'reenie-beanie/files/reenie-beanie-latin-400-normal.woff2', {}, str),
+  '11-boutique': (F + 'marcellus/files/marcellus-latin-400-normal.woff2', {}, str)}
 for slug, (path, axes, case) in FONTS.items():
     font = TTFont(N + path)
     if axes: font = instancer.instantiateVariableFont(font, axes)

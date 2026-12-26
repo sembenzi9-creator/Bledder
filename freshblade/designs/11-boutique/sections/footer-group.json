@@ -1,0 +1,47 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "about_heading": "Over Mois & Moi",
+        "about": "<p>Mois &amp; Moi maakt van je geboortemaand iets om te dragen. Twee stenen, twaalf maanden, en altijd een reden om er een cadeau te geven.</p>",
+        "newsletter": true,
+        "news_text": "Hoor het als eerste als er iets nieuws is.",
+        "show_payment": true
+      },
+      "blocks": {
+        "shop": {
+          "type": "menu",
+          "settings": {
+            "heading": "Winkel",
+            "menu": "mois-menu"
+          }
+        },
+        "help": {
+          "type": "menu",
+          "settings": {
+            "heading": "Hulp",
+            "menu": "mois-hulp"
+          }
+        },
+        "legal": {
+          "type": "menu",
+          "settings": {
+            "heading": "Juridisch",
+            "menu": "mois-juridisch"
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "help",
+        "legal"
+      ]
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

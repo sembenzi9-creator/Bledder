@@ -1,0 +1,16 @@
+<section class="spot">
+  <div class="spot__photo">
+    {%- if section.settings.image != blank -%}{{ section.settings.image | image_url: width: 1500 | image_tag: loading: 'lazy', widths: '600,900,1500', sizes: '(min-width: 900px) 50vw, 100vw' }}{%- endif -%}
+    <h2>{{ section.settings.heading | escape }}</h2>
+  </div>
+  <ul class="spot__tiles" role="list">
+    {%- for block in section.blocks -%}
+      <li {{ block.shopify_attributes }}>{%- render 'stone', month: block.settings.month, lazy: true -%}<h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p></li>
+    {%- endfor -%}
+  </ul>
+</section>
+{% schema %}
+{ "name": "Foto met tegels", "settings": [ { "type": "image_picker", "id": "image", "label": "Foto" }, { "type": "text", "id": "heading", "label": "Kop op de foto" } ],
+  "blocks": [ { "type": "tile", "name": "Tegel", "settings": [ { "type": "range", "id": "month", "label": "Steen van maand", "min": 1, "max": 12, "step": 1, "default": 1 }, { "type": "text", "id": "title", "label": "Titel" }, { "type": "text", "id": "text", "label": "Tekst" } ] } ],
+  "presets": [ { "name": "Foto met tegels" } ] }
+{% endschema %}

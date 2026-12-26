@@ -1,0 +1,160 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "set_of_two": true,
+        "dynamic": false,
+        "bar": "Gratis verzending. Levertijd 8 tot 18 dagen.",
+        "text": "<p>Een vierkante steen in de kleur van je geboortemaand, met een druppel ernaast in een tweede kleur. Samen lijken ze op een hartje. Draag je eigen maand, of die van iemand van wie je houdt.</p>",
+        "chart_heading": "De stenen per maand"
+      },
+      "blocks": {
+        "p1": {
+          "type": "point",
+          "settings": {
+            "title": "Toi et moi",
+            "text": "Twee stenen, jij en ik",
+            "icon": "gem",
+            "on_photo": true
+          }
+        },
+        "p2": {
+          "type": "point",
+          "settings": {
+            "title": "Verstelbaar",
+            "text": "Extra ogen bij de sluiting",
+            "icon": "adjust",
+            "on_photo": true
+          }
+        },
+        "p3": {
+          "type": "point",
+          "settings": {
+            "title": "14 dagen bedenktijd",
+            "text": "Vanaf de dag dat je hem hebt",
+            "icon": "return",
+            "on_photo": true
+          }
+        },
+        "p4": {
+          "type": "point",
+          "settings": {
+            "title": "Leuk om te geven",
+            "text": "Een verjaardag weten is genoeg",
+            "icon": "gift",
+            "on_photo": false
+          }
+        },
+        "f1": {
+          "type": "fold",
+          "settings": {
+            "heading": "Materiaal en maat",
+            "text": "<p>Goudkleurig roestvrij staal met een fijne schakel. Bij de sluiting zit een verlengkettinkje met extra ogen, zodat je zelf kiest hoe strak hij zit.</p>"
+          }
+        },
+        "f2": {
+          "type": "fold",
+          "settings": {
+            "heading": "De stenen",
+            "text": "<p>De stenen zijn zirkonia: geslepen stenen die in een fabriek worden gemaakt. Je krijgt de kleuren van je geboortemaand, niet de edelstenen zelf.</p>"
+          }
+        },
+        "f3": {
+          "type": "fold",
+          "settings": {
+            "heading": "Verzenden en retourneren",
+            "text": "<p>Verzending binnen Nederland is gratis. De levertijd is 8 tot 18 dagen. Je hebt 14 dagen bedenktijd nadat je de armband hebt ontvangen. Lees hoe het werkt bij <a href=\"/pages/retourneren\">Retourneren</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "f1",
+        "f2",
+        "f3"
+      ]
+    },
+    "reviews": {
+      "type": "reviews",
+      "settings": {
+        "heading": "Wat klanten zeggen"
+      }
+    },
+    "promise": {
+      "type": "promise",
+      "settings": {
+        "image": "shopify://shop_images/alle-maanden.jpg",
+        "heading": "Mois is maand, moi ben jij",
+        "text": "<p>Twee stenen naast elkaar heten bij juweliers <em>toi et moi</em>: jij en ik. Bij ons staat de vierkante steen voor je geboortemaand. De druppel geeft hem een tweede kleur.</p><p>En mois en moi spreek je precies hetzelfde uit. Mwah, mwah.</p>"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Zijn het echte edelstenen?",
+            "answer": "<p>Nee. De stenen zijn zirkonia: geslepen stenen die in een fabriek worden gemaakt. Je krijgt de kleuren van je geboortemaand, niet de edelstenen zelf.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Waarom zitten er twee stenen aan?",
+            "answer": "<p>De vierkante steen heeft de kleur van je maand. De druppel ernaast heeft een tweede kleur die erbij past. Samen lijken ze op een hartje.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Waar is de armband van gemaakt?",
+            "answer": "<p>Van goudkleurig roestvrij staal. Hij is niet van goud.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Kan ik de armband strakker of losser dragen?",
+            "answer": "<p>Ja. Bij de sluiting zit een verlengkettinkje met extra ogen, zodat je zelf kiest hoe strak hij zit.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Wanneer heb ik mijn bestelling?",
+            "answer": "<p>Reken op 8 tot 18 dagen. Verzending binnen Nederland is gratis.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "Kan ik hem terugsturen?",
+            "answer": "<p>Ja. Je hebt 14 dagen bedenktijd nadat je de armband hebt ontvangen. Hoe het werkt lees je bij <a href=\"/pages/retourneren\">Retourneren</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "heading": "Veelgestelde vragen"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "reviews",
+    "promise",
+    "faq"
+  ]
+}

@@ -49,7 +49,7 @@ for (const slug of fs.readdirSync(`${root}/designs`).sort()) {
     .replace('<script src="assets/theme.js" defer></script>', '').replace('</body>', () => `<script type="application/json" id="bundle">${JSON.stringify(files).replace(/</g, '\\u003c')}</script><script>${asset('theme.js').replace("'fb-month'", `'${key}'`)}</script></body>`);
   if (/href="assets\/(theme|design)|src="assets\/theme/.test(html)) throw new Error('niet alles ingevoegd');
   fs.writeFileSync(`${web}/index.html`, html);
-  for (const f of walk(`${theme}/assets`)) if (f.endsWith('.woff2')) cp(`${theme}/assets/${f}`, `${web}/assets/${f}`);
+  for (const f of walk(`${theme}/assets`)) if (f.endsWith('.woff2') || (f.endsWith('.js') && f !== 'theme.js')) cp(`${theme}/assets/${f}`, `${web}/assets/${f}`);
   // elke pagina één keer renderen zodat fouten nu opvallen
   for (const p of ['/products/x', `/products/x?variant=${content.product.variants[0].id}`, '/collections/x', '/cart', '/search', '/404', '/policies/privacy-policy', ...Object.keys(content.pages).map((x) => `/pages/${x}`)]) site.mainHtml(p, [{ id: content.product.variants[0].id, quantity: 2 }]);
   site.sectionById('cart-drawer', [{ id: content.product.variants[1].id, quantity: 1 }]);

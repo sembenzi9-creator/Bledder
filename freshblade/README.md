@@ -1,6 +1,6 @@
-# Mois & Moi: tien ontwerpen
+# Mois & Moi: elf ontwerpen
 
-Tien Shopify-thema's (Online Store 2.0) voor Mois & Moi (voorheen Freshblade). Het product is de Toi et Moi armband met geboortestenen, nu nog te koop op freshblade.nl. Ze delen dezelfde kern en verschillen in vormgeving.
+Elf Shopify-thema's (Online Store 2.0) voor Mois & Moi (voorheen Freshblade). Het product is de Toi et Moi armband met geboortestenen, nu nog te koop op freshblade.nl. Ze delen dezelfde kern en verschillen in vormgeving.
 
 | Map | Inhoud |
 |---|---|
@@ -24,3 +24,10 @@ cd freshblade/preview && npm install && npm run build
 - De productfoto's in `content/images/armband-*.png` zijn uitgeknipt uit de foto's op freshblade.nl. Ze horen bij de varianten, omdat veel ontwerpen een gekleurde achtergrond hebben.
 - De naam staat in `content/shop.json`. Een andere naam: pas dat bestand aan, draai `python3 preview/wordmark.py "Nieuwe naam"` (nodig: `pip install fonttools brotli`) en bouw opnieuw.
 - In het voorbeeld heet het product "Toi et Moi armband". In Shopify staat nog de Engelse naam van CJ.
+
+## 11 Boutique
+
+Dit ontwerp volgt de opbouw van de grote sieradenwinkels: maanden in tabs, hoge banners, een productpagina met fotomozaïek en een collectie met grote foto's ertussen. Teksten, foto's, logo en kleuren zijn van Mois & Moi zelf.
+
+- **Set van twee**: de klant kiest twee maanden en krijgt twee losse regels in de winkelwagen. Er zit geen korting op. Aan of uit te zetten in de sectie Product.
+- **Beoordelingen**: de sectie blijft verborgen tot er echte beoordelingen van klanten in staan.

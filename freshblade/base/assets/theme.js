@@ -25,12 +25,22 @@
     holder.classList.add('is-new');
   };
 
+  /* Bedrag in centen volgens de valuta-instelling van de winkel */
+  const money = (cents) => T().money.replace(/<[^>]+>/g, '').replace(/\{\{\s*(\w+)\s*\}\}/, (_, key) => {
+    const noDecimals = key.includes('no_decimals');
+    const comma = key.includes('comma');
+    const [whole, part] = (cents / 100).toFixed(noDecimals ? 0 : 2).split('.');
+    return whole.replace(/\B(?=(\d{3})+$)/g, comma ? '.' : ',') + (part ? (comma ? ',' : '.') + part : '');
+  });
+
   class MonthForm extends HTMLElement {
     connectedCallback() {
       if (this.variants) return;
       this.variants = JSON.parse(this.querySelector('[data-variants]').textContent);
       this.addEventListener('change', (e) => {
         if (e.target.name === 'id') this.show(e.target.value, true);
+        if (e.target.name === 'second') this.render(this.current);
+        if (e.target.matches('[data-set]')) this.toggleSet(e.target.value === '2');
       });
       this.addEventListener('click', (e) => {
         const thumb = e.target.closest('[data-thumb]');
@@ -53,9 +63,25 @@
     disconnectedCallback() { document.removeEventListener('month:change', this.onMonth); }
     field() { return this.querySelector('[name="id"]:checked') || this.querySelector('select[name="id"], input[type="hidden"][name="id"]'); }
     pick(v) {
-      const radio = this.querySelector(`input[type="radio"][value="${v.id}"]`);
+      const radio = this.querySelector(`input[name="id"][value="${v.id}"]`);
       if (radio) radio.checked = true;
       this.render(v);
+    }
+    /* Set van twee: laat een tweede maand kiezen */
+    toggleSet(on) {
+      const extra = this.querySelector('[data-second]');
+      extra.hidden = !on;
+      extra.disabled = !on;
+      if (on && !extra.querySelector(':checked')) {
+        const other = this.variants.find((v) => v.available && v.id !== this.current.id);
+        const radio = other && extra.querySelector(`[value="${other.id}"]`);
+        if (radio) radio.checked = true;
+      }
+      this.render(this.current);
+    }
+    second() {
+      const picked = this.querySelector('[data-second]:not([disabled]) [name="second"]:checked');
+      return picked ? this.variants.find((v) => String(v.id) === picked.value) : null;
     }
     show(id, byUser) {
       const v = this.variants.find((x) => String(x.id) === String(id));
@@ -67,12 +93,15 @@
     render(v) {
       const t = T();
       const set = (sel, fn) => this.querySelectorAll(sel).forEach(fn);
+      const two = this.second();
+      const available = v.available && (!two || two.available);
       set('[data-title]', (el) => { el.textContent = v.title; });
       set('[data-colour]', (el) => { el.textContent = v.colour; });
-      set('[data-price]', (el) => { el.innerHTML = v.price; });
+      set('[data-price]', (el) => { if (two) el.textContent = money(v.cents + two.cents); else el.innerHTML = v.price; });
+      set('[data-second-title]', (el) => { el.textContent = two ? two.title : ''; });
       set('[data-product-link]', (el) => { el.href = `${el.href.split('?')[0]}?variant=${v.id}`; });
-      set('[data-add]', (el) => { el.disabled = !v.available; });
-      set('[data-add-label]', (el) => { el.textContent = v.available ? t.add : t.soon; });
+      set('[data-add]', (el) => { el.disabled = !available; });
+      set('[data-add-label]', (el) => { el.textContent = available ? t.add : t.soon; });
       set('[data-hang]', (el) => showImage(el, v));
       set('[data-variant-thumb]', (el) => { if (v.image) el.src = v.image; });
       set('[data-thumb]', (el) => current(el, el.dataset.thumb === 'variant'));
@@ -102,6 +131,16 @@
       label.textContent = t.adding;
       try {
         const body = new FormData(form);
+        const two = this.second();
+        body.delete('second');
+        body.delete('set');
+        if (two) {
+          body.append('items[0][id]', body.get('id'));
+          body.append('items[0][quantity]', '1');
+          body.append('items[1][id]', two.id);
+          body.append('items[1][quantity]', '1');
+          body.delete('id');
+        }
         body.append('sections', sectionIds().join(','));
         body.append('sections_url', location.pathname);
         const res = await fetch(`${t.cartAdd}.js`, { method: 'POST', headers: { Accept: 'application/json' }, body });

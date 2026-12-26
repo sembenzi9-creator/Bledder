@@ -1,0 +1,18 @@
+{%- comment -%} Blijft onzichtbaar tot er echte beoordelingen in staan. {%- endcomment -%}
+{%- if section.blocks.size > 0 -%}
+  <section class="reviews">
+    <h2>{{ section.settings.heading | escape }}</h2>
+    <ul role="list">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p><p class="reviews__name">{{ block.settings.name | escape }}</p></li>
+      {%- endfor -%}
+    </ul>
+  </section>
+{%- elsif request.design_mode -%}
+  <p class="empty">{{ section.settings.heading | escape }}: voeg hier alleen echte beoordelingen van klanten toe.</p>
+{%- endif -%}
+{% schema %}
+{ "name": "Beoordelingen", "settings": [ { "type": "text", "id": "heading", "label": "Kop", "default": "Wat klanten zeggen" } ],
+  "blocks": [ { "type": "review", "name": "Beoordeling", "settings": [ { "type": "text", "id": "title", "label": "Titel" }, { "type": "textarea", "id": "text", "label": "Tekst", "info": "Gebruik alleen echte beoordelingen." }, { "type": "text", "id": "name", "label": "Naam" } ] }, { "type": "@app" } ],
+  "presets": [ { "name": "Beoordelingen" } ] }
+{% endschema %}

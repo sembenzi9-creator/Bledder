@@ -67,7 +67,7 @@ export function createSite({ Liquid, Tokenizer, files, content, base }) {
     parse(token, rest) { this.args = token.args; this.body = []; const s = this.liquid.parser.parseStream(rest); s.on('tag:endform', () => s.stop()).on('template', (x) => this.body.push(x)); s.start(); },
     * render(ctx, emitter) {
       const type = this.args.match(/'(\w+)'/)[1]; const attr = (n) => (this.args.match(new RegExp(`${n}:\\s*'([^']*)'`)) || [])[1];
-      const action = { product: '/cart/add', contact: '/contact', storefront_password: '/password' }[type];
+      const action = { product: '/cart/add', contact: '/contact', customer: '/contact', storefront_password: '/password' }[type];
       emitter.write(`<form method="post" action="${action}" accept-charset="UTF-8"${attr('id') ? ` id="${attr('id')}"` : ''}${attr('class') ? ` class="${attr('class')}"` : ''}${attr('novalidate') ? ' novalidate' : ''} data-form="${type}">`);
       ctx.push({ form: { errors: null } }); yield this.liquid.renderer.renderTemplates(this.body, ctx, emitter); ctx.pop(); emitter.write('</form>');
     },

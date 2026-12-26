@@ -1,0 +1,237 @@
+{
+  "sections": {
+    "circles": {
+      "type": "circles",
+      "settings": {
+        "product": "toi-et-moi-armband",
+        "phone_only": true
+      }
+    },
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "product": "toi-et-moi-armband",
+        "image": "shopify://shop_images/pols.jpg",
+        "heading": "Draag je maand",
+        "text": "<p>Een fijne armband met twee stenen, in de kleuren van jouw geboortemaand.</p>",
+        "button": "Kies je maand",
+        "link": "#kies-je-maand"
+      }
+    },
+    "trust": {
+      "type": "trust",
+      "blocks": {
+        "p1": {
+          "type": "point",
+          "settings": {
+            "title": "Gratis verzending in Nederland",
+            "icon": "truck"
+          }
+        },
+        "p2": {
+          "type": "point",
+          "settings": {
+            "title": "14 dagen bedenktijd",
+            "icon": "return"
+          }
+        },
+        "p3": {
+          "type": "point",
+          "settings": {
+            "title": "Verstelbaar",
+            "icon": "adjust"
+          }
+        },
+        "p4": {
+          "type": "point",
+          "settings": {
+            "title": "Twee stenen per maand",
+            "icon": "gem"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ]
+    },
+    "tabs": {
+      "type": "month-tabs",
+      "settings": {
+        "product": "toi-et-moi-armband",
+        "heading": "Kies je maand",
+        "button": "Bekijk alles",
+        "link": "shopify://collections/toi-et-moi-armbanden"
+      }
+    },
+    "banners": {
+      "type": "banners",
+      "blocks": {
+        "b1": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/detail.jpg",
+            "title": "Voor jezelf",
+            "button": "Kies je maand",
+            "link": "shopify://collections/toi-et-moi-armbanden"
+          }
+        },
+        "b2": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/twee-armbanden.jpg",
+            "title": "Set van twee",
+            "button": "Stel je set samen",
+            "link": "shopify://products/toi-et-moi-armband"
+          }
+        },
+        "b3": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/schaal.jpg",
+            "title": "Cadeau",
+            "button": "Kies een maand",
+            "link": "shopify://collections/toi-et-moi-armbanden"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "spot": {
+      "type": "spotlight",
+      "settings": {
+        "image": "shopify://shop_images/pols.jpg",
+        "heading": "Toi et moi"
+      },
+      "blocks": {
+        "t1": {
+          "type": "tile",
+          "settings": {
+            "month": 9,
+            "title": "Twee stenen",
+            "text": "Een vierkante en een druppel. Samen lijken ze op een hartje."
+          }
+        },
+        "t2": {
+          "type": "tile",
+          "settings": {
+            "month": 1,
+            "title": "Zirkonia",
+            "text": "Geslepen in de kleuren van je maand. Geen echte edelstenen."
+          }
+        },
+        "t3": {
+          "type": "tile",
+          "settings": {
+            "month": 11,
+            "title": "Roestvrij staal",
+            "text": "Goudkleurig, met een fijne schakel."
+          }
+        },
+        "t4": {
+          "type": "tile",
+          "settings": {
+            "month": 7,
+            "title": "Verstelbaar",
+            "text": "Met extra ogen bij de sluiting."
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ]
+    },
+    "reviews": {
+      "type": "reviews",
+      "settings": {
+        "heading": "Wat klanten zeggen"
+      }
+    },
+    "promise": {
+      "type": "promise",
+      "settings": {
+        "image": "shopify://shop_images/alle-maanden.jpg",
+        "heading": "Mois is maand, moi ben jij",
+        "text": "<p>Twee stenen naast elkaar heten bij juweliers <em>toi et moi</em>: jij en ik. Bij ons staat de vierkante steen voor je geboortemaand. De druppel geeft hem een tweede kleur.</p><p>En mois en moi spreek je precies hetzelfde uit. Mwah, mwah.</p>"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Zijn het echte edelstenen?",
+            "answer": "<p>Nee. De stenen zijn zirkonia: geslepen stenen die in een fabriek worden gemaakt. Je krijgt de kleuren van je geboortemaand, niet de edelstenen zelf.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Waarom zitten er twee stenen aan?",
+            "answer": "<p>De vierkante steen heeft de kleur van je maand. De druppel ernaast heeft een tweede kleur die erbij past. Samen lijken ze op een hartje.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Waar is de armband van gemaakt?",
+            "answer": "<p>Van goudkleurig roestvrij staal. Hij is niet van goud.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Kan ik de armband strakker of losser dragen?",
+            "answer": "<p>Ja. Bij de sluiting zit een verlengkettinkje met extra ogen, zodat je zelf kiest hoe strak hij zit.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Wanneer heb ik mijn bestelling?",
+            "answer": "<p>Reken op 8 tot 18 dagen. Verzending binnen Nederland is gratis.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "Kan ik hem terugsturen?",
+            "answer": "<p>Ja. Je hebt 14 dagen bedenktijd nadat je de armband hebt ontvangen. Hoe het werkt lees je bij <a href=\"/pages/retourneren\">Retourneren</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "heading": "Veelgestelde vragen"
+      }
+    }
+  },
+  "order": [
+    "circles",
+    "hero",
+    "trust",
+    "tabs",
+    "banners",
+    "spot",
+    "reviews",
+    "promise",
+    "faq"
+  ]
+}

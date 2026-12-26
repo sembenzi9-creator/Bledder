@@ -1,0 +1,13 @@
+{%- comment -%} Lijnicoon. Gebruik: render 'icon', name: 'truck' {%- endcomment -%}
+<svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {%- case name -%}
+    {%- when 'truck' -%}<path d="M2 6h12v11H2zM14 10h4l4 4v3h-8z"/><circle cx="7" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/>
+    {%- when 'return' -%}<path d="M4 9h11a5 5 0 0 1 0 10H8M4 9l4-4M4 9l4 4"/>
+    {%- when 'adjust' -%}<circle cx="8" cy="12" r="5.5"/><circle cx="16" cy="12" r="5.5"/>
+    {%- when 'gem' -%}<path d="M6 4h12l4 6-10 11L2 10zM2 10h20M9 10l3 11 3-11-3-6z"/>
+    {%- when 'gift' -%}<path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9c-5 0-6-5-3-5 2 0 3 3 3 5zm0 0c5 0 6-5 3-5-2 0-3 3-3 5z"/>
+    {%- when 'menu' -%}<path d="M3 8h18M3 16h18"/>
+    {%- when 'search' -%}<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/>
+    {%- when 'bag' -%}<path d="M4 7h16v14H4zM8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/>
+  {%- endcase -%}
+</svg>

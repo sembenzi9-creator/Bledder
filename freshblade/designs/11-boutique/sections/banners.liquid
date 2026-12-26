@@ -1,0 +1,14 @@
+<section class="banners">
+  {%- for block in section.blocks -%}
+    <a class="banner" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>
+      {%- if block.settings.image != blank -%}{{ block.settings.image | image_url: width: 1100 | image_tag: loading: 'lazy', widths: '500,800,1100', sizes: '(min-width: 900px) 33vw, 78vw' }}{%- endif -%}
+      <h2>{{ block.settings.title | escape }}</h2>
+      <span class="button button--light">{{ block.settings.button | escape }}</span>
+    </a>
+  {%- endfor -%}
+</section>
+{% schema %}
+{ "name": "Hoge banners", "settings": [], "max_blocks": 3,
+  "blocks": [ { "type": "banner", "name": "Banner", "settings": [ { "type": "image_picker", "id": "image", "label": "Foto" }, { "type": "text", "id": "title", "label": "Titel" }, { "type": "text", "id": "button", "label": "Knop" }, { "type": "url", "id": "link", "label": "Link" } ] } ],
+  "presets": [ { "name": "Hoge banners" } ] }
+{% endschema %}

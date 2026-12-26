@@ -15,9 +15,9 @@ window.fetch = async (url, init = {}) => {
   if (!u.startsWith('/cart/')) return realFetch(url, init);
   let sections;
   if (u.startsWith('/cart/add')) {
-    const id = Number(init.body.get('id')); sections = init.body.get('sections').split(',');
-    const found = lines.find((l) => l.id === id);
-    if (found) found.quantity += 1; else lines.unshift({ id, quantity: 1 });
+    sections = init.body.get('sections').split(',');
+    const ids = init.body.get('id') ? [init.body.get('id')] : [init.body.get('items[1][id]'), init.body.get('items[0][id]')];
+    ids.map(Number).forEach((id) => { const found = lines.find((l) => l.id === id); if (found) found.quantity += 1; else lines.unshift({ id, quantity: 1 }); });
   } else {
     const b = JSON.parse(init.body); sections = b.sections;
     if (b.quantity <= 0) lines.splice(b.line - 1, 1); else lines[b.line - 1].quantity = b.quantity;
@@ -64,7 +64,7 @@ document.addEventListener('click', (e) => {
 document.addEventListener('submit', (e) => {
   if (e.defaultPrevented || e.target.closest('month-form')) return;
   e.preventDefault();
-  note(e.target.dataset.form === 'contact' ? 'Dit formulier werkt zodra de winkel op Shopify staat.' : 'Afrekenen werkt zodra de winkel op Shopify staat.');
+  note(['contact', 'customer'].includes(e.target.dataset.form) ? 'Dit formulier werkt zodra de winkel op Shopify staat.' : 'Afrekenen werkt zodra de winkel op Shopify staat.');
 });
 addEventListener('message', (e) => { if (e.data?.freshblade === 'go') go(e.data.path); });
 window.__go = go;

@@ -1,0 +1,11 @@
+<section class="trust" aria-label="{{ 'accessibility.trust' | t }}">
+  <ul role="list">
+    {%- for block in section.blocks -%}<li {{ block.shopify_attributes }}>{%- render 'icon', name: block.settings.icon -%}<span>{{ block.settings.title | escape }}</span></li>{%- endfor -%}
+  </ul>
+</section>
+{% schema %}
+{ "name": "Zekerheden", "settings": [], "max_blocks": 4,
+  "blocks": [ { "type": "point", "name": "Punt", "settings": [ { "type": "text", "id": "title", "label": "Tekst" },
+    { "type": "select", "id": "icon", "label": "Icoon", "default": "truck", "options": [ { "value": "truck", "label": "Bezorging" }, { "value": "return", "label": "Retour" }, { "value": "adjust", "label": "Verstelbaar" }, { "value": "gem", "label": "Steen" }, { "value": "gift", "label": "Cadeau" } ] } ] } ],
+  "presets": [ { "name": "Zekerheden" } ] }
+{% endschema %}

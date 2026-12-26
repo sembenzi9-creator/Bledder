@@ -1,0 +1,42 @@
+<section class="collection">
+  <div class="collection__head">
+    <h1>{{ collection.title }}</h1>
+    {%- if collection.products_count == 1 -%}{%- render 'month-circles', product: collection.products.first -%}{%- endif -%}
+  </div>
+  {%- paginate collection.products by 24 -%}
+    {%- assign total = 0 -%}
+    {%- capture items -%}
+      {%- for product in collection.products -%}
+        {%- capture map -%}{%- render 'month-map', product: product -%}{%- endcapture -%}
+        {%- assign months = map | strip | split: ',' -%}
+        {%- if section.settings.split_months and months.first != 'geen' -%}
+          {%- for n in (1..12) -%}
+            {%- assign month = n | append: '' -%}
+            {%- for variant in product.variants -%}
+              {%- if months[forloop.index0] == month -%}
+                {%- assign total = total | plus: 1 -%}
+                <li>{%- render 'month-card', product: product, variant: variant, month: month -%}</li>
+                {%- if total == 2 and section.settings.image_1 != blank -%}
+                  <li class="big">{{ section.settings.image_1 | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '600,1000,1400', sizes: '(min-width: 1100px) 50vw, 100vw' }}<p>{{ section.settings.text_1 | escape }}</p></li>
+                {%- elsif total == 8 and section.settings.image_2 != blank -%}
+                  <li class="big">{{ section.settings.image_2 | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '600,1000,1400', sizes: '(min-width: 1100px) 50vw, 100vw' }}<p>{{ section.settings.text_2 | escape }}</p></li>
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- assign total = total | plus: 1 -%}
+          <li>{%- render 'month-card', product: product, variant: product.selected_or_first_available_variant, month: '' -%}</li>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    <p class="collection__count">{{ 'collection.count' | t: count: total }}</p>
+    {%- if total > 0 -%}<ul class="cards cards--grid" role="list">{{ items }}</ul>{%- else -%}<p class="empty">{{ 'collection.empty' | t }}</p>{%- endif -%}
+    {%- render 'pagination', paginate: paginate -%}
+  {%- endpaginate -%}
+</section>
+{% schema %}
+{ "name": "Collectie", "settings": [ { "type": "checkbox", "id": "split_months", "label": "Toon elke maand als eigen kaart", "default": true },
+  { "type": "image_picker", "id": "image_1", "label": "Grote foto 1" }, { "type": "text", "id": "text_1", "label": "Tekst op foto 1" },
+  { "type": "image_picker", "id": "image_2", "label": "Grote foto 2" }, { "type": "text", "id": "text_2", "label": "Tekst op foto 2" } ] }
+{% endschema %}

@@ -1,0 +1,10 @@
+<section class="promise">
+  <div class="promise__photo">{%- if section.settings.image != blank -%}{{ section.settings.image | image_url: width: 1500 | image_tag: loading: 'lazy', widths: '600,900,1500', sizes: '(min-width: 900px) 40vw, 100vw' }}{%- endif -%}</div>
+  <div class="promise__text">
+    <h2>{{ section.settings.heading | escape }}</h2>
+    <div class="rte">{{ section.settings.text }}</div>
+  </div>
+</section>
+{% schema %}
+{ "name": "Verhaal met foto", "settings": [ { "type": "image_picker", "id": "image", "label": "Foto" }, { "type": "text", "id": "heading", "label": "Kop" }, { "type": "richtext", "id": "text", "label": "Tekst" } ], "presets": [ { "name": "Verhaal met foto" } ] }
+{% endschema %}

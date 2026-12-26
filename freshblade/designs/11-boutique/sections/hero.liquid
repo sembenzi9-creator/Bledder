@@ -1,0 +1,26 @@
+<section class="hero">
+  <div class="hero__panel">
+    {%- assign product = section.settings.product -%}
+    {%- if product != blank -%}
+      <month-image>
+        {%- render 'variant-image', product: product, variant: product.selected_or_first_available_variant, sizes: '(min-width: 900px) 60vw, 130vw' -%}
+        {%- render 'variant-data', product: product -%}
+      </month-image>
+    {%- endif -%}
+    <div class="hero__text">
+      <h1>{{ section.settings.heading | escape }}</h1>
+      <div class="rte">{{ section.settings.text }}</div>
+      {%- if section.settings.button != blank -%}<a class="button button--light" href="{{ section.settings.link }}">{{ section.settings.button | escape }}</a>{%- endif -%}
+    </div>
+  </div>
+  <figure class="hero__photo">
+    {%- if section.settings.image != blank -%}{{ section.settings.image | image_url: width: 1800 | image_tag: widths: '600,900,1200,1800', sizes: '(min-width: 900px) 50vw, 100vw', fetchpriority: 'high', loading: 'eager' }}{%- endif -%}
+  </figure>
+</section>
+{% schema %}
+{ "name": "Gedeelde hero", "settings": [
+  { "type": "product", "id": "product", "label": "Product", "info": "Toont de armband van de gekozen maand op zijn eigen kleur." },
+  { "type": "image_picker", "id": "image", "label": "Foto rechts" },
+  { "type": "text", "id": "heading", "label": "Kop", "default": "Draag je maand" }, { "type": "richtext", "id": "text", "label": "Tekst" },
+  { "type": "text", "id": "button", "label": "Knop", "default": "Kies je maand" }, { "type": "url", "id": "link", "label": "Link" } ], "presets": [ { "name": "Gedeelde hero" } ] }
+{% endschema %}

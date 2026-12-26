@@ -1,0 +1,18 @@
+{%- comment -%} Rij met 12 ronde stenen die naar de juiste maand linken. Gebruik: render 'month-circles', product: product {%- endcomment -%}
+{%- capture map -%}{%- render 'month-map', product: product -%}{%- endcapture -%}
+{%- assign months = map | strip | split: ',' -%}
+{%- if months.first != 'geen' -%}
+  <nav class="circles" aria-label="{{ 'collection.jump' | t }}">
+    <ul role="list">
+      {%- for n in (1..12) -%}
+        {%- assign month = n | append: '' -%}
+        {%- for variant in product.variants -%}
+          {%- if months[forloop.index0] == month -%}
+            {%- assign name_key = 'months.m' | append: month -%}
+            <li><a href="{{ variant.url }}" data-month="{{ month }}"><span class="circle">{%- render 'stone', month: month -%}</span><span>{{ name_key | t }}</span></a></li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    </ul>
+  </nav>
+{%- endif -%}

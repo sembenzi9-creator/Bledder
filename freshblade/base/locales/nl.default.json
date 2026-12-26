@@ -8,7 +8,8 @@
     "gallery": "Productfoto's",
     "show_photo": "Toon foto {{ index }}",
     "error": "Er ging iets mis. Probeer het opnieuw.",
-    "trust": "Dit krijg je altijd"
+    "trust": "Dit krijg je altijd",
+    "photos": "Foto's van de armband"
   },
   "header": {
     "cart": "Winkelwagen",
@@ -28,7 +29,13 @@
     "sale_price": "Aanbiedingsprijs",
     "regular_price": "Normale prijs",
     "view": "Bekijk de armband",
-    "empty": "Kies een product in de thema-editor."
+    "empty": "Kies een product in de thema-editor.",
+    "set_label": "Hoeveel armbanden wil je?",
+    "one": "Eén armband",
+    "two": "Set van twee",
+    "first": "Armband 1",
+    "second": "Armband 2",
+    "set_hint": "Kies een tweede maand. Bijvoorbeeld die van je moeder, je zus of je beste vriendin."
   },
   "cart": {
     "title": "Winkelwagen",
@@ -49,7 +56,12 @@
   "collection": {
     "empty": "Deze collectie is nog leeg.",
     "sort": "Sorteren",
-    "from": "Vanaf {{ price }}"
+    "from": "Vanaf {{ price }}",
+    "count": {
+      "one": "{{ count }} armband",
+      "other": "{{ count }} armbanden"
+    },
+    "jump": "Ga naar je maand"
   },
   "pagination": {
     "previous": "Vorige",
@@ -96,7 +108,10 @@
   },
   "footer": {
     "rights": "© {{ year }} {{ shop }}",
-    "payment": "Betaalmethoden"
+    "payment": "Betaalmethoden",
+    "newsletter": "E-mailadres",
+    "subscribe": "Aanmelden",
+    "subscribed": "Gelukt, je bent aangemeld."
   },
   "months": {
     "m1": "Januari",

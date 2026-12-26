@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mois &amp; Moi designs</title>
-<meta name="claude:search" content="Ten clickable shop designs for Mois et Moi, a birthstone bracelet store in Dutch. Each design opens as a working preview with a home page, product page, collection, birth month picker and cart, at desktop or phone size. The overview shows large colourful screenshots in two columns. Also known as theme previews, store mock-ups or design options.">
+<meta name="claude:search" content="Eleven clickable shop designs for Mois et Moi, a birthstone bracelet store in Dutch. Each design opens as a working preview with a home page, product page, collection, birth month picker and cart, at desktop or phone size. The overview shows large colourful screenshots in two columns. Also known as theme previews, store mock-ups or design options.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:"Instrument Sans";src:url("d/01/assets/instrument-sans.woff2") format("woff2");font-weight:400 700}
@@ -19,7 +19,7 @@ button,a.item{font:inherit;color:inherit}button{cursor:pointer}
 h1{font-size:clamp(2rem,4.4vw,3.25rem);line-height:1.05;letter-spacing:-.03em;font-weight:600;margin:0 0 12px}
 #list>p{margin:0 0 32px;max-width:62ch;color:var(--mut)}
 ul{list-style:none;margin:0;padding:0;display:grid;gap:40px 28px}
-@media(min-width:760px){ul{grid-template-columns:1fr 1fr}}
+@media(min-width:760px){ul{grid-template-columns:1fr 1fr}li:first-child{grid-column:1/-1}}
 .item{display:block;text-decoration:none}
 .shot{position:relative;display:block;background:var(--soft);border-radius:10px;overflow:hidden;aspect-ratio:1440/960}
 .shot img{display:block}
@@ -43,8 +43,8 @@ iframe{width:100%;height:100%;border:0;background:#fff}
 </head>
 <body>
 <main id="list">
-  <h1>Ten designs for Mois &amp; Moi</h1>
-  <p>Same bracelet, photos, Dutch text and price in each one. Open a design, pick a birth month and put it in the cart. Checkout, email and the contact form only work once the shop is on Shopify.</p>
+  <h1>Designs for Mois &amp; Moi</h1>
+  <p>The first one follows the structure of the big jewellery shops. The other ten are the earlier ideas. They all sell the same bracelet at the same price. Open a design, pick a birth month and put it in the cart. Checkout, email and the contact form only work once the shop is on Shopify.</p>
   <ul id="items"></ul>
 </main>
 <div id="view" hidden>
@@ -64,6 +64,7 @@ iframe{width:100%;height:100%;border:0;background:#fff}
 <script>
 {
 const D=[
+["boutique","Boutique","New. Built like the big jewellery shops: months in tabs, a photo product page, and a set of two.",11],
 ["maandkleur","Maandkleur","The chosen month recolours the whole shop. Bold old-style lettering."],
 ["cover","Cover","A fashion magazine: big cover photo, elegant letters, and the months as a contents page."],
 ["nacht","Nacht","A dark jewellery box. The two stones light up the page in their own colours."],
@@ -74,8 +75,9 @@ const D=[
 ["kaartspel","Kaartspel","Twelve playing cards on a green table. Each month is a card you pick."],
 ["stijl","De Stijl","Black lines with red, yellow and blue blocks, after the famous Dutch art movement."],
 ["post","Luchtpost","An airmail letter with the stones as stamps. The most gift-like of the ten."]];
+D.forEach((d,i)=>{d[3]??=i});
 const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0');
-$('items').innerHTML=D.map(([k,n,w],i)=>`<li><a class="item" href="#${k}"><span class="shot"><img class="wide" src="shots/${pad(i+1)}-wide.webp" width="1200" height="800" alt="${n} on a computer"${i>1?' loading="lazy"':''}><img class="tall" src="shots/${pad(i+1)}-tall.webp" width="390" height="844" alt="${n} on a phone"${i>1?' loading="lazy"':''}></span><b>${i+1}. ${n}</b><span class="why">${w}</span></a></li>`).join('');
+$('items').innerHTML=D.map(([k,n,w,f],i)=>`<li><a class="item" href="#${k}"><span class="shot"><img class="wide" src="shots/${pad(f)}-wide.webp" width="1200" height="800" alt="${n} on a computer"${i>1?' loading="lazy"':''}><img class="tall" src="shots/${pad(f)}-tall.webp" width="390" height="844" alt="${n} on a phone"${i>1?' loading="lazy"':''}></span><b>${i+1}. ${n}</b><span class="why">${w}</span></a></li>`).join('');
 let at=-1,small=false,frame=null;
 const size=()=>{$('stage').classList.toggle('phone',small);$('desk').setAttribute('aria-pressed',!small);$('phone').setAttribute('aria-pressed',small)};
 function show(){
@@ -84,7 +86,7 @@ function show(){
   if(i<0){const was=at;at=-1;$('stage').replaceChildren();document.title='Mois & Moi designs';if(was>=0)$('items').children[was].querySelector('a').focus();return}
   if(i===at)return;at=i;
   $('name').textContent=`${i+1}. ${D[i][1]}`;
-  frame=document.createElement('iframe');frame.src=`d/${pad(i+1)}/index.html`;frame.title=`Preview of ${D[i][1]}`;
+  frame=document.createElement('iframe');frame.src=`d/${pad(D[i][3])}/index.html`;frame.title=`Preview of ${D[i][1]}`;
   $('stage').replaceChildren(frame);
 }
 const step=n=>{location.hash=D[(at+n+D.length)%D.length][0]};

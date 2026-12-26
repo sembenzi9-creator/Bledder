@@ -1,0 +1,36 @@
+<header class="header">
+  <div class="header__left">
+    <button class="header__menu iconbtn" type="button" data-open="MenuDrawer" aria-haspopup="dialog" aria-label="{{ 'accessibility.menu' | t }}">{%- render 'icon', name: 'menu' -%}</button>
+    <a class="header__search iconbtn header__search--phone" href="{{ routes.search_url }}" aria-label="{{ 'header.search' | t }}">{%- render 'icon', name: 'search' -%}</a>
+  </div>
+  <a class="header__logo" href="{{ routes.root_url }}">
+    {%- if section.settings.logo != blank -%}
+      <img src="{{ section.settings.logo | image_url: width: 400 }}" width="{{ section.settings.logo.width }}" height="{{ section.settings.logo.height }}" alt="{{ shop.name | escape }}">
+    {%- else -%}
+      {%- render 'wordmark' -%}
+    {%- endif -%}
+  </a>
+  <nav class="header__nav" aria-label="{{ 'accessibility.main_nav' | t }}">
+    <ul role="list">
+      {%- for link in section.settings.menu.links -%}
+        <li><a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title }}</a></li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+  <div class="header__right">
+    <a class="header__search iconbtn" href="{{ routes.search_url }}" aria-label="{{ 'header.search' | t }}">{%- render 'icon', name: 'search' -%}</a>
+    <a class="header__cart iconbtn" href="{{ routes.cart_url }}" data-cart-open><span class="visually-hidden">{{ 'header.cart' | t }}</span>{%- render 'icon', name: 'bag' -%}<span class="count" data-cart-count>{{ cart.item_count }}</span></a>
+  </div>
+</header>
+<dialog class="menu" id="MenuDrawer" aria-label="{{ 'accessibility.main_nav' | t }}">
+  <button class="close" type="button" data-close>{{ 'accessibility.close' | t }}</button>
+  <ul role="list">
+    {%- for link in section.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+    {%- if shop.customer_accounts_enabled -%}<li><a href="{{ routes.account_url }}">{{ 'header.account' | t }}</a></li>{%- endif -%}
+  </ul>
+</dialog>
+{% schema %}
+{ "name": "Header", "settings": [
+  { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Leeg laten toont de naam in de letter van dit ontwerp." },
+  { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" } ] }
+{% endschema %}
