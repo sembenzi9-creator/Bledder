@@ -1,0 +1,82 @@
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  capture month
+    render 'month-number', value: current.option1
+  endcapture
+  assign month = month | strip
+  assign colour_key = 'month_' | append: month | append: '_name'
+-%}
+<section class="product">
+  <month-form class="product__inner" data-update-url="{{ product.url }}" {% if product.selected_variant %}data-explicit{% endif %}>
+    <div class="product__gallery" aria-label="{{ 'accessibility.gallery' | t }}" role="group">
+      <div class="product__stage" data-hang>
+        {%- render 'variant-image', product: product, variant: current, sizes: '(min-width: 900px) 40vw, 80vw' -%}
+      </div>
+      <ul class="product__thumbs" role="list">
+        {%- assign shown = 0 -%}
+        {%- if current.featured_image -%}
+          {%- assign shown = 1 -%}
+          <li><button type="button" data-thumb="variant" aria-current="true" aria-label="{{ 'accessibility.show_photo' | t: index: 1 }}"><img data-variant-thumb src="{{ current.featured_image | image_url: width: 240 }}" width="{{ current.featured_image.width }}" height="{{ current.featured_image.height }}" alt=""></button></li>
+        {%- endif -%}
+        {%- for media in product.media -%}
+          {%- assign media_image = media.preview_image -%}
+          {%- if media.media_type == 'image' and media_image.attached_to_variant? != true -%}
+            {%- assign shown = shown | plus: 1 -%}
+            <li><button type="button" data-thumb="{{ media | image_url: width: 1500 }}" data-alt="{{ media.alt | escape }}" aria-label="{{ 'accessibility.show_photo' | t: index: shown }}"><img src="{{ media | image_url: width: 240 }}" width="{{ media.preview_image.width }}" height="{{ media.preview_image.height }}" alt="" loading="lazy"></button></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+    <div class="product__info">
+      {%- form 'product', product, id: 'product-form', novalidate: 'novalidate' -%}
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              {% render block %}
+            {%- when 'title' -%}
+              <h1 {{ block.shopify_attributes }}>{{ product.title }}</h1>
+            {%- when 'price' -%}
+              <div class="product__price" {{ block.shopify_attributes }}>
+                <p class="price" data-price>{%- render 'price', variant: current -%}</p>
+                <p class="small">{{ 'product.tax' | t }}</p>
+              </div>
+            {%- when 'picker' -%}
+              <div class="product__picker" {{ block.shopify_attributes }}>
+                {%- unless product.has_only_default_variant -%}
+                  <p class="product__month" aria-live="polite"><span data-title>{%- render 'variant-name', variant: current -%}</span>{% if month != blank %} <small data-colour>{{ settings[colour_key] }}</small>{% endif %}</p>
+                {%- endunless -%}
+                {%- render 'variant-picker', product: product, current: current, uid: section.id -%}
+              </div>
+            {%- when 'buy' -%}
+              <div class="product__buy" {{ block.shopify_attributes }}>
+                {%- render 'buy-button', variant: current -%}
+                {%- if block.settings.dynamic -%}{{ form | payment_button }}{%- endif -%}
+                <p class="form-error" role="alert" data-error hidden></p>
+              </div>
+            {%- when 'text' -%}
+              <div class="rte product__text" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+            {%- when 'description' -%}
+              <div class="rte product__text" {{ block.shopify_attributes }}>{{ product.description }}</div>
+            {%- when 'fold' -%}
+              <details class="product__fold" {{ block.shopify_attributes }}>
+                <summary>{{ block.settings.heading | escape }}</summary>
+                <div class="rte">{{ block.settings.text }}</div>
+              </details>
+          {%- endcase -%}
+        {%- endfor -%}
+      {%- endform -%}
+    </div>
+    {%- render 'variant-data', product: product -%}
+  </month-form>
+</section>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+{% schema %}
+{ "name": "Product", "settings": [],
+  "blocks": [
+    { "type": "@app" },
+    { "type": "title", "name": "Titel", "limit": 1 }, { "type": "price", "name": "Prijs", "limit": 1 }, { "type": "picker", "name": "Maandkiezer", "limit": 1 },
+    { "type": "buy", "name": "Koopknop", "limit": 1, "settings": [ { "type": "checkbox", "id": "dynamic", "label": "Toon snelle betaalknop", "default": false } ] },
+    { "type": "description", "name": "Beschrijving", "limit": 1 },
+    { "type": "text", "name": "Tekst", "settings": [ { "type": "richtext", "id": "text", "label": "Tekst" } ] },
+    { "type": "fold", "name": "Uitklapper", "settings": [ { "type": "text", "id": "heading", "label": "Kop" }, { "type": "richtext", "id": "text", "label": "Tekst" } ] } ] }
+{% endschema %}

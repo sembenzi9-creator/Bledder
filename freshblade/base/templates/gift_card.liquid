@@ -1,0 +1,16 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" data-month="{% render 'start-month' %}">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{{ 'gift_card.title' | t }} | {{ shop.name }}</title>
+    {%- render 'css-variables' -%}{{ 'theme.css' | asset_url | stylesheet_tag }}{{ 'design.css' | asset_url | stylesheet_tag }}
+  </head>
+  <body><main class="page">
+    <h1>{{ 'gift_card.title' | t }}</h1>
+    <p class="price">{{ gift_card.balance | money }}</p>
+    {%- if gift_card.expired or gift_card.enabled != true -%}<p>{{ 'gift_card.expired' | t }}</p>{%- endif -%}
+    <p>{{ 'gift_card.code' | t }}: <strong>{{ gift_card.code | format_code }}</strong></p>
+    <a class="button" href="{{ shop.url }}">{{ 'gift_card.shop' | t }}</a>
+  </main></body>
+</html>

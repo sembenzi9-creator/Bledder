@@ -1,0 +1,22 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "announcement": {
+      "type": "announcement",
+      "settings": {
+        "text": "Gratis verzending in Nederland. Levertijd 8 tot 18 dagen."
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu": "freshblade-menu"
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

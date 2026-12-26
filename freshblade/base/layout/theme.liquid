@@ -1,0 +1,43 @@
+{%- capture start_month -%}{%- render 'start-month' -%}{%- endcapture -%}
+{%- assign start_month = start_month | strip -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" data-month="{{ start_month }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+    <title>{{ page_title }}{% unless page_title contains shop.name %} | {{ shop.name }}{% endunless %}</title>
+    {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
+    {%- render 'meta-tags' -%}
+    {%- render 'css-variables' -%}
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    {{ 'design.css' | asset_url | stylesheet_tag }}
+    <script>
+      try { const m = localStorage.getItem('fb-month'); if (m > 0 && m < 13) document.documentElement.dataset.month = m; } catch (e) {}
+    </script>
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+    {{ content_for_header }}
+  </head>
+  <body class="template-{{ request.page_type }}">
+    <a class="skip" href="#main">{{ 'accessibility.skip' | t }}</a>
+    {% sections 'header-group' %}
+    <main id="main" tabindex="-1">{{ content_for_layout }}</main>
+    {% sections 'footer-group' %}
+    {% section 'cart-drawer' %}
+    <script type="application/json" id="theme-data">
+      {
+        "cartAdd": {{ routes.cart_add_url | json }},
+        "cartChange": {{ routes.cart_change_url | json }},
+        "cart": {{ routes.cart_url | json }},
+        "drawer": {{ settings.cart_drawer | json }},
+        "add": {{ 'product.add' | t | json }},
+        "adding": {{ 'product.adding' | t | json }},
+        "soon": {{ 'product.soon' | t | json }},
+        "error": {{ 'accessibility.error' | t | json }}
+      }
+    </script>
+  </body>
+</html>

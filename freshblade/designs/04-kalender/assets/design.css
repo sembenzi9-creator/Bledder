@@ -1,0 +1,58 @@
+/* 04 Verjaardagskalender: hij hangt waar hij hoort, aan een tegelmuur. */
+:root { --bg: #f3f6f5; --fg: #13201c; --red: #d3231b; --btn-bg: var(--red); --btn-fg: #fff; --grout: #d5dedb;
+  --tiles: linear-gradient(var(--grout) 2px, transparent 2px) 0 0 / 96px 96px, linear-gradient(90deg, var(--grout) 2px, transparent 2px) 0 0 / 96px 96px, linear-gradient(135deg, #fff, #edf2f0) 0 0 / 96px 96px; }
+h1, h2, .picker__month, .sheet__name { font-stretch: 68%; font-weight: 800; letter-spacing: -.015em; line-height: .9; }
+.announce { background: var(--fg); color: #fff; }
+.header { background: #fff; border-bottom: 2px solid var(--fg); }
+
+.hero { background: var(--tiles); display: grid; gap: 32px clamp(24px, 6vw, 96px); padding: clamp(24px, 4vw, 56px) var(--gutter) clamp(48px, 6vw, 88px); align-items: center; }
+.hero__text { display: grid; gap: 22px; justify-items: start; }
+.hero h1 { font-size: clamp(5rem, 13.5vw, 13rem); line-height: .8; }
+.hero .rte { font-size: 1.1875rem; max-width: 32ch; background: var(--bg); }
+.calendar { position: relative; background: #fff; box-shadow: 0 2px 0 #c6d0cc, 0 24px 40px rgb(19 32 28 / .22); width: min(480px, 100%); justify-self: center; margin-top: 78px; }
+.calendar::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 130px; height: 66px; translate: -50% 0; background: linear-gradient(to top right, transparent calc(50% - 1.5px), var(--fg) 0 calc(50% + 1px), transparent 0) 0 0 / 50% 100% no-repeat, linear-gradient(to top left, transparent calc(50% - 1.5px), var(--fg) 0 calc(50% + 1px), transparent 0) 100% 0 / 50% 100% no-repeat; }
+.calendar::after { content: ""; position: absolute; left: 50%; bottom: calc(100% + 58px); width: 14px; height: 14px; translate: -50% 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #8b9691 60%); }
+.calendar__photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 45%; }
+.sheet { display: none; position: relative; padding: 16px 20px 20px; border-top: 10px solid var(--a); }
+.sheet__name { font-size: 3.5rem; }
+.sheet__stone { position: absolute; right: 18px; top: -34px; width: 130px; filter: drop-shadow(0 6px 8px rgb(0 0 0 / .25)); }
+.sheet__days { columns: 2; column-gap: 20px; margin: 12px 0 0; padding: 0; list-style: none; counter-reset: d; }
+.sheet__days li { counter-increment: d; height: 21px; border-bottom: 1px solid var(--grout); font-size: .75rem; line-height: 20px; break-inside: avoid; font-variant-numeric: tabular-nums; }
+.sheet__days li::before { content: counter(d); } .sheet__days em { margin-left: 14px; font: 400 1.75rem/.6 "Reenie Beanie", cursive; color: var(--red); }
+html[data-month="1"] [data-sheet="1"], html[data-month="2"] [data-sheet="2"], html[data-month="3"] [data-sheet="3"], html[data-month="4"] [data-sheet="4"], html[data-month="5"] [data-sheet="5"], html[data-month="6"] [data-sheet="6"], html[data-month="7"] [data-sheet="7"], html[data-month="8"] [data-sheet="8"], html[data-month="9"] [data-sheet="9"], html[data-month="10"] [data-sheet="10"], html[data-month="11"] [data-sheet="11"], html[data-month="12"] [data-sheet="12"] { display: block; }
+@media (min-width: 900px) { .hero { grid-template-columns: 7fr 5fr; } }
+
+.picker { background: #fff; border-block: 2px solid var(--fg); }
+.picker__inner { grid-template-columns: minmax(0, 1fr); padding-block: clamp(48px, 6vw, 88px); }
+.picker__question { font-size: clamp(3.25rem, 8vw, 7.5rem); margin-bottom: 28px; }
+.stones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.stone { grid-template-columns: minmax(0, 1fr) 72px; justify-items: start; align-content: start; background: #fff; border: 2px solid var(--fg); padding: 0 0 10px; text-align: left; transition: translate .2s, box-shadow .2s; }
+.stone:hover { translate: 0 -3px; box-shadow: 0 8px 0 -2px var(--grout); }
+.stone__name { grid-area: 1 / 1; padding: 10px 0 0 12px; font: 800 1.625rem/1 var(--display); font-stretch: 68%; } .stone__long { display: inline; } .stone__short { display: none; }
+.stone .stone-img { grid-area: 1 / 2; width: 64px; margin: 6px 0 0; }
+.mini { grid-column: 1 / -1; width: 100%; padding: 6px 12px 0; display: grid; grid-template-columns: repeat(7, 1fr); font-size: .6875rem; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.mini i { font-style: normal; } .mini i:nth-child(7n) { color: var(--red); }
+.stone:has(:checked) { background: var(--a); border-color: var(--fg); box-shadow: 0 0 0 3px var(--fg); }
+.stone[data-month="1"]:has(:checked), .stone[data-month="2"]:has(:checked), .stone[data-month="5"]:has(:checked), .stone[data-month="7"]:has(:checked), .stone[data-month="8"]:has(:checked), .stone[data-month="9"]:has(:checked), .stone[data-month="12"]:has(:checked) { color: #fff; } .stone:has(:checked) .mini i { color: inherit; }
+.picker__answer { margin-top: 32px; width: 100%; }
+.picker__month { font-size: clamp(3.5rem, 8vw, 7rem); font-family: var(--display); }
+.picker__price { font-size: 2rem; font-weight: 700; } .picker__note { font-size: .9375rem; }
+.picker__hang { width: min(420px, 100%); justify-self: center; }
+@media (min-width: 720px) { .stones { grid-template-columns: repeat(4, minmax(0, 1fr)); } .picker__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .picker__form { display: contents; } .picker__question, .picker__stones { grid-column: 1 / -1; } .picker__question { margin: 0; } .picker__answer { grid-row: 3; align-self: center; } .picker__hang { grid-row: 3; } }
+@media (min-width: 1100px) { .stones { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+.facts { background: var(--fg); color: #fff; } .facts h2, .look h2, .gift h2, .faq h2 { font-size: clamp(3rem, 7vw, 6.5rem); }
+.facts dt { font-weight: 700; font-size: 1.25rem; }
+.look { background: var(--tiles); } .look__text .rte { background: var(--bg); width: fit-content; } .look__photo { background: #fff; padding: 12px 12px 10px; box-shadow: 0 12px 24px rgb(19 32 28 / .16); }
+.gift { background: var(--red); color: #fff; } .gift .button { --btn-bg: #fff; --btn-fg: var(--red); }
+.faq { background: #fff; } .footer { background: var(--fg); color: #fff; } .footer h2 { font-size: 1.25rem; font-weight: 700; font-stretch: 100%; letter-spacing: 0; }
+
+.collection { background: var(--tiles); padding-bottom: 48px; } .collection h1 { font-size: clamp(3.5rem, 11vw, 11rem); }
+.cards { gap: 14px; padding: 0 var(--gutter); } .card { background: #fff; border-top: 10px solid var(--a); box-shadow: 0 8px 18px rgb(19 32 28 / .14); padding: 14px 16px; } .card:hover .card__hang { translate: 0 -4px; } .card__hang { transition: translate .25s; }
+.card__title { font: 800 2.25rem/1 var(--display); font-stretch: 68%; } .card__price { font-weight: 700; } .card__stone { display: none; }
+.product__info { background: #fff; } .template-product { background: #fff; } .product h1 { font-size: clamp(3rem, 6vw, 5.5rem); } .product__month { font: 800 2rem/1 var(--display); font-stretch: 68%; }
+.product .stones { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .product .mini { display: none; } .product .stone { padding-bottom: 4px; align-items: center; grid-template-columns: minmax(0, 1fr) 48px; } .product .stone__name { font-size: 1.125rem; padding-top: 0; } .product .stone .stone-img { width: 44px; margin: 0; }
+.stones-list .mini { display: none; } .stones-list ul { background: #fff; }
+h1, h2, .picker__month, .sheet__name { word-spacing: .09em; }
+@media (max-width: 480px) { .stone { grid-template-columns: minmax(0, 1fr) 56px; } .stone .stone-img { width: 50px; } .stone__name { font-size: 1.3125rem; } .product .stone { grid-template-columns: minmax(0, 1fr) 34px; } .product .stone .stone-img { width: 32px; } .product .stone__name { font-size: .9375rem; padding-left: 8px; } }
+@media (min-width: 481px) and (max-width: 1240px) { .stones .stone { grid-template-columns: minmax(0, 1fr) 54px; } .stones .stone .stone-img { width: 50px; } .stones .stone__name { font-size: 1.25rem; padding-left: 10px; } .stones .mini { padding-inline: 10px; } }

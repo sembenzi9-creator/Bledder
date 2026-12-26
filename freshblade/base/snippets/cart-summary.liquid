@@ -1,0 +1,8 @@
+<div class="summary">
+  {%- for discount in cart.cart_level_discount_applications -%}
+    <p class="summary__row"><span>{{ discount.title }}</span><span>−{{ discount.total_allocated_amount | money }}</span></p>
+  {%- endfor -%}
+  <p class="summary__row summary__total"><span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money }}</span></p>
+  <p>{{ 'cart.note_tax' | t }} {{ settings.cart_note | escape }}</p>
+  <button class="button button--wide" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
+</div>

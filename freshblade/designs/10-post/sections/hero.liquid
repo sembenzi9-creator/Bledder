@@ -1,0 +1,26 @@
+<section class="hero">
+  <div class="envelope">
+    <div class="hero__text">
+      <h1>{{ section.settings.heading | escape }}</h1>
+      <div class="rte">{{ section.settings.text }}</div>
+      {%- if section.settings.button != blank -%}<a class="button" href="{{ section.settings.link }}">{{ section.settings.button | escape }}</a>{%- endif -%}
+    </div>
+    <div class="hero__stamp">
+      <div class="stamp stamp--photo">
+        {%- if section.settings.image != blank -%}{{ section.settings.image | image_url: width: 1200 | image_tag: widths: '500,800,1200', sizes: '(min-width: 900px) 36vw, 80vw', fetchpriority: 'high', loading: 'eager' }}{%- endif -%}
+      </div>
+      <svg class="postmark" viewBox="0 0 330 170" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4">
+        <circle cx="85" cy="85" r="80"/><circle cx="85" cy="85" r="52"/>
+        <path d="M172 45q20-12 40 0t40 0 40 0 40 0M172 72q20-12 40 0t40 0 40 0 40 0M172 99q20-12 40 0t40 0 40 0 40 0M172 126q20-12 40 0t40 0 40 0 40 0"/>
+        <path id="ring" d="M21 85a64 64 0 0 1 128 0" stroke="none"/><path id="ring2" d="M15 85a70 70 0 0 0 140 0" stroke="none"/>
+        <g fill="currentColor" stroke="none" font-family="Courier Prime, monospace" font-weight="700" font-size="19" text-anchor="middle"><text><textPath href="#ring" startOffset="50%">{{ shop.name | upcase }}</textPath></text><text><textPath href="#ring2" startOffset="50%">NEDERLAND</textPath></text><text x="85" y="93" font-size="24">{{ 'now' | date: '%d-%m' }}</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+{% schema %}
+{ "name": "Envelop", "settings": [
+  { "type": "image_picker", "id": "image", "label": "Foto op de postzegel" }, { "type": "text", "id": "caption", "label": "Bijschrift" },
+  { "type": "text", "id": "heading", "label": "Kop", "default": "Draag je maand" }, { "type": "richtext", "id": "text", "label": "Tekst" },
+  { "type": "text", "id": "button", "label": "Knop", "default": "Kies je maand" }, { "type": "url", "id": "link", "label": "Link" } ], "presets": [ { "name": "Envelop" } ] }
+{% endschema %}

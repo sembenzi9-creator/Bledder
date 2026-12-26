@@ -1,0 +1,52 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "shop": {
+          "type": "menu",
+          "settings": {
+            "heading": "Winkel",
+            "menu": "freshblade-menu"
+          }
+        },
+        "help": {
+          "type": "menu",
+          "settings": {
+            "heading": "Hulp",
+            "menu": "freshblade-hulp"
+          }
+        },
+        "legal": {
+          "type": "menu",
+          "settings": {
+            "heading": "Juridisch",
+            "menu": "freshblade-juridisch"
+          }
+        },
+        "mail": {
+          "type": "text",
+          "settings": {
+            "heading": "Vraag?",
+            "text": "<p>Mail ons gerust.</p>",
+            "show_email": true
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "help",
+        "legal",
+        "mail"
+      ],
+      "settings": {
+        "show_payment": true
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

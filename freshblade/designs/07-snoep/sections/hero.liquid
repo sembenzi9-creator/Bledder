@@ -1,0 +1,19 @@
+<section class="hero">
+  <div class="hero__text">
+    <h1>{{ section.settings.heading | escape }}</h1>
+    <div class="rte">{{ section.settings.text }}</div>
+    {%- if section.settings.button != blank -%}<a class="button" href="{{ section.settings.link }}">{{ section.settings.button | escape }}</a>{%- endif -%}
+  </div>
+  <figure class="hero__media">
+    {%- if section.settings.image != blank -%}{{ section.settings.image | image_url: width: 1500 | image_tag: widths: '600,900,1500', sizes: '(min-width: 900px) 40vw, 90vw', fetchpriority: 'high', loading: 'eager' }}{%- endif -%}
+  </figure>
+  <div class="candy" aria-hidden="true">
+    {%- for n in (1..12) -%}{%- assign month = n | append: '' -%}<span class="bubble" data-month="{{ month }}">{%- render 'stone', month: month -%}</span>{%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "Snoepstenen", "settings": [
+  { "type": "image_picker", "id": "image", "label": "Foto" }, { "type": "text", "id": "caption", "label": "Bijschrift" },
+  { "type": "text", "id": "heading", "label": "Kop", "default": "Draag je maand" }, { "type": "richtext", "id": "text", "label": "Tekst" },
+  { "type": "text", "id": "button", "label": "Knop", "default": "Kies je maand" }, { "type": "url", "id": "link", "label": "Link" } ], "presets": [ { "name": "Snoepstenen" } ] }
+{% endschema %}

@@ -1,0 +1,11 @@
+{%- comment -%} Aantal dagen van een maand. Februari telt 29 dagen, want iemand is dan jarig. {%- endcomment -%}
+{%- liquid
+  case month
+    when '2'
+      echo '29'
+    when '4', '6', '9', '11'
+      echo '30'
+    else
+      echo '31'
+  endcase
+-%}

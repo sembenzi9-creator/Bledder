@@ -1,0 +1,44 @@
+<section class="collection">
+  <div class="collection__head">
+    <h1>{{ collection.title }}</h1>
+    <div class="rte">{{ collection.description }}</div>
+  </div>
+  {%- paginate collection.products by 24 -%}
+    {%- if collection.products_count > 1 -%}
+      <form class="collection__sort" method="get">
+        <label>{{ 'collection.sort' | t }}
+          <select name="sort_by" onchange="this.form.submit()">
+            {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+            {%- for option in collection.sort_options -%}
+              <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name }}</option>
+            {%- endfor -%}
+          </select>
+        </label>
+      </form>
+    {%- endif -%}
+    <ul class="cards" role="list">
+      {%- for product in collection.products -%}
+        {%- capture map -%}{%- render 'month-map', product: product -%}{%- endcapture -%}
+        {%- assign months = map | strip | split: ',' -%}
+        {%- if section.settings.split_months and months.first != 'geen' -%}
+          {%- for n in (1..12) -%}
+            {%- assign month = n | append: '' -%}
+            {%- for variant in product.variants -%}
+              {%- if months[forloop.index0] == month -%}
+                <li>{%- render 'month-card', product: product, variant: variant, month: month -%}</li>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endfor -%}
+        {%- else -%}
+          <li>{%- render 'month-card', product: product, variant: product.selected_or_first_available_variant, month: '' -%}</li>
+        {%- endif -%}
+      {%- else -%}
+        <li class="empty">{{ 'collection.empty' | t }}</li>
+      {%- endfor -%}
+    </ul>
+    {%- render 'pagination', paginate: paginate -%}
+  {%- endpaginate -%}
+</section>
+{% schema %}
+{ "name": "Collectie", "settings": [ { "type": "checkbox", "id": "split_months", "label": "Toon elke maand als eigen kaart", "default": true } ] }
+{% endschema %}

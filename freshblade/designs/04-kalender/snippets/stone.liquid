@@ -1,0 +1,6 @@
+{%- comment -%} Steen met een klein maandblad eronder. {%- endcomment -%}
+{%- assign file = month | prepend: '0' | slice: -2, 2 | prepend: 'steen-' | append: '.webp' -%}
+{%- capture days -%}{%- render 'days', month: month -%}{%- endcapture -%}
+{%- assign days = days | strip | plus: 0 -%}
+<img class="stone-img" src="{{ file | asset_url }}" width="246" height="206" alt="" {% if lazy %}loading="lazy"{% endif %}>
+<span class="mini" aria-hidden="true">{%- for d in (1..days) -%}<i>{{ d }}</i>{%- endfor -%}</span>

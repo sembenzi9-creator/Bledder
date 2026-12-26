@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "split_months": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

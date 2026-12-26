@@ -1,0 +1,27 @@
+{
+  "over-de-stenen": {
+    "title": "Over de stenen",
+    "template_suffix": "stenen",
+    "content": "<p>Elke maand heeft twee stenen: een vierkante in de kleur van je geboortemaand en een druppel in een tweede kleur. Alle stenen zijn zirkonia. Dat zijn geslepen stenen uit een fabriek, geen echte edelstenen.</p>"
+  },
+  "veelgestelde-vragen": {
+    "title": "Vragen",
+    "template_suffix": "vragen",
+    "content": "<p>Staat je vraag er niet bij? Stuur ons dan een bericht via <a href=\"/pages/contact\">Contact</a>.</p>"
+  },
+  "contact": {
+    "title": "Contact",
+    "template_suffix": "contact",
+    "content": "<p>Heb je een vraag over je bestelling of over een armband? Zet je bestelnummer erbij als je er een hebt, dan kunnen we je sneller helpen.</p>"
+  },
+  "verzending": {
+    "title": "Verzending",
+    "template_suffix": "",
+    "content": "<p>Verzending binnen Nederland is gratis.</p><h2>Levertijd</h2><p>Reken op 8 tot 18 dagen. De armband wordt vanuit China verstuurd.</p><h2>Je bestelling volgen</h2><p>Zodra je pakket onderweg is, krijg je een e-mail.</p>"
+  },
+  "retourneren": {
+    "title": "Retourneren",
+    "template_suffix": "",
+    "content": "<p>Je hebt 14 dagen bedenktijd nadat je de armband hebt ontvangen. Een reden is niet nodig.</p><h2>Zo werkt het</h2><p>Stuur binnen die 14 dagen een e-mail naar <a href=\"mailto:mercavos.help@hotmail.com\">mercavos.help@hotmail.com</a> met je bestelnummer. Je krijgt van ons het retouradres. Daarna heb je nog 14 dagen om de armband op te sturen.</p><h2>Je geld terug</h2><p>We betalen je bestelling terug binnen 14 dagen nadat je je hebt afgemeld. We mogen wachten tot we de armband terug hebben of tot je laat zien dat je hem hebt verstuurd.</p>"
+  }
+}

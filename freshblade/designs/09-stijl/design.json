@@ -1,0 +1,5 @@
+{ "name": "De Stijl", "fonts": [
+  { "family": "Big Shoulders", "file": "@fontsource-variable/big-shoulders/files/big-shoulders-latin-wght-normal.woff2", "weight": "100 900" },
+  { "family": "Hanken Grotesk", "file": "@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2", "weight": "300 800" } ],
+  "display": "\"Big Shoulders\", Impact, \"Arial Narrow\", sans-serif", "body": "\"Hanken Grotesk\", Arial, sans-serif",
+  "settings": { "start_month": "9" }, "index": { "settings": { "hero": { "product": "geboortesteen-armband" } } } }

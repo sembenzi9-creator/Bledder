@@ -1,0 +1,36 @@
+<footer class="footer">
+  <div class="footer__cols">
+    {%- for block in section.blocks -%}
+      <div {{ block.shopify_attributes }}>
+        {%- if block.settings.heading != blank -%}<h2>{{ block.settings.heading | escape }}</h2>{%- endif -%}
+        {%- case block.type -%}
+          {%- when 'menu' -%}
+            <ul role="list">
+              {%- for link in block.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+            </ul>
+          {%- when 'text' -%}
+            <div class="rte">{{ block.settings.text }}</div>
+            {%- if block.settings.show_email and settings.contact_email != blank -%}
+              <p><a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a></p>
+            {%- endif -%}
+        {%- endcase -%}
+      </div>
+    {%- endfor -%}
+  </div>
+  <div class="footer__logo">{%- render 'wordmark' -%}</div>
+  <div class="footer__end">
+    {%- assign year = 'now' | date: '%Y' -%}
+    <p>{{ 'footer.rights' | t: year: year, shop: shop.name }}</p>
+    {%- if section.settings.show_payment and shop.enabled_payment_types.size > 0 -%}
+      <ul class="payment" role="list" aria-label="{{ 'footer.payment' | t }}">
+        {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</footer>
+{% schema %}
+{ "name": "Footer", "settings": [ { "type": "checkbox", "id": "show_payment", "label": "Toon betaalmethoden", "default": true } ],
+  "blocks": [
+    { "type": "menu", "name": "Menu", "settings": [ { "type": "text", "id": "heading", "label": "Kop" }, { "type": "link_list", "id": "menu", "label": "Menu" } ] },
+    { "type": "text", "name": "Tekst", "settings": [ { "type": "text", "id": "heading", "label": "Kop" }, { "type": "richtext", "id": "text", "label": "Tekst" }, { "type": "checkbox", "id": "show_email", "label": "Toon e-mailadres", "default": true } ] } ] }
+{% endschema %}

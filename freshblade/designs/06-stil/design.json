@@ -1,0 +1,4 @@
+{ "name": "Stil", "fonts": [
+  { "family": "Albert Sans", "file": "@fontsource-variable/albert-sans/files/albert-sans-latin-wght-normal.woff2", "weight": "200 700" } ],
+  "display": "\"Albert Sans\", \"Helvetica Neue\", Arial, sans-serif", "body": "\"Albert Sans\", \"Helvetica Neue\", Arial, sans-serif",
+  "settings": { "start_month": "5" }, "index": { "order": ["picker", "hero", "facts", "look", "gift", "faq"] } }

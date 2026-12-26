@@ -1,0 +1,7 @@
+{%- comment -%} Prijs van een variant. Gebruik: render 'price', variant: variant {%- endcomment -%}
+{%- if variant.compare_at_price > variant.price -%}
+  <span class="visually-hidden">{{ 'product.sale_price' | t }}</span><span>{{ variant.price | money }}</span>
+  <span class="visually-hidden">{{ 'product.regular_price' | t }}</span><s>{{ variant.compare_at_price | money }}</s>
+{%- else -%}
+  <span class="visually-hidden">{{ 'product.price' | t }}</span><span>{{ variant.price | money }}</span>
+{%- endif -%}

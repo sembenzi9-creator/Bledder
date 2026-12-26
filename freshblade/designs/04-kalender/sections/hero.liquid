@@ -1,0 +1,31 @@
+<section class="hero">
+  <div class="hero__text">
+    <h1>{{ section.settings.heading | escape }}</h1>
+    <div class="rte">{{ section.settings.text }}</div>
+    {%- if section.settings.button != blank -%}<a class="button" href="{{ section.settings.link }}">{{ section.settings.button | escape }}</a>{%- endif -%}
+  </div>
+  <div class="calendar">
+    <div class="calendar__photo">
+      {%- if section.settings.image != blank -%}{{ section.settings.image | image_url: width: 1500 | image_tag: widths: '600,900,1500', sizes: '(min-width: 900px) 40vw, 92vw', fetchpriority: 'high', loading: 'eager' }}{%- endif -%}
+    </div>
+    {%- for n in (1..12) -%}
+      {%- assign month = n | append: '' -%}
+      {%- assign name_key = 'months.m' | append: month -%}
+      {%- assign file = month | prepend: '0' | slice: -2, 2 | prepend: 'steen-' | append: '.webp' -%}
+      {%- capture days -%}{%- render 'days', month: month -%}{%- endcapture -%}
+      {%- assign days = days | strip | plus: 0 -%}
+      <div class="sheet" data-sheet="{{ month }}" data-month="{{ month }}">
+        <p class="sheet__name">{{ name_key | t }}</p>
+        <img class="sheet__stone" src="{{ file | asset_url }}" width="246" height="206" alt="" loading="lazy">
+        <ol class="sheet__days" aria-hidden="true">{%- for d in (1..days) -%}<li>{%- if d == 14 -%}<em>{{ section.settings.scribble | escape }}</em>{%- endif -%}</li>{%- endfor -%}</ol>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "Kalender", "settings": [
+  { "type": "image_picker", "id": "image", "label": "Foto" }, { "type": "text", "id": "caption", "label": "Bijschrift" },
+  { "type": "text", "id": "heading", "label": "Kop", "default": "Draag je maand" }, { "type": "richtext", "id": "text", "label": "Tekst" },
+  { "type": "text", "id": "button", "label": "Knop", "default": "Kies je maand" }, { "type": "url", "id": "link", "label": "Link" },
+  { "type": "text", "id": "scribble", "label": "Krabbel op dag 14", "default": "jij?" } ], "presets": [ { "name": "Kalender" } ] }
+{% endschema %}

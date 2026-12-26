@@ -1,0 +1,36 @@
+<header class="header">
+  <button class="header__menu" type="button" data-open="MenuDrawer" aria-haspopup="dialog">{{ 'accessibility.menu' | t }}</button>
+  <a class="header__logo" href="{{ routes.root_url }}">
+    {%- if section.settings.logo != blank -%}
+      <img src="{{ section.settings.logo | image_url: width: 400 }}" width="{{ section.settings.logo.width }}" height="{{ section.settings.logo.height }}" alt="{{ shop.name | escape }}">
+    {%- else -%}
+      {%- render 'wordmark' -%}
+    {%- endif -%}
+  </a>
+  <nav class="header__nav" aria-label="{{ 'accessibility.main_nav' | t }}">
+    <ul role="list">
+      {%- for link in section.settings.menu.links -%}
+        <li><a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title }}</a></li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+  <a class="header__cart" href="{{ routes.cart_url }}" data-cart-open>
+    {{ 'header.cart' | t }} <span class="count" data-cart-count>{{ cart.item_count }}</span>
+  </a>
+</header>
+<dialog class="menu" id="MenuDrawer" aria-label="{{ 'accessibility.main_nav' | t }}">
+  <button class="close" type="button" data-close>{{ 'accessibility.close' | t }}</button>
+  <ul role="list">
+    {%- for link in section.settings.menu.links -%}
+      <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+    {%- endfor -%}
+    {%- if shop.customer_accounts_enabled -%}
+      <li><a href="{{ routes.account_url }}">{{ 'header.account' | t }}</a></li>
+    {%- endif -%}
+  </ul>
+</dialog>
+{% schema %}
+{ "name": "Header", "settings": [
+  { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Leeg laten toont het woord FRESHBLADE." },
+  { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" } ] }
+{% endschema %}

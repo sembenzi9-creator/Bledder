@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Freshblade designs</title>
+<meta name="claude:search" content="Ten clickable shop designs for a birthstone bracelet store in Dutch. Each design opens as a working preview with a home page, product page, collection, birth month picker and cart, at desktop or phone size. The overview shows large colourful screenshots in two columns. Also known as theme previews, store mock-ups or design options.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Instrument Sans";src:url("d/01/assets/instrument-sans.woff2") format("woff2");font-weight:400 700}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#121212,#f4f4f4);--soft:light-dark(#ececec,#262626);--mut:light-dark(#565656,#b4b4b4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 "Instrument Sans",system-ui,sans-serif}
+[hidden]{display:none!important}
+button,a.item{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid light-dark(#0b5fff,#8ab4ff);outline-offset:3px}
+#list{padding:clamp(20px,4vw,56px) max(4vw,16px) 64px;max-width:1500px;margin:auto}
+h1{font-size:clamp(2rem,4.4vw,3.25rem);line-height:1.05;letter-spacing:-.03em;font-weight:600;margin:0 0 12px}
+#list>p{margin:0 0 32px;max-width:62ch;color:var(--mut)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:40px 28px}
+@media(min-width:760px){ul{grid-template-columns:1fr 1fr}}
+.item{display:block;text-decoration:none}
+.shot{position:relative;display:block;background:var(--soft);border-radius:10px;overflow:hidden;aspect-ratio:1440/960}
+.shot img{display:block}
+.shot .wide{width:100%;height:100%;object-fit:cover;object-position:top;transition:scale .5s cubic-bezier(.2,.8,.2,1)}
+.shot .tall{position:absolute;right:4%;bottom:-6%;width:20%;height:auto;border-radius:10px 10px 0 0;box-shadow:0 8px 30px rgb(0 0 0/.35);border:3px solid #fff;border-bottom:0}
+.item:hover .wide{scale:1.025}
+.item b{display:block;font-size:1.375rem;font-weight:600;letter-spacing:-.015em;margin:12px 0 2px}
+.item span.why{color:var(--mut);display:block;max-width:56ch}
+#view{height:100dvh;display:grid;grid-template-rows:auto 1fr;background:var(--soft)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px max(12px,1vw);background:var(--bg)}
+.bar strong{font-weight:600;margin-right:auto;padding-left:6px}
+.bar button{min-height:44px;padding:0 14px;border:1px solid transparent;border-radius:8px;background:var(--soft)}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.group{display:flex;gap:4px}
+.stage{display:grid;justify-items:center;overflow:hidden;min-height:0}
+iframe{width:100%;height:100%;border:0;background:#fff}
+.phone iframe{width:390px;max-width:100%;height:min(844px,100%);align-self:center;border-radius:20px;box-shadow:0 12px 50px rgb(0 0 0/.35)}
+@media(max-width:700px){.size,.pages{display:none}.bar button{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="list">
+  <h1>Ten designs for Freshblade</h1>
+  <p>Same bracelet, photos, Dutch text and price in each one. Open a design, pick a birth month and put it in the cart. Checkout, email and the contact form only work once the shop is on Shopify.</p>
+  <ul id="items"></ul>
+</main>
+<div id="view" hidden>
+  <div class="bar">
+    <button type="button" id="back">All designs</button>
+    <strong id="name"></strong>
+    <div class="group pages" role="group" aria-label="Page">
+      <button type="button" data-go="/">Home</button><button type="button" data-go="/products/geboortesteen-armband">Product</button><button type="button" data-go="/collections/geboortesteen-armbanden">Collection</button>
+    </div>
+    <div class="group size" role="group" aria-label="Screen size">
+      <button type="button" id="desk" aria-pressed="true">Desktop</button><button type="button" id="phone" aria-pressed="false">Phone</button>
+    </div>
+    <div class="group"><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button></div>
+  </div>
+  <div class="stage" id="stage"></div>
+</div>
+<script>
+{
+const D=[
+["maandkleur","Maandkleur","The chosen month recolours the whole shop. Bold old-style lettering."],
+["cover","Cover","A fashion magazine: big cover photo, elegant letters, and the months as a contents page."],
+["nacht","Nacht","A dark jewellery box. The two stones light up the page in their own colours."],
+["kalender","Verjaardagskalender","The Dutch birthday calendar on a tiled wall. You pick a month from twelve small sheets."],
+["luid","Luid","A loud street poster in orange-red and pink, with huge letters and a price sticker."],
+["stil","Stil","Very calm and white. You buy in the middle of the bracelet itself."],
+["snoep","Snoep","Playful candy colours, with every stone in a shiny bubble."],
+["kaartspel","Kaartspel","Twelve playing cards on a green table. Each month is a card you pick."],
+["stijl","De Stijl","Black lines with red, yellow and blue blocks, after the famous Dutch art movement."],
+["post","Luchtpost","An airmail letter with the stones as stamps. The most gift-like of the ten."]];
+const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0');
+$('items').innerHTML=D.map(([k,n,w],i)=>`<li><a class="item" href="#${k}"><span class="shot"><img class="wide" src="shots/${pad(i+1)}-wide.webp" width="1200" height="800" alt="${n} on a computer"${i>1?' loading="lazy"':''}><img class="tall" src="shots/${pad(i+1)}-tall.webp" width="390" height="844" alt="${n} on a phone"${i>1?' loading="lazy"':''}></span><b>${i+1}. ${n}</b><span class="why">${w}</span></a></li>`).join('');
+let at=-1,small=false,frame=null;
+const size=()=>{$('stage').classList.toggle('phone',small);$('desk').setAttribute('aria-pressed',!small);$('phone').setAttribute('aria-pressed',small)};
+function show(){
+  const k=location.hash.slice(1),i=D.findIndex(d=>d[0]===k);
+  $('list').hidden=i>=0;$('view').hidden=i<0;
+  if(i<0){const was=at;at=-1;$('stage').replaceChildren();document.title='Freshblade designs';if(was>=0)$('items').children[was].querySelector('a').focus();return}
+  if(i===at)return;at=i;
+  $('name').textContent=`${i+1}. ${D[i][1]}`;
+  frame=document.createElement('iframe');frame.src=`d/${pad(i+1)}/index.html`;frame.title=`Preview of ${D[i][1]}`;
+  $('stage').replaceChildren(frame);
+}
+const step=n=>{location.hash=D[(at+n+D.length)%D.length][0]};
+$('back').addEventListener('click',()=>{location.hash='all'});
+$('prev').addEventListener('click',()=>step(-1));$('next').addEventListener('click',()=>step(1));
+$('desk').addEventListener('click',()=>{small=false;size()});$('phone').addEventListener('click',()=>{small=true;size()});
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>frame&&frame.contentWindow.postMessage({freshblade:'go',path:b.dataset.go},'*')));
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>

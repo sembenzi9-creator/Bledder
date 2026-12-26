@@ -1,0 +1,4 @@
+{%- comment -%} Gebruik: render 'buy-button', variant: variant {%- endcomment -%}
+<button class="button" type="submit" name="add" data-add {% unless variant.available %}disabled{% endunless %}>
+  <span data-add-label>{% if variant.available %}{{ 'product.add' | t }}{% else %}{{ 'product.soon' | t }}{% endif %}</span>
+</button>

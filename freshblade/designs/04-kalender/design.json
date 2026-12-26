@@ -1,0 +1,5 @@
+{ "name": "Verjaardagskalender", "fonts": [
+  { "family": "Archivo", "file": "@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2", "weight": "100 900; font-stretch: 62% 125%" },
+  { "family": "Reenie Beanie", "file": "@fontsource/reenie-beanie/files/reenie-beanie-latin-400-normal.woff2", "weight": "400" } ],
+  "display": "\"Archivo\", \"Arial Narrow\", Arial, sans-serif", "body": "\"Archivo\", Arial, sans-serif",
+  "settings": { "start_month": "3" } }

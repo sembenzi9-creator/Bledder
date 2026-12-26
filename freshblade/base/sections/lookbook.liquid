@@ -1,0 +1,21 @@
+<section class="look">
+  <div class="look__text">
+    <h2>{{ section.settings.heading | escape }}</h2>
+    <div class="rte">{{ section.settings.text }}</div>
+  </div>
+  {%- for block in section.blocks -%}
+    <figure class="look__photo" {{ block.shopify_attributes }}>
+      {%- if block.settings.image != blank -%}
+        {{ block.settings.image | image_url: width: 1500 | image_tag: loading: 'lazy', widths: '600,900,1500', sizes: '(min-width: 900px) 55vw, 100vw' }}
+      {%- else -%}
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder' }}
+      {%- endif -%}
+      <figcaption>{{ block.settings.caption | escape }}</figcaption>
+    </figure>
+  {%- endfor -%}
+</section>
+{% schema %}
+{ "name": "Zo draag je hem", "settings": [ { "type": "text", "id": "heading", "label": "Kop", "default": "Zo draag je hem" }, { "type": "richtext", "id": "text", "label": "Tekst" } ],
+  "blocks": [ { "type": "photo", "name": "Foto", "settings": [ { "type": "image_picker", "id": "image", "label": "Foto" }, { "type": "text", "id": "caption", "label": "Bijschrift" } ] } ],
+  "presets": [ { "name": "Zo draag je hem" } ] }
+{% endschema %}

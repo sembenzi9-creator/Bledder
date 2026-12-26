@@ -1,0 +1,11 @@
+{%- comment -%}
+  Lijst met het maandnummer van elke variant, in de volgorde van product.variants, bijvoorbeeld "4,8,12".
+  Begint met "geen" als dit product geen geboortemaanden heeft.
+{%- endcomment -%}
+{%- capture first -%}{%- render 'month-number', value: product.variants.first.option1 -%}{%- endcapture -%}
+{%- assign first = first | strip -%}
+{%- if first == blank or product.variants.size > 12 -%}geen{%- else -%}
+  {%- for variant in product.variants -%}
+    {%- render 'month-number', value: variant.option1 -%}{%- unless forloop.last -%},{%- endunless -%}
+  {%- endfor -%}
+{%- endif -%}

@@ -1,0 +1,170 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "image": "shopify://shop_images/pols.jpg",
+        "caption": "Op de foto: november",
+        "heading": "Draag je maand",
+        "text": "<p>Een fijne armband met twee stenen, in de kleuren van jouw geboortemaand.</p>",
+        "button": "Kies je maand",
+        "link": "#kies-je-maand"
+      }
+    },
+    "picker": {
+      "type": "month-picker",
+      "settings": {
+        "product": "geboortesteen-armband",
+        "heading": "Wanneer ben je jarig?",
+        "note": "Gratis verzending in Nederland. Levertijd 8 tot 18 dagen."
+      }
+    },
+    "facts": {
+      "type": "facts",
+      "blocks": {
+        "a": {
+          "type": "fact",
+          "settings": {
+            "value": "Twee stenen",
+            "text": "Een vierkante en een druppel. Samen lijken ze op een hartje."
+          }
+        },
+        "b": {
+          "type": "fact",
+          "settings": {
+            "value": "Zirkonia",
+            "text": "Geslepen stenen in de kleuren van je maand. Het zijn geen echte edelstenen."
+          }
+        },
+        "c": {
+          "type": "fact",
+          "settings": {
+            "value": "Roestvrij staal",
+            "text": "Goudkleurig, met een fijne schakel."
+          }
+        },
+        "d": {
+          "type": "fact",
+          "settings": {
+            "value": "Verstelbaar",
+            "text": "Een verlengkettinkje bij de sluiting, met extra ogen."
+          }
+        }
+      },
+      "block_order": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "settings": {
+        "heading": "Klein, maar je ziet hem wel",
+        "image": "shopify://shop_images/detail.jpg"
+      }
+    },
+    "look": {
+      "type": "lookbook",
+      "blocks": {
+        "p1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/twee-armbanden.jpg",
+            "caption": "November (geel en olijfgroen) en juli (rozerood en blauw)"
+          }
+        },
+        "p2": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/schaal.jpg",
+            "caption": "Juli, november, januari en september"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2"
+      ],
+      "settings": {
+        "heading": "Draag er één, of een hele familie",
+        "text": "<p>Je eigen maand om je pols, of die van je kinderen, je zus en je beste vriendin naast elkaar.</p>"
+      }
+    },
+    "gift": {
+      "type": "gift",
+      "settings": {
+        "image": "shopify://shop_images/alle-maanden.jpg",
+        "heading": "Geef iemands maand cadeau",
+        "text": "<p>Je hoeft alleen een verjaardag te weten. Voor Valentijnsdag bestel je uiterlijk 26 januari, want de levertijd is 8 tot 18 dagen.</p>",
+        "button": "Bekijk alle maanden",
+        "link": "shopify://collections/geboortesteen-armbanden",
+        "hide_after": "2027-02-14"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Zijn het echte edelstenen?",
+            "answer": "<p>Nee. De stenen zijn zirkonia: geslepen stenen die in een fabriek worden gemaakt. Je krijgt de kleuren van je geboortemaand, niet de edelstenen zelf.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Waarom zitten er twee stenen aan?",
+            "answer": "<p>De vierkante steen heeft de kleur van je maand. De druppel ernaast heeft een tweede kleur die erbij past. Samen lijken ze op een hartje.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Waar is de armband van gemaakt?",
+            "answer": "<p>Van goudkleurig roestvrij staal. Hij is niet van goud.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Kan ik de armband strakker of losser dragen?",
+            "answer": "<p>Ja. Bij de sluiting zit een verlengkettinkje met extra ogen, zodat je zelf kiest hoe strak hij zit.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Wanneer heb ik mijn bestelling?",
+            "answer": "<p>Reken op 8 tot 18 dagen. Verzending binnen Nederland is gratis.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "Kan ik hem terugsturen?",
+            "answer": "<p>Ja. Je hebt 14 dagen bedenktijd nadat je de armband hebt ontvangen. Hoe het werkt lees je bij <a href=\"/pages/retourneren\">Retourneren</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "heading": "Veelgestelde vragen"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "picker",
+    "facts",
+    "look",
+    "gift",
+    "faq"
+  ]
+}

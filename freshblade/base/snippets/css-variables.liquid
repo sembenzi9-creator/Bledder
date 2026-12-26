@@ -1,0 +1,16 @@
+{%- style -%}
+  {%- if settings.use_brand_fonts -%}
+    {%- render 'brand-fonts' -%}
+  {%- else -%}
+    {{ settings.type_heading | font_face: font_display: 'swap' }}
+    {{ settings.type_body | font_face: font_display: 'swap' }}
+    :root { --display: {{ settings.type_heading.family }}, {{ settings.type_heading.fallback_families }}; --body: {{ settings.type_body.family }}, {{ settings.type_body.fallback_families }}; }
+  {%- endif -%}
+  {%- for i in (1..12) -%}
+    {%- assign a_key = 'month_' | append: i | append: '_a' -%}
+    {%- assign b_key = 'month_' | append: i | append: '_b' -%}
+    {%- assign field_key = 'month_' | append: i | append: '_field' -%}
+    {%- assign ink_key = 'month_' | append: i | append: '_ink' -%}
+    [data-month="{{ i }}"] { --a: {{ settings[a_key] }}; --b: {{ settings[b_key] }}; --field: {{ settings[field_key] }}; --ink: {{ settings[ink_key] }}; }
+  {%- endfor -%}
+{%- endstyle -%}

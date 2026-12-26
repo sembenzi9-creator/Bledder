@@ -1,0 +1,14 @@
+<section class="contact">
+  {%- form 'contact', id: 'contact-form' -%}
+    {%- if form.posted_successfully? -%}<p role="status">{{ 'contact.success' | t }}</p>{%- endif -%}
+    {%- if form.errors -%}<div role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+    <label class="field"><span>{{ 'contact.name' | t }}</span><input type="text" id="contact-name" name="contact[name]" autocomplete="name" value="{{ form.name | escape }}"></label>
+    <label class="field"><span>{{ 'contact.email' | t }}</span><input type="email" id="contact-email" name="contact[email]" autocomplete="email" required value="{{ form.email | escape }}"></label>
+    <label class="field"><span>{{ 'contact.message' | t }}</span><textarea id="contact-body" name="contact[body]" rows="6" required>{{ form.body | escape }}</textarea></label>
+    <button class="button" type="submit">{{ 'contact.send' | t }}</button>
+  {%- endform -%}
+  {%- if settings.contact_email != blank -%}<p>{{ section.settings.text | escape }} <a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a></p>{%- endif -%}
+</section>
+{% schema %}
+{ "name": "Contactformulier", "settings": [ { "type": "text", "id": "text", "label": "Tekst bij het e-mailadres", "default": "Liever mailen?" } ], "presets": [ { "name": "Contactformulier" } ] }
+{% endschema %}

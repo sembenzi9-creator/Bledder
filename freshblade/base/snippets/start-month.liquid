@@ -1,0 +1,7 @@
+{%- liquid
+  assign m = settings.start_month | default: 'auto'
+  if m == 'auto'
+    assign m = 'now' | date: '%-m'
+  endif
+  echo m
+-%}

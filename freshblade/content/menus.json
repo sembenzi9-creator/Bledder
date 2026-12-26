@@ -1,0 +1,48 @@
+{
+  "freshblade-menu": [
+    [
+      "Armbanden",
+      "/collections/geboortesteen-armbanden"
+    ],
+    [
+      "Kies je maand",
+      "/#kies-je-maand"
+    ],
+    [
+      "Over de stenen",
+      "/pages/over-de-stenen"
+    ],
+    [
+      "Contact",
+      "/pages/contact"
+    ]
+  ],
+  "freshblade-hulp": [
+    [
+      "Veelgestelde vragen",
+      "/pages/veelgestelde-vragen"
+    ],
+    [
+      "Verzending",
+      "/pages/verzending"
+    ],
+    [
+      "Retourneren",
+      "/pages/retourneren"
+    ],
+    [
+      "Contact",
+      "/pages/contact"
+    ]
+  ],
+  "freshblade-juridisch": [
+    [
+      "Privacybeleid",
+      "/policies/privacy-policy"
+    ],
+    [
+      "Algemene voorwaarden",
+      "/policies/terms-of-service"
+    ]
+  ]
+}

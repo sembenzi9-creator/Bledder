@@ -1,0 +1,33 @@
+{%- comment -%} Regels van de winkelwagen, voor de zijkant en voor de pagina. {%- endcomment -%}
+<ul class="lines" role="list">
+  {%- for item in cart.items -%}
+    {%- capture month -%}{%- render 'month-number', value: item.variant.option1 -%}{%- endcapture -%}
+    {%- assign month = month | strip -%}
+    <li class="line" {% if month != blank %}data-month="{{ month }}"{% endif %}>
+      <a class="line__image" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+        {%- if item.image -%}
+          <img src="{{ item.image | image_url: width: 240 }}" width="{{ item.image.width }}" height="{{ item.image.height }}" alt="" loading="lazy">
+        {%- endif -%}
+      </a>
+      <div class="line__text">
+        <a class="line__title" href="{{ item.url }}">{{ item.product.title }}</a>
+        {%- unless item.product.has_only_default_variant -%}<p>{%- render 'variant-name', variant: item.variant -%}</p>{%- endunless -%}
+        {%- for discount in item.line_level_discount_allocations -%}
+          <p>{{ discount.discount_application.title }} (−{{ discount.amount | money }})</p>
+        {%- endfor -%}
+        <div class="line__row">
+          <div class="qty">
+            <button type="button" data-qty="{{ item.quantity | minus: 1 }}" data-line="{{ item.index | plus: 1 }}" aria-label="{{ 'cart.decrease' | t }}">−</button>
+            <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric" data-qty-input data-line="{{ item.index | plus: 1 }}" aria-label="{{ 'cart.quantity' | t }}">
+            <button type="button" data-qty="{{ item.quantity | plus: 1 }}" data-line="{{ item.index | plus: 1 }}" aria-label="{{ 'cart.increase' | t }}">+</button>
+          </div>
+          <a class="line__remove" href="{{ item.url_to_remove }}" data-qty="0" data-line="{{ item.index | plus: 1 }}" aria-label="{{ 'cart.remove' | t }}: {{ item.product.title | escape }}">{{ 'cart.remove' | t }}</a>
+        </div>
+      </div>
+      <p class="line__price">
+        {%- if item.original_line_price != item.final_line_price -%}<s>{{ item.original_line_price | money }}</s>{%- endif -%}
+        {{ item.final_line_price | money }}
+      </p>
+    </li>
+  {%- endfor -%}
+</ul>

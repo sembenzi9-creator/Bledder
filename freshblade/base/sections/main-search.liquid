@@ -1,0 +1,25 @@
+<section class="page search">
+  <h1>{{ 'search.title' | t }}</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search">
+    <label class="field"><span>{{ 'search.placeholder' | t }}</span><input type="search" id="search-q" name="q" value="{{ search.terms | escape }}"></label>
+    <button class="button" type="submit">{{ 'search.submit' | t }}</button>
+  </form>
+  {%- if search.performed -%}
+    {%- if search.results_count == 0 -%}
+      <p>{{ 'search.none' | t: terms: search.terms }}</p>
+    {%- else -%}
+      <p>{{ 'search.results' | t: count: search.results_count, terms: search.terms }}</p>
+      {%- paginate search.results by 24 -%}
+        <ul class="cards" role="list">
+          {%- for item in search.results -%}
+            <li>{%- if item.object_type == 'product' -%}{%- render 'month-card', product: item, variant: item.selected_or_first_available_variant, month: '' -%}{%- else -%}<a href="{{ item.url }}">{{ item.title }}</a>{%- endif -%}</li>
+          {%- endfor -%}
+        </ul>
+        {%- render 'pagination', paginate: paginate -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+  {%- endif -%}
+</section>
+{% schema %}
+{ "name": "Zoeken", "settings": [] }
+{% endschema %}

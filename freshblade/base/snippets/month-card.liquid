@@ -1,0 +1,28 @@
+{%- comment -%}
+  Gekleurde tegel voor één maand (variant) of een gewoon product.
+  Gebruik: render 'month-card', product: product, variant: variant, month: '2'
+{%- endcomment -%}
+{%- if month != blank -%}
+  {%- assign card_url = variant.url -%}
+  {%- capture card_title -%}{%- render 'variant-name', variant: variant -%}{%- endcapture -%}
+{%- else -%}
+  {%- assign card_url = product.url -%}
+  {%- assign card_title = product.title -%}
+{%- endif -%}
+<a class="card" href="{{ card_url }}" {% if month != blank %}data-month="{{ month }}"{% endif %}>
+  {%- if month != blank -%}<span class="card__stone">{%- render 'stone', month: month, lazy: true -%}</span>{%- endif -%}
+  <span class="card__hang">{%- render 'variant-image', product: product, variant: variant, sizes: '(min-width: 900px) 18vw, 36vw', lazy: true -%}</span>
+  <span class="card__text">
+    <span class="card__title">{{ card_title }}</span>
+    {%- if month != blank -%}{%- assign colour_key = 'month_' | append: month | append: '_name' -%}<span class="card__colour">{{ settings[colour_key] }}</span>{%- endif -%}
+    <span class="card__price">
+      {%- if month != blank -%}
+        {%- if variant.available -%}{%- render 'price', variant: variant -%}{%- else -%}{{ 'product.soon' | t }}{%- endif -%}
+      {%- elsif product.price_varies -%}
+        {%- assign min = product.price_min | money -%}{{ 'collection.from' | t: price: min }}
+      {%- else -%}
+        {%- render 'price', variant: product.selected_or_first_available_variant -%}
+      {%- endif -%}
+    </span>
+  </span>
+</a>

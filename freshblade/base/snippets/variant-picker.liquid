@@ -1,0 +1,50 @@
+{%- comment -%}
+  Kiezer voor varianten. Bij geboortemaanden zijn het 12 stenen op volgorde, bij één gewone optie losse knoppen,
+  bij meer opties een lijst. Elke keuze is het veld "id" van het formulier, dus het werkt ook zonder JavaScript.
+  Gebruik: render 'variant-picker', product: product, current: variant, uid: section.id
+{%- endcomment -%}
+{%- capture map -%}{%- render 'month-map', product: product -%}{%- endcapture -%}
+{%- assign months = map | strip | split: ',' -%}
+{%- if months.first != 'geen' -%}
+  <fieldset class="stones">
+    <legend class="visually-hidden">{{ 'product.choose_month' | t }}</legend>
+    {%- for n in (1..12) -%}
+      {%- assign month = n | append: '' -%}
+      {%- for variant in product.variants -%}
+        {%- if months[forloop.index0] == month -%}
+          {%- assign name_key = 'months.m' | append: month -%}
+          {%- assign short_key = 'months.short.m' | append: month -%}
+          <label class="stone{% unless variant.available %} stone--soon{% endunless %}" data-month="{{ month }}">
+            <input type="radio" name="id" id="Variant-{{ uid }}-{{ variant.id }}" value="{{ variant.id }}" data-pick="{{ month }}" {% if variant.id == current.id %}checked{% endif %}>
+            {%- render 'stone', month: month -%}
+            <span class="stone__name">
+              <span class="visually-hidden">{{ name_key | t }}{% unless variant.available %}, {{ 'product.soon' | t }}{% endunless %}</span>
+              <span class="stone__long" aria-hidden="true">{{ name_key | t }}</span>
+              <span class="stone__short" aria-hidden="true">{{ short_key | t }}</span>
+            </span>
+          </label>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  </fieldset>
+{%- elsif product.has_only_default_variant -%}
+  <input type="hidden" name="id" value="{{ current.id }}">
+{%- elsif product.options.size > 1 -%}
+  <label class="field">
+    <span>{{ 'product.choose_variant' | t }}</span>
+    <select name="id" id="Variant-{{ uid }}">
+      {%- for variant in product.variants -%}
+        <option value="{{ variant.id }}" {% if variant.id == current.id %}selected{% endif %}>
+          {{- variant.title }}{% unless variant.available %} ({{ 'product.soon' | t }}){% endunless -%}
+        </option>
+      {%- endfor -%}
+    </select>
+  </label>
+{%- else -%}
+  <fieldset class="pills">
+    <legend>{{ product.options.first }}</legend>
+    {%- for variant in product.variants -%}
+      <label class="pill"><input type="radio" name="id" id="Variant-{{ uid }}-{{ variant.id }}" value="{{ variant.id }}" {% if variant.id == current.id %}checked{% endif %}><span>{{ variant.option1 }}</span></label>
+    {%- endfor -%}
+  </fieldset>
+{%- endif -%}

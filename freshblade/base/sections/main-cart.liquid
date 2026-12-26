@@ -1,0 +1,22 @@
+<section class="cart">
+  <h1>{{ 'cart.title' | t }}</h1>
+  <div data-cart-body data-section="{{ section.id }}" data-count="{{ cart.item_count }}">
+    {%- if cart.item_count > 0 -%}
+      <form class="cart__form" action="{{ routes.cart_url }}" method="post">
+        <div>
+          {%- render 'cart-lines' -%}
+          <noscript><button class="button" type="submit" name="update">{{ 'cart.update' | t }}</button></noscript>
+        </div>
+        {%- render 'cart-summary' -%}
+      </form>
+    {%- else -%}
+      <div class="cart-empty">
+        <p>{{ 'cart.empty' | t }}</p>
+        <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'cart.empty_cta' | t }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "Winkelwagen", "settings": [] }
+{% endschema %}

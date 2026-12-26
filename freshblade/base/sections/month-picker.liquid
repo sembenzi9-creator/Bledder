@@ -1,0 +1,52 @@
+{%- liquid
+  assign product = section.settings.product
+  capture start_month
+    render 'start-month'
+  endcapture
+  assign start_month = start_month | strip
+  capture map
+    render 'month-map', product: product
+  endcapture
+  assign months = map | strip | split: ','
+  assign current = product.selected_or_first_available_variant
+  for variant in product.variants
+    if months[forloop.index0] == start_month
+      assign current = variant
+    endif
+  endfor
+  capture month
+    render 'month-number', value: current.option1
+  endcapture
+  assign month = month | strip
+  assign colour_key = 'month_' | append: month | append: '_name'
+-%}
+<section class="picker" id="kies-je-maand">
+  {%- if product != blank -%}
+    <month-form class="picker__inner">
+      {%- form 'product', product, id: 'picker-form', class: 'picker__form', novalidate: 'novalidate' -%}
+        <h2 class="picker__question">{{ section.settings.heading | escape }}</h2>
+        <div class="picker__stones">{%- render 'variant-picker', product: product, current: current, uid: section.id -%}</div>
+        <div class="picker__answer">
+          <p class="picker__month" data-title aria-live="polite">{%- render 'variant-name', variant: current -%}</p>
+          <p class="picker__colour">{{ product.title }}, <span data-colour>{{ settings[colour_key] }}</span></p>
+          <p class="picker__price price" data-price>{%- render 'price', variant: current -%}</p>
+          {%- render 'buy-button', variant: current -%}
+          <p class="picker__note">{{ section.settings.note | escape }} <a href="{{ product.url }}" data-product-link>{{ 'product.view' | t }}</a></p>
+          <p class="form-error" role="alert" data-error hidden></p>
+        </div>
+      {%- endform -%}
+      <div class="picker__hang" data-hang>
+        {%- render 'variant-image', product: product, variant: current, sizes: '(min-width: 900px) 34vw, 60vw' -%}
+      </div>
+      {%- render 'variant-data', product: product -%}
+    </month-form>
+  {%- else -%}
+    <p class="empty">{{ 'product.empty' | t }}</p>
+  {%- endif -%}
+</section>
+{% schema %}
+{ "name": "Maandkiezer", "settings": [
+  { "type": "product", "id": "product", "label": "Product" },
+  { "type": "text", "id": "heading", "label": "Kop", "default": "Wanneer ben je jarig?" },
+  { "type": "text", "id": "note", "label": "Regel onder de knop" } ], "presets": [ { "name": "Maandkiezer" } ] }
+{% endschema %}

@@ -1,0 +1,69 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page"
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Zijn het echte edelstenen?",
+            "answer": "<p>Nee. De stenen zijn zirkonia: geslepen stenen die in een fabriek worden gemaakt. Je krijgt de kleuren van je geboortemaand, niet de edelstenen zelf.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Waarom zitten er twee stenen aan?",
+            "answer": "<p>De vierkante steen heeft de kleur van je maand. De druppel ernaast heeft een tweede kleur die erbij past. Samen lijken ze op een hartje.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Waar is de armband van gemaakt?",
+            "answer": "<p>Van goudkleurig roestvrij staal. Hij is niet van goud.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Kan ik de armband strakker of losser dragen?",
+            "answer": "<p>Ja. Bij de sluiting zit een verlengkettinkje met extra ogen, zodat je zelf kiest hoe strak hij zit.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Wanneer heb ik mijn bestelling?",
+            "answer": "<p>Reken op 8 tot 18 dagen. Verzending binnen Nederland is gratis.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "Kan ik hem terugsturen?",
+            "answer": "<p>Ja. Je hebt 14 dagen bedenktijd nadat je de armband hebt ontvangen. Hoe het werkt lees je bij <a href=\"/pages/retourneren\">Retourneren</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "heading": "Veelgestelde vragen"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "faq"
+  ]
+}

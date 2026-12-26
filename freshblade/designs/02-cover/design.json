@@ -1,0 +1,7 @@
+{ "name": "Cover", "fonts": [
+  { "family": "Bodoni Moda", "file": "@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-standard-normal.woff2", "weight": "400 900" },
+  { "family": "Bodoni Moda", "file": "@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-standard-italic.woff2", "weight": "400 900", "style": "italic" },
+  { "family": "Hanken Grotesk", "file": "@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2", "weight": "300 800" } ],
+  "display": "\"Bodoni Moda\", Didot, \"Bodoni MT\", serif", "body": "\"Hanken Grotesk\", \"Helvetica Neue\", Arial, sans-serif",
+  "settings": { "start_month": "7" },
+  "index": { "sections": { "hero": { "blocks": { "l1": { "type": "line", "settings": { "title": "Twee stenen", "text": "voor elke maand" } }, "l2": { "type": "line", "settings": { "title": "Cadeau nodig?", "text": "Een verjaardag weten is genoeg" } } }, "block_order": ["l1", "l2"] } } } }

@@ -1,0 +1,543 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Freshblade Geboortesteen",
+    "theme_version": "1.0.0",
+    "theme_author": "Freshblade",
+    "theme_documentation_url": "https://help.shopify.com/nl/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/nl"
+  },
+  {
+    "name": "Maanden",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "De gekozen geboortemaand bepaalt de kleur van de hele winkel."
+      },
+      {
+        "type": "select",
+        "id": "start_month",
+        "label": "Maand bij het eerste bezoek",
+        "default": "auto",
+        "options": [
+          {
+            "value": "auto",
+            "label": "De huidige maand"
+          },
+          {
+            "value": "1",
+            "label": "Januari"
+          },
+          {
+            "value": "2",
+            "label": "Februari"
+          },
+          {
+            "value": "3",
+            "label": "Maart"
+          },
+          {
+            "value": "4",
+            "label": "April"
+          },
+          {
+            "value": "5",
+            "label": "Mei"
+          },
+          {
+            "value": "6",
+            "label": "Juni"
+          },
+          {
+            "value": "7",
+            "label": "Juli"
+          },
+          {
+            "value": "8",
+            "label": "Augustus"
+          },
+          {
+            "value": "9",
+            "label": "September"
+          },
+          {
+            "value": "10",
+            "label": "Oktober"
+          },
+          {
+            "value": "11",
+            "label": "November"
+          },
+          {
+            "value": "12",
+            "label": "December"
+          }
+        ]
+      },
+      {
+        "type": "header",
+        "content": "Januari"
+      },
+      {
+        "type": "text",
+        "id": "month_1_name",
+        "label": "Kleuren in woorden",
+        "default": "rood en groen"
+      },
+      {
+        "type": "color",
+        "id": "month_1_a",
+        "label": "Vierkante steen",
+        "default": "#C4202A"
+      },
+      {
+        "type": "color",
+        "id": "month_1_b",
+        "label": "Druppel",
+        "default": "#17693F"
+      },
+      {
+        "type": "color",
+        "id": "month_1_field",
+        "label": "Achtergrond",
+        "default": "#FF9088"
+      },
+      {
+        "type": "color",
+        "id": "month_1_ink",
+        "label": "Tekst op die achtergrond",
+        "default": "#3F0508"
+      },
+      {
+        "type": "header",
+        "content": "Februari"
+      },
+      {
+        "type": "text",
+        "id": "month_2_name",
+        "label": "Kleuren in woorden",
+        "default": "donkerpaars en geel"
+      },
+      {
+        "type": "color",
+        "id": "month_2_a",
+        "label": "Vierkante steen",
+        "default": "#4B1A73"
+      },
+      {
+        "type": "color",
+        "id": "month_2_b",
+        "label": "Druppel",
+        "default": "#F2C81B"
+      },
+      {
+        "type": "color",
+        "id": "month_2_field",
+        "label": "Achtergrond",
+        "default": "#B79AE8"
+      },
+      {
+        "type": "color",
+        "id": "month_2_ink",
+        "label": "Tekst op die achtergrond",
+        "default": "#23083F"
+      },
+      {
+        "type": "header",
+        "content": "Maart"
+      },
+      {
+        "type": "text",
+        "id": "month_3_name",
+        "label": "Kleuren in woorden",
+        "default": "lichtblauw en donkerblauw"
+      },
+      {
+        "type": "color",
+        "id": "month_3_a",
+        "label": "Vierkante steen",
+        "default": "#45C6F2"
+      },
+      {
+        "type": "color",
+        "id": "month_3_b",
+        "label": "Druppel",
+        "default": "#102A7D"
+      },
+      {
+        "type": "color",
+        "id": "month_3_field",
+        "label": "Achtergrond",
+        "default": "#8FDDF7"
+      },
+      {
+        "type": "color",
+        "id": "month_3_ink",
+        "label": "Tekst op die achtergrond",
+        "default": "#071B47"
+      },
+      {
+        "type": "header",
+        "content": "April"
+      },
+      {
+        "type": "text",
+        "id": "month_4_name",
+        "label": "Kleuren in woorden",
+        "default": "wit en rood"
+      },
+      {
+        "type": "color",
+        "id": "month_4_a",
+        "label": "Vierkante steen",
+        "default": "#D5D3EA"
+      },
+      {
+        "type": "color",
+        "id": "month_4_b",
+        "label": "Druppel",
+        "default": "#8E1020"
+      },
+      {
+        "type": "color",
+        "id": "month_4_field",
+        "label": "Achtergrond",
+        "default": "#E4E3F2"
+      },
+      {
+        "type": "color",
+        "id": "month_4_ink",
+        "label": "Tekst op die achtergrond",
+        "default": "#1D1930"
+      },
+      {
+        "type": "header",
+        "content": "Mei"
+      },
+      {
+        "type": "text",
+        "id": "month_5_name",
+        "label": "Kleuren in woorden",
+        "default": "groen en lichtblauw"
+      },
+      {
+        "type": "color",
+        "id": "month_5_a",
+        "label": "Vierkante steen",
+        "default": "#0C8A4F"
+      },
+      {
+        "type": "color",
+        "id": "month_5_b",
+        "label": "Druppel",
+        "default": "#6CC5EE"
+      },
+      {
+        "type": "color",
+        "id": "month_5_field",
+        "label": "Achtergrond",
+        "default": "#6FD199"
+      },
+      {
+        "type": "color",
+        "id": "month_5_ink",
+        "label": "Tekst op die achtergrond",
+        "default": "#032E1B"
+      },
+      {
+        "type": "header",
+        "content": "Juni"
+      },
+      {
+        "type": "text",
+        "id": "month_6_name",
+        "label": "Kleuren in woorden",
+        "default": "lichtpaars en wit"
+      },
+      {
+        "type": "color",
+        "id": "month_6_a",
+        "label": "Vierkante steen",
+        "default": "#BBA4EC"
+      },
+      {
+        "type": "color",
+        "id": "month_6_b",
+        "label": "Druppel",
+        "default": "#E9E9EC"
+      },
+      {
+        "type": "color",
+        "id": "month_6_field",
+        "label": "Achtergrond",
+        "default": "#CDBDF5"
+      },
+      {
+        "type": "color",
+        "id": "month_6_ink",
+        "label": "Tekst op die achtergrond",
+        "default": "#241748"
+      },
+      {
+        "type": "header",
+        "content": "Juli"
+      },
+      {
+        "type": "text",
+        "id": "month_7_name",
+        "label": "Kleuren in woorden",
+        "default": "rozerood en blauw"
+      },
+      {
+        "type": "color",
+        "id": "month_7_a",
+        "label": "Vierkante steen",
+        "default": "#D9308C"
+      },
+      {
+        "type": "color",
+        "id": "month_7_b",
+        "label": "Druppel",
+        "default": "#1277C4"
+      },
+      {
+        "type": "color",
+        "id": "month_7_field",
+        "label": "Achtergrond",
+        "default": "#FF86BE"
+      },
+      {
+        "type": "color",
+        "id": "month_7_ink",
+        "label": "Tekst op die achtergrond",
+        "default": "#45062B"
+      },
+      {
+        "type": "header",
+        "content": "Augustus"
+      },
+      {
+        "type": "text",
+        "id": "month_8_name",
+        "label": "Kleuren in woorden",
+        "default": "olijfgroen en paars"
+      },
+      {
+        "type": "color",
+        "id": "month_8_a",
+        "label": "Vierkante steen",
+        "default": "#6B7F22"
+      },
+      {
+        "type": "color",
+        "id": "month_8_b",
+        "label": "Druppel",
+        "default": "#4A2AA0"
+      },
+      {
+        "type": "color",
+        "id": "month_8_field",
+        "label": "Achtergrond",
+        "default": "#B9CB62"
+      },
+      {
+        "type": "color",
+        "id": "month_8_ink",
+        "label": "Tekst op die achtergrond",
+        "default": "#1E2606"
+      },
+      {
+        "type": "header",
+        "content": "September"
+      },
+      {
+        "type": "text",
+        "id": "month_9_name",
+        "label": "Kleuren in woorden",
+        "default": "donkerblauw en lila"
+      },
+      {
+        "type": "color",
+        "id": "month_9_a",
+        "label": "Vierkante steen",
+        "default": "#173A8F"
+      },
+      {
+        "type": "color",
+        "id": "month_9_b",
+        "label": "Druppel",
+        "default": "#B79BE0"
+      },
+      {
+        "type": "color",
+        "id": "month_9_field",
+        "label": "Achtergrond",
+        "default": "#86A3F2"
+      },
+      {
+        "type": "color",
+        "id": "month_9_ink",
+        "label": "Tekst op die achtergrond",
+        "default": "#08134A"
+      },
+      {
+        "type": "header",
+        "content": "Oktober"
+      },
+      {
+        "type": "text",
+        "id": "month_10_name",
+        "label": "Kleuren in woorden",
+        "default": "roze en rood"
+      },
+      {
+        "type": "color",
+        "id": "month_10_a",
+        "label": "Vierkante steen",
+        "default": "#EE86BE"
+      },
+      {
+        "type": "color",
+        "id": "month_10_b",
+        "label": "Druppel",
+        "default": "#B3063E"
+      },
+      {
+        "type": "color",
+        "id": "month_10_field",
+        "label": "Achtergrond",
+        "default": "#FFB0DA"
+      },
+      {
+        "type": "color",
+        "id": "month_10_ink",
+        "label": "Tekst op die achtergrond",
+        "default": "#4A0A2A"
+      },
+      {
+        "type": "header",
+        "content": "November"
+      },
+      {
+        "type": "text",
+        "id": "month_11_name",
+        "label": "Kleuren in woorden",
+        "default": "geel en olijfgroen"
+      },
+      {
+        "type": "color",
+        "id": "month_11_a",
+        "label": "Vierkante steen",
+        "default": "#F5AE14"
+      },
+      {
+        "type": "color",
+        "id": "month_11_b",
+        "label": "Druppel",
+        "default": "#7A7B14"
+      },
+      {
+        "type": "color",
+        "id": "month_11_field",
+        "label": "Achtergrond",
+        "default": "#FFC93C"
+      },
+      {
+        "type": "color",
+        "id": "month_11_ink",
+        "label": "Tekst op die achtergrond",
+        "default": "#352400"
+      },
+      {
+        "type": "header",
+        "content": "December"
+      },
+      {
+        "type": "text",
+        "id": "month_12_name",
+        "label": "Kleuren in woorden",
+        "default": "blauw en roze"
+      },
+      {
+        "type": "color",
+        "id": "month_12_a",
+        "label": "Vierkante steen",
+        "default": "#0B63B0"
+      },
+      {
+        "type": "color",
+        "id": "month_12_b",
+        "label": "Druppel",
+        "default": "#F29CC2"
+      },
+      {
+        "type": "color",
+        "id": "month_12_field",
+        "label": "Achtergrond",
+        "default": "#6FB4F2"
+      },
+      {
+        "type": "color",
+        "id": "month_12_ink",
+        "label": "Tekst op die achtergrond",
+        "default": "#03234A"
+      }
+    ]
+  },
+  {
+    "name": "Letters",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "use_brand_fonts",
+        "label": "Gebruik de letters van dit thema",
+        "info": "Zet uit om hieronder zelf letters te kiezen.",
+        "default": true
+      },
+      {
+        "type": "font_picker",
+        "id": "type_heading",
+        "label": "Koppen",
+        "default": "assistant_n4"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body",
+        "label": "Tekst",
+        "default": "assistant_n4"
+      }
+    ]
+  },
+  {
+    "name": "Winkelgegevens",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      },
+      {
+        "type": "text",
+        "id": "contact_email",
+        "label": "E-mailadres voor klanten",
+        "info": "Staat op de contactpagina en in de footer."
+      }
+    ]
+  },
+  {
+    "name": "Winkelwagen",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "cart_drawer",
+        "label": "Open de winkelwagen aan de zijkant",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "cart_note",
+        "label": "Regel onder het totaal"
+      }
+    ]
+  }
+]

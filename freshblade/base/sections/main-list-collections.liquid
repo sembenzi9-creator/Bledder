@@ -1,0 +1,8 @@
+<section class="page"><h1>{{ page_title }}</h1>
+  <ul class="cards" role="list">
+    {%- for collection in collections -%}<li><a class="card" href="{{ collection.url }}"><span class="card__hang">{%- if collection.featured_image -%}{{ collection.featured_image | image_url: width: 782 | image_tag: loading: 'lazy' }}{%- endif -%}</span><span class="card__text"><span class="card__title">{{ collection.title }}</span></span></a></li>{%- endfor -%}
+  </ul>
+</section>
+{% schema %}
+{ "name": "Alle collecties", "settings": [] }
+{% endschema %}

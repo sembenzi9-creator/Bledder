@@ -1,0 +1,6 @@
+{ "name": "Kaartspel", "fonts": [
+  { "family": "Young Serif", "file": "@fontsource/young-serif/files/young-serif-latin-400-normal.woff2", "weight": "400" },
+  { "family": "Alegreya Sans", "file": "@fontsource/alegreya-sans/files/alegreya-sans-latin-400-normal.woff2", "weight": "400" },
+  { "family": "Alegreya Sans", "file": "@fontsource/alegreya-sans/files/alegreya-sans-latin-700-normal.woff2", "weight": "700", "suffix": "-700" } ],
+  "display": "\"Young Serif\", Georgia, serif", "body": "\"Alegreya Sans\", \"Gill Sans\", Arial, sans-serif",
+  "settings": { "start_month": "1" } }

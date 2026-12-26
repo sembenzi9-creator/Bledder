@@ -1,0 +1,64 @@
+/* 03 Nacht: een donker juwelenkistje. De twee stenen geven het licht. */
+@property --a { syntax: "<color>"; inherits: true; initial-value: #EE86BE; }
+@property --b { syntax: "<color>"; inherits: true; initial-value: #B3063E; }
+html { transition: --a .9s ease, --b .9s ease; }
+:root { --bg: #190710; --fg: #fbe9ee; --wine: #2a0d1b; --btn-bg: #fbe9ee; --btn-fg: #190710; --btn-radius: 99px; color-scheme: dark; }
+h1, h2 { line-height: .98; }
+.announce { background: var(--wine); }
+.header { position: relative; z-index: 3; }
+.header__nav a, .header__cart { font-weight: 400; }
+
+.hero { position: relative; margin-top: -84px; height: clamp(600px, 100svh, 940px); overflow: hidden; isolation: isolate; display: grid; justify-items: center; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; mask-image: linear-gradient(#000 74%, transparent); background:
+  radial-gradient(42% 58% at 36% 66%, color-mix(in srgb, var(--a) 82%, transparent), transparent 72%),
+  radial-gradient(42% 58% at 64% 70%, color-mix(in srgb, var(--b) 86%, transparent), transparent 72%); }
+.hero__ring { position: absolute; left: 50%; bottom: clamp(56px, 11svh, 110px); width: clamp(760px, 71vw, 1160px); translate: -49% 0; filter: drop-shadow(0 24px 30px rgb(0 0 0 / .55)); }
+.hero__ring img { width: 100%; max-width: none; }
+.hero__text { position: relative; align-self: start; margin-top: clamp(120px, 20svh, 190px); display: grid; justify-items: center; gap: 14px; text-align: center; padding: 0 16px; }
+.hero h1 { font-size: clamp(3.75rem, 8.2vw, 8.25rem); line-height: .92; }
+.hero .rte { max-width: 30ch; font-size: 1.125rem; }
+.is-new img { animation: glow 1s ease; } @keyframes glow { from { opacity: 0; filter: brightness(2.2); } }
+@media (max-width: 860px) { .hero { height: 660px; } .hero__ring { bottom: 34px; } .hero__text { margin-top: 116px; } .hero h1 { font-size: 4.25rem; } .hero .rte { max-width: 26ch; font-size: 1.0625rem; } }
+
+.picker { background: linear-gradient(var(--bg), var(--wine) 40%, var(--bg)); }
+.picker__inner { display: block; padding-inline: 0; text-align: center; }
+.picker__question { font-size: clamp(2.75rem, 6vw, 6rem); padding: 0 16px 28px; }
+.picker__hang { display: none; }
+.stones { display: flex; gap: 0; align-items: center; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 28px max(var(--gutter), 0px); }
+.stones::-webkit-scrollbar { display: none; }
+.stone { flex: 1 0 92px; scroll-snap-align: center; opacity: .5; transition: opacity .4s, flex-basis .5s cubic-bezier(.2, .8, .2, 1), flex-grow .5s; padding: 20px 6px; }
+.stone:hover { opacity: .85; }
+.stone:has(:checked) { opacity: 1; flex: 2.6 0 200px; background: radial-gradient(closest-side, color-mix(in srgb, var(--a) 55%, transparent), transparent); }
+.stone .stone-img { width: 100%; max-width: 246px; }
+.stone__name { font-size: 1rem; } .stone__long { display: inline; } .stone__short { display: none; }
+.stone:has(:checked) .stone__name { opacity: 0; }
+.picker__answer { justify-items: center; padding: 0 16px; margin-top: -30px; }
+.picker__month { font: 400 clamp(4rem, 11vw, 10rem)/.9 var(--display); }
+.picker__price { font-size: 1.75rem; }
+.picker .button { min-width: 280px; }
+.picker__note { font-size: .9375rem; }
+
+.facts { align-items: center; padding: 0 var(--gutter); }
+.facts__media { padding: clamp(0px, 4vw, 60px); } .facts__media img { border-radius: 999px 999px 0 0; aspect-ratio: 3 / 4; }
+.facts__text { padding-inline: 0; } .facts h2, .look h2, .gift h2, .faq h2 { font-size: clamp(2.75rem, 6vw, 6rem); }
+.facts dt { font: 400 1.75rem/1.1 var(--display); }
+.look__photo img { border-radius: 4px; }
+.gift { margin: 0 var(--gutter); background: linear-gradient(110deg, var(--b), var(--a)); color: #190710; border-radius: 12px; overflow: hidden; transition: background .6s; }
+.gift__media { background: #fff; } .gift__text { background: rgb(255 255 255 / .8); height: 100%; align-content: center; }
+.gift .button { --btn-bg: #190710; --btn-fg: #fbe9ee; }
+.footer { background: var(--wine); } .footer h2 { font-size: 1.75rem; }
+
+.collection h1 { font-size: clamp(3.25rem, 9vw, 9rem); text-align: center; } .collection__head { justify-items: center; text-align: center; }
+.cards { gap: 1px; background: color-mix(in srgb, var(--fg) 16%, transparent); border-block: 1px solid color-mix(in srgb, var(--fg) 16%, transparent); }
+.cards li { background: var(--bg); }
+.card { text-align: center; background: radial-gradient(60% 46% at 44% 62%, color-mix(in srgb, var(--a) 60%, transparent), transparent); transition: background .3s; }
+.card:hover { background: radial-gradient(80% 60% at 44% 62%, var(--a), transparent); }
+.card__title { font: 400 2.25rem/1.05 var(--display); }
+.product h1 { font-size: clamp(2.75rem, 5vw, 5rem); }
+.product__stage { background: radial-gradient(34% 34% at 38% 66%, color-mix(in srgb, var(--a) 80%, transparent), transparent), radial-gradient(34% 34% at 62% 66%, color-mix(in srgb, var(--b) 80%, transparent), transparent); }
+.product__month { font: 400 2.5rem/1 var(--display); }
+.product .stones { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 0; overflow: visible; } .product .stone, .product .stone:has(:checked) { padding: 8px 4px; } .product .stone__name { font-size: .8125rem; opacity: 1 !important; } .product .stone__long { display: none; } .product .stone__short { display: inline; }
+.line__image { background: radial-gradient(closest-side, color-mix(in srgb, var(--a) 70%, transparent), transparent); }
+.drawer { background: var(--wine); }
+dialog::backdrop { background: rgb(10 2 6 / .7); }
+@media (min-width: 600px) { .hero__ring { width: clamp(540px, 71vw, 1160px); } }

@@ -1,0 +1,5 @@
+{ "name": "Luid", "fonts": [
+  { "family": "Dela Gothic One", "file": "@fontsource/dela-gothic-one/files/dela-gothic-one-latin-400-normal.woff2", "weight": "400" },
+  { "family": "Work Sans", "file": "@fontsource-variable/work-sans/files/work-sans-latin-wght-normal.woff2", "weight": "300 800" } ],
+  "display": "\"Dela Gothic One\", Impact, sans-serif", "body": "\"Work Sans\", Arial, sans-serif",
+  "settings": { "start_month": "12" }, "index": { "settings": { "hero": { "product": "geboortesteen-armband" } } } }

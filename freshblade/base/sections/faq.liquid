@@ -1,0 +1,16 @@
+<section class="faq">
+  <h2>{{ section.settings.heading | escape }}</h2>
+  <div class="faq__list">
+    {%- for block in section.blocks -%}
+      <details {{ block.shopify_attributes }}>
+        <summary>{{ block.settings.question | escape }}</summary>
+        <div class="rte">{{ block.settings.answer }}</div>
+      </details>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "Veelgestelde vragen", "settings": [ { "type": "text", "id": "heading", "label": "Kop", "default": "Veelgestelde vragen" } ],
+  "blocks": [ { "type": "question", "name": "Vraag", "settings": [ { "type": "text", "id": "question", "label": "Vraag" }, { "type": "richtext", "id": "answer", "label": "Antwoord" } ] } ],
+  "presets": [ { "name": "Veelgestelde vragen" } ] }
+{% endschema %}

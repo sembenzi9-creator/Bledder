@@ -1,0 +1,33 @@
+{%- comment -%}
+  Haalt de geboortemaand uit een variantnaam, als nummer 1 t/m 12. Leeg als er geen maand in staat.
+  Werkt met Nederlandse en Engelse namen, zoals "Februari" of "February Dark Purple".
+  Gebruik: capture + render 'month-number', value: variant.option1
+{%- endcomment -%}
+{%- liquid
+  assign v = value | downcase
+  if v contains 'januar'
+    echo '1'
+  elsif v contains 'februar'
+    echo '2'
+  elsif v contains 'maart' or v contains 'march'
+    echo '3'
+  elsif v contains 'april'
+    echo '4'
+  elsif v contains 'juni' or v contains 'june'
+    echo '6'
+  elsif v contains 'juli' or v contains 'july'
+    echo '7'
+  elsif v contains 'august'
+    echo '8'
+  elsif v contains 'september'
+    echo '9'
+  elsif v contains 'oktober' or v contains 'october'
+    echo '10'
+  elsif v contains 'november'
+    echo '11'
+  elsif v contains 'december'
+    echo '12'
+  elsif v == 'mei' or v == 'may' or v contains 'mei ' or v contains 'may '
+    echo '5'
+  endif
+-%}

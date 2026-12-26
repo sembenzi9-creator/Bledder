@@ -1,0 +1,21 @@
+<section class="stones-list">
+  <ul role="list">
+    {%- for block in section.blocks -%}
+      {%- assign month = block.settings.month -%}
+      {%- assign colour_key = 'month_' | append: month | append: '_name' -%}
+      <li data-month="{{ month }}" {{ block.shopify_attributes }}>
+        {%- render 'stone', month: month, lazy: true -%}
+        <h2>{{ block.settings.title | escape }}</h2>
+        <p>{{ settings[colour_key] | capitalize }}</p>
+        <p>{{ block.settings.text | escape }}</p>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+{% schema %}
+{ "name": "Stenen per maand", "settings": [], "max_blocks": 12,
+  "blocks": [ { "type": "month", "name": "Maand", "settings": [
+    { "type": "select", "id": "month", "label": "Maand", "default": "1", "options": [ {"value":"1","label":"Januari"},{"value":"2","label":"Februari"},{"value":"3","label":"Maart"},{"value":"4","label":"April"},{"value":"5","label":"Mei"},{"value":"6","label":"Juni"},{"value":"7","label":"Juli"},{"value":"8","label":"Augustus"},{"value":"9","label":"September"},{"value":"10","label":"Oktober"},{"value":"11","label":"November"},{"value":"12","label":"December"} ] },
+    { "type": "text", "id": "title", "label": "Titel" }, { "type": "text", "id": "text", "label": "Tekst" } ] } ],
+  "presets": [ { "name": "Stenen per maand" } ] }
+{% endschema %}

@@ -1,0 +1,38 @@
+/* 06 Stil: alleen de armband. Kopen doe je midden in de ring. */
+:root { --bg: #fff; --fg: #191919; --soft: #f1f1f0; --btn-radius: 99px; --gap: clamp(80px, 13vw, 200px); }
+body { font-size: 1.0625rem; font-weight: 350; }
+h1, h2, .picker__month, .card__title, .product__month { font-weight: 300; letter-spacing: -.035em; line-height: 1; }
+.button { font-weight: 500; }
+.announce { font-size: .8125rem; padding-block: 12px 0; color: #5b5b5b; }
+.header { font-size: .9375rem; } .count { background: none; color: inherit; border: 1px solid currentColor; }
+
+.picker__inner { display: grid; grid-template: "ring" auto "stones" auto / minmax(0, 1fr); padding: 0 var(--gutter) clamp(24px, 4vw, 48px); gap: 12px; justify-items: center; }
+.picker__form { display: contents; }
+.picker__question { grid-area: ring; align-self: start; justify-self: start; font-size: clamp(1.5rem, 2.4vw, 2.25rem); max-width: 7em; margin-top: 8px; }
+.picker__hang { grid-area: ring; width: min(74svh, 92vw); }
+.picker__answer { grid-area: ring; z-index: 1; align-self: center; justify-items: center; text-align: center; gap: 6px; max-width: min(340px, 62vw); margin-top: 2svh; }
+.picker__month { font: 300 clamp(3rem, 7vw, 6.5rem)/1 var(--display); letter-spacing: -.045em; }
+.picker__colour { font-size: .9375rem; color: #5b5b5b; } .picker__price { font-size: 1.25rem; } .picker .button { margin-top: 10px; min-height: 48px; } .picker__note { font-size: .8125rem; color: #5b5b5b; margin-top: 6px; }
+.picker__stones { grid-area: stones; width: 100%; max-width: 1120px; }
+.stones { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.stone { padding: 10px 2px 8px; transition: transform .35s cubic-bezier(.2, .8, .2, 1); } .stone .stone-img { width: 62px; } .stone:hover { transform: translateY(-4px); }
+.stone::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: transparent; } .stone:has(:checked)::after { background: var(--fg); } .stone:has(:checked) .stone__name { font-weight: 600; }
+.is-new img { animation: turn 1s cubic-bezier(.2, .8, .2, 1); } @keyframes turn { from { transform: rotate(24deg); opacity: 0; } }
+@media (max-width: 860px) { .stones { grid-template-columns: repeat(6, minmax(0, 1fr)); } .stone .stone-img { width: 46px; } .picker__question { position: static; justify-self: center; text-align: center; grid-area: auto; order: -1; max-width: none; } .picker__inner { grid-template: "q" auto "ring" auto "stones" auto / minmax(0, 1fr); } .picker__question { grid-area: q; } .picker__hang { width: 104%; max-width: none; margin: 0 -2%; } .picker__note { display: none; } .picker__answer { margin-top: 18px; gap: 2px; } .picker .button { min-height: 44px; padding: 8px 22px; } }
+
+.hero { display: grid; gap: 28px; }
+.hero__media { position: relative; } .hero__media img { width: 100%; height: min(100svh, 960px); object-fit: cover; object-position: 50% 45%; } .hero figcaption { padding: 10px var(--gutter) 0; font-size: .8125rem; color: #5b5b5b; }
+.hero__text { padding: 0 var(--gutter); display: grid; gap: 18px; justify-items: start; } .hero h1 { font-size: clamp(3rem, 9vw, 9rem); } .hero .rte { max-width: 34ch; font-size: 1.1875rem; } .hero .button { display: none; }
+@media (min-width: 900px) { .hero__text { grid-template-columns: 8fr 4fr; align-items: end; } }
+
+.facts { padding: var(--gap) var(--gutter) 0; gap: 40px clamp(24px, 8vw, 140px); } .facts__text { padding: 0; } .facts h2, .look h2, .gift h2, .faq h2 { font-size: clamp(2.25rem, 4.6vw, 4.5rem); }
+.facts__media img { aspect-ratio: 4 / 5; } .facts dl { grid-template-columns: 1fr; gap: 0; } .facts dl > div { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); } .facts dt { font-weight: 500; }
+@media (max-width: 480px) { .facts dl > div { grid-template-columns: 1fr; gap: 2px; } }
+.look figcaption { font-size: .8125rem; color: #5b5b5b; }
+.gift { background: var(--soft); } .gift__media img { mix-blend-mode: multiply; }
+.footer { border-top: 1px solid var(--line); } .footer h2 { font-size: 1rem; font-weight: 500; letter-spacing: 0; } .footer__logo { opacity: .08; }
+
+.collection h1 { font-size: clamp(2.75rem, 7vw, 7rem); } .card { padding: 12px 10px 40px; } .card__hang { padding: 0 4%; transition: opacity .3s; } .card__title { font-size: 1.375rem; letter-spacing: -.02em; } .card__colour { color: #5b5b5b; } .card__text { text-align: center; } .card:hover .card__title { text-decoration: underline; text-underline-offset: .2em; }
+.cards { padding: 0 calc(var(--gutter) - 10px); }
+.product h1 { font-size: clamp(2.25rem, 4vw, 3.75rem); } .product__stage { background: var(--soft); padding: 6%; } .product__month { font-size: 1.5rem; } .product .stones { grid-template-columns: repeat(6, minmax(0, 1fr)); } .product .stone .stone-img { width: 54px; }
+.line__image { background: var(--soft); }

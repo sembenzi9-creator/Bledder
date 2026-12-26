@@ -1,0 +1,5 @@
+{ "name": "Snoep", "fonts": [
+  { "family": "Bagel Fat One", "file": "@fontsource/bagel-fat-one/files/bagel-fat-one-latin-400-normal.woff2", "weight": "400" },
+  { "family": "Nunito", "file": "@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2", "weight": "300 900" } ],
+  "display": "\"Bagel Fat One\", \"Arial Rounded MT Bold\", sans-serif", "body": "\"Nunito\", \"Arial Rounded MT Bold\", Arial, sans-serif",
+  "settings": { "start_month": "7" } }

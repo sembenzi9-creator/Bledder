@@ -1,0 +1,128 @@
+{
+  "accessibility": {
+    "skip": "Naar de inhoud",
+    "close": "Sluiten",
+    "menu": "Menu",
+    "main_nav": "Hoofdmenu",
+    "footer_nav": "Footermenu",
+    "gallery": "Productfoto's",
+    "show_photo": "Toon foto {{ index }}",
+    "error": "Er ging iets mis. Probeer het opnieuw."
+  },
+  "header": {
+    "cart": "Winkelwagen",
+    "cart_count": "Winkelwagen, {{ count }} artikelen",
+    "account": "Account",
+    "search": "Zoeken"
+  },
+  "product": {
+    "choose_month": "Kies je geboortemaand",
+    "choose_variant": "Kies een uitvoering",
+    "add": "In winkelwagen",
+    "adding": "Bezig...",
+    "soon": "Binnenkort",
+    "soon_text": "Deze maand is nog niet te bestellen.",
+    "tax": "Inclusief btw",
+    "price": "Prijs",
+    "sale_price": "Aanbiedingsprijs",
+    "regular_price": "Normale prijs",
+    "view": "Bekijk de armband",
+    "empty": "Kies een product in de thema-editor."
+  },
+  "cart": {
+    "title": "Winkelwagen",
+    "empty": "Je winkelwagen is leeg.",
+    "empty_cta": "Kies je maand",
+    "subtotal": "Totaal",
+    "checkout": "Afrekenen",
+    "view": "Bekijk winkelwagen",
+    "remove": "Verwijder",
+    "quantity": "Aantal",
+    "increase": "Eén meer",
+    "decrease": "Eén minder",
+    "update": "Bijwerken",
+    "discount": "Korting",
+    "note_tax": "Inclusief btw.",
+    "continue": "Verder winkelen"
+  },
+  "collection": {
+    "empty": "Deze collectie is nog leeg.",
+    "sort": "Sorteren",
+    "from": "Vanaf {{ price }}"
+  },
+  "pagination": {
+    "previous": "Vorige",
+    "next": "Volgende",
+    "page": "Pagina {{ current }} van {{ total }}",
+    "label": "Pagina's"
+  },
+  "contact": {
+    "name": "Naam",
+    "email": "E-mailadres",
+    "message": "Je vraag",
+    "send": "Verstuur",
+    "success": "Bedankt, je bericht is verstuurd. We antwoorden per e-mail."
+  },
+  "search": {
+    "title": "Zoeken",
+    "placeholder": "Waar zoek je naar?",
+    "submit": "Zoek",
+    "results": {
+      "one": "{{ count }} resultaat voor “{{ terms }}”",
+      "other": "{{ count }} resultaten voor “{{ terms }}”"
+    },
+    "none": "Niets gevonden voor “{{ terms }}”. Probeer een maand, zoals februari."
+  },
+  "not_found": {
+    "title": "Deze pagina bestaat niet",
+    "text": "Misschien is de link verouderd.",
+    "cta": "Naar de homepage"
+  },
+  "blog": {
+    "empty": "Er staan nog geen artikelen.",
+    "read": "Lees verder"
+  },
+  "password": {
+    "title": "We gaan bijna open",
+    "label": "Wachtwoord",
+    "enter": "Naar de winkel"
+  },
+  "gift_card": {
+    "title": "Je cadeaubon",
+    "code": "Code",
+    "shop": "Naar de winkel",
+    "expired": "Deze cadeaubon is verlopen."
+  },
+  "footer": {
+    "rights": "© {{ year }} {{ shop }}",
+    "payment": "Betaalmethoden"
+  },
+  "months": {
+    "m1": "Januari",
+    "m2": "Februari",
+    "m3": "Maart",
+    "m4": "April",
+    "m5": "Mei",
+    "m6": "Juni",
+    "m7": "Juli",
+    "m8": "Augustus",
+    "m9": "September",
+    "m10": "Oktober",
+    "m11": "November",
+    "m12": "December",
+    "short": {
+      "m1": "jan",
+      "m2": "feb",
+      "m3": "maa",
+      "m4": "apr",
+      "m5": "mei",
+      "m6": "jun",
+      "m7": "jul",
+      "m8": "aug",
+      "m9": "sep",
+      "m10": "okt",
+      "m11": "nov",
+      "m12": "dec"
+    }
+  }
+}

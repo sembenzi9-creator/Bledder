@@ -1,0 +1,127 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page"
+    },
+    "stones": {
+      "type": "stones",
+      "blocks": {
+        "m1": {
+          "type": "month",
+          "settings": {
+            "month": "1",
+            "title": "Januari",
+            "text": "Rood vierkant, groene druppel"
+          }
+        },
+        "m2": {
+          "type": "month",
+          "settings": {
+            "month": "2",
+            "title": "Februari",
+            "text": "Donkerpaars vierkant, gele druppel"
+          }
+        },
+        "m3": {
+          "type": "month",
+          "settings": {
+            "month": "3",
+            "title": "Maart",
+            "text": "Lichtblauw vierkant, donkerblauwe druppel"
+          }
+        },
+        "m4": {
+          "type": "month",
+          "settings": {
+            "month": "4",
+            "title": "April",
+            "text": "Wit vierkant, rode druppel"
+          }
+        },
+        "m5": {
+          "type": "month",
+          "settings": {
+            "month": "5",
+            "title": "Mei",
+            "text": "Groen vierkant, lichtblauwe druppel"
+          }
+        },
+        "m6": {
+          "type": "month",
+          "settings": {
+            "month": "6",
+            "title": "Juni",
+            "text": "Lichtpaars vierkant, witte druppel"
+          }
+        },
+        "m7": {
+          "type": "month",
+          "settings": {
+            "month": "7",
+            "title": "Juli",
+            "text": "Rozerood vierkant, blauwe druppel"
+          }
+        },
+        "m8": {
+          "type": "month",
+          "settings": {
+            "month": "8",
+            "title": "Augustus",
+            "text": "Olijfgroen vierkant, paarse druppel"
+          }
+        },
+        "m9": {
+          "type": "month",
+          "settings": {
+            "month": "9",
+            "title": "September",
+            "text": "Donkerblauw vierkant, lila druppel"
+          }
+        },
+        "m10": {
+          "type": "month",
+          "settings": {
+            "month": "10",
+            "title": "Oktober",
+            "text": "Roze vierkant, rode druppel"
+          }
+        },
+        "m11": {
+          "type": "month",
+          "settings": {
+            "month": "11",
+            "title": "November",
+            "text": "Geel vierkant, olijfgroene druppel"
+          }
+        },
+        "m12": {
+          "type": "month",
+          "settings": {
+            "month": "12",
+            "title": "December",
+            "text": "Blauw vierkant, roze druppel"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10",
+        "m11",
+        "m12"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "stones"
+  ]
+}

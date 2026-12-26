@@ -1,0 +1,5 @@
+{ "name": "Maandkleur", "fonts": [
+  { "family": "Grenze Gotisch", "file": "@fontsource-variable/grenze-gotisch/files/grenze-gotisch-latin-wght-normal.woff2", "weight": "100 900" },
+  { "family": "Instrument Sans", "file": "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2", "weight": "400 700" } ],
+  "display": "\"Grenze Gotisch\", \"Old English Text MT\", Georgia, serif", "body": "\"Instrument Sans\", \"Helvetica Neue\", Arial, sans-serif",
+  "settings": { "start_month": "2" } }

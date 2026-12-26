@@ -1,0 +1,9 @@
+{%- comment -%} Nette naam van een variant: de maand in het Nederlands, of anders de variantnaam zelf. {%- endcomment -%}
+{%- capture month -%}{%- render 'month-number', value: variant.option1 -%}{%- endcapture -%}
+{%- assign month = month | strip -%}
+{%- if month != blank -%}
+  {%- assign key = 'months.m' | append: month -%}
+  {{- key | t -}}
+{%- else -%}
+  {{- variant.title -}}
+{%- endif -%}
