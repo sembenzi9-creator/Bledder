@@ -1,11 +1,14 @@
 {%- comment -%}
   Foto van een variant, met de productfoto als reserve.
   Gebruik: render 'variant-image', product: product, variant: variant, sizes: '40vw', lazy: true
+  Met close: true komt de armband als scherpe close-up (alleen het onderste deel, voor grote foto's).
   Voor de armband en de naamketting komt de foto uit het thema, voor elk ander product uit de winkel.
 {%- endcomment -%}
 {%- capture own -%}{%- render 'own-photo', product: product, variant: variant -%}{%- endcapture -%}
 {%- assign own = own | strip -%}
-{%- if own != blank -%}
+{%- if close and own contains 'armband-' -%}
+  <img class="close" src="{{ own | replace: 'armband-', 'groot-' | asset_url }}" width="2400" height="1330" alt="{{ product.title | escape }}, {% render 'variant-name', variant: variant %}" {% if lazy %}loading="lazy"{% endif %}>
+{%- elsif own != blank -%}
   <img src="{{ own | asset_url }}" width="{% if own contains 'ketting' %}1000{% else %}1200{% endif %}" height="{% if own contains 'ketting' %}1080{% else %}1380{% endif %}" alt="{{ product.title | escape }}, {% render 'variant-name', variant: variant %}" {% if lazy %}loading="lazy"{% endif %}>
 {%- else -%}
 {%- assign img = variant.featured_image | default: product.featured_image -%}

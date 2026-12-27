@@ -5,7 +5,7 @@
       "settings": {
         "set_of_two": true,
         "dynamic": false,
-        "bar": "Gratis verzending in Nederland",
+        "bar": "Gratis verzending vanaf €55",
         "text": "<p>Een vierkante steen in de kleur van je geboortemaand, met een druppel ernaast in een tweede kleur. Samen lijken ze op een hartje. Draag je eigen maand, of die van iemand van wie je houdt.</p>",
         "chart_heading": "",
         "max_media": 2
@@ -65,7 +65,7 @@
           "type": "fold",
           "settings": {
             "heading": "Verzenden en retourneren",
-            "text": "<p>Verzending binnen Nederland is gratis. Je hebt 14 dagen bedenktijd nadat je de armband hebt ontvangen. Lees meer bij <a href=\"/pages/verzending\">Verzending</a> en <a href=\"/pages/retourneren\">Retourneren</a>.</p>"
+            "text": "<p>Verzending binnen Nederland kost €6,95. Vanaf €55 is het gratis. Je hebt 14 dagen bedenktijd nadat je de armband hebt ontvangen. Lees meer bij <a href=\"/pages/verzending\">Verzending</a> en <a href=\"/pages/retourneren\">Retourneren</a>.</p>"
           }
         }
       },

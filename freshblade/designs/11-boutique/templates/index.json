@@ -23,7 +23,7 @@
         "p1": {
           "type": "point",
           "settings": {
-            "title": "Gratis verzending in Nederland",
+            "title": "Gratis verzending vanaf €55",
             "icon": "truck"
           }
         },

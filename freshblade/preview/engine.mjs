@@ -53,7 +53,7 @@ export function createSite({ Liquid, Tokenizer, files, content, base }) {
     return v.replace(/\{\{\s*(\w+)\s*\}\}/g, (_, k) => esc(vars[k]));
   };
   const F = {
-    t, money, money_without_currency: (c) => money(c).slice(1),
+    t, money, money_without_currency: (c) => money(c).slice(1), money_without_trailing_zeros: (c) => money(c).replace(/,00$/, ""),
     image_url: imgUrl,
     image_tag: (src, ...a) => { const o = Object.fromEntries(a.filter(Array.isArray)); return `<img src="${src}" alt="${esc(o.alt || '')}" loading="${o.loading || 'lazy'}"${o.class ? ` class="${o.class}"` : ''} width="1588" height="1588">`; },
     asset_url: (n) => (/^(steen-\d|armband-\d|ketting-(goud|zilver)\.)/.test(n) ? `${base}img/${n}` : `assets/${n}`),

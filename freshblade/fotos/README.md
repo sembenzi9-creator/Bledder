@@ -11,3 +11,9 @@
 Let op: voor de herkenbare persoon op `lach` en `lach2` is toestemming (model release) nodig voordat de foto in de live winkel komt.
 
 In de winkel: lach2 (als `lach-NN.webp`), pols en bord (per maand), set juli met maart en alle twaalf. De rest is voor advertenties en social media.
+
+## Scherpe close-ups
+
+`python3 maak_groot.py <uitvoermap>` maakt `groot-NN.webp` en `sluiting.webp`, voor de plekken waar de armband heel groot in beeld staat (bovenaan de homepage, het Valentijnsblok en de sluiting).
+De bron staat in `bron/scherp/`: de echte productfoto's, 4x vergroot met Real-ESRGAN x4plus (het model uit het Python-pakket `realesrgan-ncnn-py`, gedraaid met `ncnn` op de processor). De ketting is op alle twaalf productfoto's gelijk, daarom staat die er maar een keer in.
+In het thema: `render 'variant-image', ..., close: true` en `render 'variant-data', ..., close: true`.

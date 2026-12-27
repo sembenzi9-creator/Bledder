@@ -3,8 +3,8 @@
     {%- assign product = section.settings.product -%}
     {%- if product != blank -%}
       <month-image>
-        {%- render 'variant-image', product: product, variant: product.selected_or_first_available_variant, sizes: '(min-width: 900px) 60vw, 130vw' -%}
-        {%- render 'variant-data', product: product -%}
+        {%- render 'variant-image', product: product, variant: product.selected_or_first_available_variant, sizes: '(min-width: 900px) 60vw, 130vw', close: true -%}
+        {%- render 'variant-data', product: product, close: true -%}
       </month-image>
     {%- endif -%}
     {%- render 'stage' -%}

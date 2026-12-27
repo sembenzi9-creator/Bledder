@@ -148,7 +148,7 @@
     }
   },
   "steps": {
-    "free": "verzendkosten in Nederland"
+    "free": "vanaf dit bedrag is verzending gratis"
   },
   "name": {
     "label": "Welke naam?",

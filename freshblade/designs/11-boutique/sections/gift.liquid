@@ -24,7 +24,7 @@
     </div>
     <div class="gift__media">
       {%- for variant in product.variants -%}
-        {%- if months[forloop.index0] == month -%}{%- render 'variant-image', product: product, variant: variant, sizes: '(min-width: 900px) 70vw, 160vw', lazy: true -%}{%- endif -%}
+        {%- if months[forloop.index0] == month -%}{%- render 'variant-image', product: product, variant: variant, sizes: '(min-width: 900px) 70vw, 160vw', close: true, lazy: true -%}{%- endif -%}
       {%- endfor -%}
     </div>
   </section>
