@@ -161,6 +161,8 @@
     "stone": "Steen",
     "month": "Kies een geboortemaand",
     "example": "Voorbeeld van de ketting met de naam {{ name }}",
+    "view_name": "Ketting met jouw naam",
+    "view_photo": "Foto {{ number }}",
     "line": "Naam",
     "count": "van {{ count }}",
     "tones": {

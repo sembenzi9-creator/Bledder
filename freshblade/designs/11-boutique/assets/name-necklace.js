@@ -17,8 +17,8 @@
       this.svg = this.querySelector('[data-necklace]');
       this.input = this.querySelector('[data-name]');
       this.shop = !!data;
-      this.addEventListener('input', (e) => { if (e.target === this.input) { this.fault(''); this.draw(); } });
-      this.addEventListener('change', (e) => { if (e.target.matches('[data-month-pick], [data-metal-pick]')) this.choose(true); });
+      this.addEventListener('input', (e) => { if (e.target === this.input) { this.fault(''); this.draw(); if (this.input.value.trim()) this.view(0); } });
+      this.addEventListener('change', (e) => { if (e.target.matches('[data-month-pick], [data-metal-pick]')) { this.choose(true); this.view(0); if (this.float) this.float(true); } });
       this.addEventListener('submit', (e) => { e.preventDefault(); if (this.check(true)) this.add(e.target); });
       this.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === this.input && !this.shop) { e.preventDefault(); this.querySelector('[data-go]').click(); } });
       this.addEventListener('click', (e) => { if (e.target.closest('[data-go]') && this.check(false)) { try { sessionStorage.setItem(KEEP, this.input.value.trim()); } catch (x) {} } });
@@ -28,19 +28,98 @@
       this.onUse = (e) => {
         this.input.value = e.detail.name; this.fault('');
         const metal = this.querySelector(`[data-metal-pick][value="${e.detail.metal}"]`); if (metal) metal.checked = true;
-        this.tick(e.detail.month); this.choose(true); this.draw();
+        this.tick(e.detail.month); this.choose(true); this.draw(); this.view(0);
       };
       this.onName = (e) => { this.dataset.example = e.detail.name; this.svg.dataset.metal = e.detail.metal; this.draw(); };
       if (this.shop) document.addEventListener('name:use', this.onUse);
       if (this.hasAttribute('data-follow')) document.addEventListener('name:change', this.onName);
       if (this.dataset.month) { this.month = this.dataset.month; this.svg.dataset.metal = this.dataset.metal || 'gold'; document.removeEventListener('month:change', this.onMonth); this.stone(this.stones[this.month - 1]); document.fonts.load('100px Sacramento').then(() => this.draw(), () => {}); this.draw(); return; }
-      if (this.shop) try { const kept = sessionStorage.getItem(KEEP); if (kept) this.input.value = kept.slice(0, this.input.maxLength); } catch (x) {}
+      if (this.shop) try { const kept = sessionStorage.getItem(KEEP); if (kept) { this.input.value = kept.slice(0, this.input.maxLength); this.view(0, true); } } catch (x) {}
+      if (this.shop) this.gallery();
       if (!this.hasAttribute('data-explicit')) this.tick(root.dataset.month);
       this.choose(false);
       document.fonts.load('100px Sacramento').then(() => this.draw(), () => {});
       this.draw();
     }
-    disconnectedCallback() { document.removeEventListener('month:change', this.onMonth); document.removeEventListener('name:use', this.onUse); document.removeEventListener('name:change', this.onName); }
+    /* De foto's en de ketting met de naam liggen op elkaar. 0 is de ketting, de rest zijn foto's. */
+    view(n, now) {
+      const stage = this.querySelector('[data-stage]');
+      if (!stage || stage.dataset.view === String(n)) return;
+      const old = stage.querySelector('.lux__photo.is-on'); const next = stage.querySelector(`[data-slide="${n}"]`);
+      if (next) next.loading = 'eager';
+      stage.dataset.view = n;
+      stage.classList.toggle('is-now', !!now);
+      if (old) {
+        old.classList.remove('is-on');
+        if (next && !now) { old.classList.add('is-under'); setTimeout(() => { old.style.transition = 'none'; old.classList.remove('is-under'); void old.offsetWidth; old.style.transition = ''; }, slow(1)); }
+      }
+      if (next) { next.classList.remove('is-under'); next.classList.add('is-on'); }
+      stage.toggleAttribute('data-example', !next || next.hasAttribute('data-example'));
+      this.querySelectorAll('[data-view-to]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.viewTo === String(n)));
+      const thumb = this.querySelector(`[data-view-to="${n}"]`);
+      if (thumb) { const row = thumb.parentElement; row.scrollTo({ left: thumb.offsetLeft - (row.clientWidth - thumb.offsetWidth) / 2, behavior: still() || now ? 'instant' : 'smooth' }); }
+    }
+    gallery() {
+      const stage = this.querySelector('[data-stage]');
+      if (!stage) return;
+      const on = stage.querySelector('.lux__photo.is-on');
+      stage.toggleAttribute('data-example', !on || on.hasAttribute('data-example'));
+      this.addEventListener('click', (e) => { const b = e.target.closest('[data-view-to]'); if (b) this.view(Number(b.dataset.viewTo)); });
+      /* Vegen op de telefoon */
+      const order = [...this.querySelectorAll('[data-view-to]')].map((b) => b.dataset.viewTo); let x = 0; let y = 0;
+      stage.addEventListener('touchstart', (e) => { x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - x; const dy = e.changedTouches[0].clientY - y;
+        if (order.length < 2 || Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        const at = order.indexOf(stage.dataset.view) + (dx < 0 ? 1 : -1);
+        if (order[at] !== undefined) this.view(Number(order[at]));
+      }, { passive: true });
+      this.hover(stage);
+    }
+    /* Telefoon: wie een naam typt of een steen kiest, ziet de ketting boven in beeld meelopen. Ook als het toetsenbord open is. */
+    hover(stage) {
+      const frame = stage.parentElement; const phone = matchMedia('(max-width: 999px)'); const eye = window.visualViewport;
+      const top = this.querySelector('.lux__name'); const end = this.querySelector('.metals'); const head = document.querySelector('.header');
+      let busy = false; let on = false; let leaving = null;
+      const size = () => {
+        const high = eye ? eye.height : innerHeight; const keys = innerHeight - high > 120 || (high < 520 && document.activeElement === this.input);
+        const from = (eye ? eye.offsetTop : 0) + (keys || !head ? 0 : Math.max(0, head.getBoundingClientRect().bottom));
+        return { from, keys, high, tall: Math.round(Math.min(300, Math.max(150, high * (keys ? 0.42 : 0.34)))) };
+      };
+      const land = (quick) => {
+        if (!on) return; on = false;
+        const drop = () => { leaving = null; stage.classList.remove('is-float', 'is-top'); stage.style.removeProperty('--tall'); stage.style.removeProperty('--from'); };
+        if (quick || still()) return drop();
+        leaving = stage.animate([{ opacity: 1 }, { opacity: 0 }], { duration: slow(0.35), easing: 'ease-in-out' }); leaving.finished.then(drop, () => {});
+      };
+      const place = () => {
+        busy = false;
+        const box = frame.getBoundingClientRect(); const s = size(); const need = s.from + s.tall;
+        if (!phone.matches || !this.engaged || box.bottom > s.from + s.tall * 0.7) return land(true);
+        if (end.getBoundingClientRect().bottom < need + 30 || top.getBoundingClientRect().top > s.from - (eye ? eye.offsetTop : 0) + s.high + (eye ? eye.offsetTop : 0)) return land();
+        stage.style.setProperty('--tall', `${s.tall}px`); stage.style.setProperty('--from', `${s.from}px`); stage.classList.toggle('is-top', s.keys);
+        if (on) return;
+        on = true; if (leaving) { leaving.cancel(); leaving = null; }
+        stage.classList.add('is-float');
+        if (!still()) stage.animate([{ opacity: 0 }, { opacity: 1 }], { duration: slow(0.6), easing: 'ease-in-out' });
+      };
+      const soon = () => { if (!busy) { busy = true; requestAnimationFrame(place); } };
+      this.float = () => { this.engaged = true; soon(); };
+      let later; const again = () => { clearTimeout(later); later = setTimeout(() => settle(), 140); };
+      this.unhook = () => { removeEventListener('scroll', soon); removeEventListener('resize', soon); removeEventListener('resize', again); if (eye) { eye.removeEventListener('resize', again); eye.removeEventListener('resize', soon); eye.removeEventListener('scroll', soon); } };
+      addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon);
+      if (eye) { eye.addEventListener('resize', soon); eye.addEventListener('scroll', soon); }
+      /* Het veld komt net onder de ketting te staan, zodat je allebei ziet */
+      const settle = () => {
+        if (!phone.matches || document.activeElement !== this.input) return;
+        place(); if (!on) return;
+        const s = size(); const gap = top.getBoundingClientRect().top - (s.from + s.tall + 14);
+        if (gap < 0 || this.input.getBoundingClientRect().bottom > (eye ? eye.offsetTop : 0) + s.high - 12) scrollBy({ top: gap, behavior: 'instant' });
+      };
+      addEventListener('resize', again); if (eye) eye.addEventListener('resize', again);
+      this.input.addEventListener('focus', () => { this.view(0); this.float(); setTimeout(settle, 60); setTimeout(settle, 420); setTimeout(settle, 800); });
+    }
+    disconnectedCallback() { if (this.unhook) this.unhook(); document.removeEventListener('month:change', this.onMonth); document.removeEventListener('name:use', this.onUse); document.removeEventListener('name:change', this.onName); }
     tick(month) { const radio = this.querySelector(`[data-month-pick][value="${month}"]`); if (radio) radio.checked = true; else this.month = month; }
     fault(text) {
       const box = this.querySelector('[data-error]');

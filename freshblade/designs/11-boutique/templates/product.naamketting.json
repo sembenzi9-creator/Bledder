@@ -7,9 +7,9 @@
         "max_letters": 12,
         "bar": "Gratis verzending vanaf €55",
         "text": "<p>Je eigen naam, die van je kind of van iemand die je mist. In fijne letters, met een druppel in de kleur van een geboortemaand.</p>",
-        "preview_note": "Foto’s gemaakt op de computer. In het echt kunnen letters en steen iets anders zijn.",
-        "skip_media": 2,
-        "max_media": 6
+        "preview_note": "Gemaakt op de computer. In het echt kunnen letters en steen iets anders zijn.",
+        "max_media": 6,
+        "start": "photo"
       },
       "blocks": {
         "f1": {
