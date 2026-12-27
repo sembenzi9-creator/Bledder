@@ -18,7 +18,17 @@ In de winkel: lach2 (als `lach-NN.webp`), pols en bord (per maand), set juli met
 De bron staat in `bron/scherp/`: de echte productfoto's, 4x vergroot met Real-ESRGAN x4plus (het model uit het Python-pakket `realesrgan-ncnn-py`, gedraaid met `ncnn` op de processor). De ketting is op alle twaalf productfoto's gelijk, daarom staat die er maar een keer in.
 In het thema: `render 'variant-image', ..., close: true` en `render 'variant-data', ..., close: true`.
 
-## Extra foto's van de naamketting
+## Foto's van de naamketting
 
-`node maak_ketting.cjs <map met grote druppels> <uitvoermap>` tekent `ketting-dichtbij`, `ketting-goud-en-zilver`, `ketting-drie-namen` en `ketting-stenen` met de ketting van de productpagina zelf. De grote druppels komen uit `maak_druppels.py` (zelfde stenen, `W, H` hoger).
-De foto's van de leverancier zijn niet gebruikt: alle zeven zijn van Olivia Jewelry (vergeleken op 27-12-2026 met "Signature Name and Birthstone Necklace"). Vervang de tekeningen door echte foto's zodra er een ketting binnen is.
+`ketting3d/ketting3d.py` bouwt de naamketting in 3D met Blender en maakt er een foto van: schakels, naam uit een stuk metaal, geslepen steen met drie klauwen, en een halsbuste waar de ketting overheen valt.
+
+    pip install bpy numpy fonttools shapely        (Python 3.13)
+    python ketting3d/ketting3d.py ketting3d/F1-gedragen.json uit.png
+    python ketting3d/kaart.py F6-stenen.png stenen.png        (zet de maanden erbij)
+
+In een json-bestand staan naam, maand (1 tot 12), metaal (goud of zilver), licht en camera. Een foto van 1500 x 1500 duurt ongeveer 2,5 minuut. Kies voorbeeldnamen zonder losse punt (geen i of j).
+
+Alles is op maat nagemaakt, maar het blijven voorbeelden: dat staat ook onder de grote ketting op de productpagina. Vervang ze door echte foto's zodra er een ketting binnen is.
+De foto's van de leverancier zijn niet gebruikt: alle zeven zijn van Olivia Jewelry (vergeleken op 27-12-2026 met "Signature Name and Birthstone Necklace").
+
+`maak_ketting.cjs` maakte de eerdere, getekende versies met de ketting van de productpagina zelf.

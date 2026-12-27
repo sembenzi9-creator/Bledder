@@ -1,0 +1,157 @@
+"""Bouwt de naamketting in 3D (Blender) en maakt er een foto van. Maten in millimeters.
+python ketting3d.py <opdracht.json> <uitvoer.png>"""
+import bpy, json, math, random, sys, os
+from mathutils import Vector, Matrix
+M = os.path.dirname(os.path.abspath(__file__)); O = json.load(open(sys.argv[-2])); UIT = sys.argv[-1]; random.seed(O.get('seed', 4))
+bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; col = sc.collection
+def obj(naam, data, mat=None, plek=None):
+    o = bpy.data.objects.new(naam, data); col.objects.link(o)
+    if mat: data.materials.clear(); data.materials.append(mat)
+    if plek is not None: o.matrix_world = plek
+    return o
+# ---- materialen
+def principled(naam, **k):
+    m = bpy.data.materials.new(naam); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
+    for a, v in k.items(): b.inputs[a.replace('_', ' ')].default_value = v
+    return m, b
+METAAL = {'goud': (.96, .68, .35, 1), 'zilver': (.86, .87, .89, 1)}
+def metaal(k):
+    m, b = principled(k, Base_Color=METAAL[k], Metallic=1., Roughness=.17); t = m.node_tree; n = t.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 1.1; bu = t.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value = .035; bu.inputs['Distance'].default_value = .2; t.links.new(n.outputs[0], bu.inputs['Height']); t.links.new(bu.outputs[0], b.inputs['Normal']); return m
+MAAND = {1: (.55, .01, .025), 2: (.25, .07, .55), 3: (.22, .66, .84), 4: (.97, .98, 1.), 5: (.01, .42, .13), 6: (.20, .10, .56), 7: (.66, .012, .10), 8: (.36, .44, .03), 9: (.02, .07, .50), 10: (.92, .36, .58), 11: (.96, .55, .03), 12: (.03, .30, .74)}
+def steen(m):
+    ma = bpy.data.materials.new(f'steen{m}'); ma.use_nodes = True; t = ma.node_tree; t.nodes.clear(); uit = t.nodes.new('ShaderNodeOutputMaterial'); g = t.nodes.new('ShaderNodeBsdfGlass'); g.inputs['Color'].default_value = (*[c ** O.get('diepte', .20) for c in MAAND[m]], 1); g.inputs['IOR'].default_value = 2.1; g.inputs['Roughness'].default_value = 0
+    # schaduw van de steen: gekleurd licht in plaats van zwart
+    tr = t.nodes.new('ShaderNodeBsdfTransparent'); tr.inputs['Color'].default_value = (*[c ** .8 * .75 + .05 for c in MAAND[m]], 1); lp = t.nodes.new('ShaderNodeLightPath'); mx = t.nodes.new('ShaderNodeMixShader'); t.links.new(lp.outputs['Is Shadow Ray'], mx.inputs[0]); t.links.new(g.outputs[0], mx.inputs[1]); t.links.new(tr.outputs[0], mx.inputs[2]); t.links.new(mx.outputs[0], uit.inputs[0]); return ma
+def stuc():
+    m, b = principled('stuc', Roughness=.95); b.inputs['Specular IOR Level'].default_value = .15; t = m.node_tree; N = t.nodes.new; tc = N('ShaderNodeTexCoord'); hoogte = None
+    for schaal, kracht in ((.035, 1.), (.16, .5), (1.2, .10)):
+        n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = schaal; n.inputs['Detail'].default_value = 6; n.inputs['Distortion'].default_value = .6; t.links.new(tc.outputs['Object'], n.inputs['Vector']); mu = N('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = kracht; t.links.new(n.outputs[0], mu.inputs[0])
+        if hoogte: ad = N('ShaderNodeMath'); ad.operation = 'ADD'; t.links.new(hoogte, ad.inputs[0]); t.links.new(mu.outputs[0], ad.inputs[1]); hoogte = ad.outputs[0]
+        else: hoogte = mu.outputs[0]
+    bu = N('ShaderNodeBump'); bu.inputs['Strength'].default_value = .5; bu.inputs['Distance'].default_value = O.get('relief', 2.2); t.links.new(hoogte, bu.inputs['Height']); t.links.new(bu.outputs[0], b.inputs['Normal'])
+    n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = .03; n.inputs['Detail'].default_value = 5; t.links.new(tc.outputs['Object'], n.inputs['Vector']); r = N('ShaderNodeValToRGB'); r.color_ramp.elements[0].position = .3; r.color_ramp.elements[1].position = .7; r.color_ramp.elements[0].color = (.655, .575, .475, 1); r.color_ramp.elements[1].color = (.72, .64, .54, 1); t.links.new(n.outputs[0], r.inputs[0]); t.links.new(r.outputs[0], b.inputs['Base Color']); return m
+# ---- vormen
+def buis(punten, straal, dicht=False, res=10):
+    c = bpy.data.curves.new('buis', 'CURVE'); c.dimensions = '3D'; c.bevel_depth = straal; c.bevel_resolution = 6; c.use_fill_caps = True; s = c.splines.new('POLY'); s.points.add(len(punten) - 1)
+    for p, q in zip(s.points, punten): p.co = (*q, 1)
+    s.use_cyclic_u = dicht; s.use_smooth = True; return c
+def schakelvorm(L, B, r, n=14):
+    b, l = B / 2 - r, L / 2 - r; h = l - b; pts = [Vector((h + b * math.sin(a), b * math.cos(a), 0)) for a in [math.pi * i / n for i in range(n + 1)]] + [Vector((-h - b * math.sin(a), -b * math.cos(a), 0)) for a in [math.pi * i / n for i in range(n + 1)]]; return buis(pts, r, True)
+def ring(plek, R, r, mat, normaal=(0, 0, 1)):
+    q = Vector((0, 0, 1)).rotation_difference(Vector(normaal).normalized()); pts = [Vector((R * math.cos(a), R * math.sin(a), 0)) for a in [2 * math.pi * i / 40 for i in range(40)]]; return obj('ring', buis(pts, r, True), mat, Matrix.Translation(plek) @ q.to_matrix().to_4x4())
+def bezier(p, n=400): return [((1 - t) ** 3) * p[0] + 3 * ((1 - t) ** 2) * t * p[1] + 3 * (1 - t) * t * t * p[2] + t ** 3 * p[3] for t in [i / n for i in range(n + 1)]]
+L_, B_, R_ = 2.9, 2.15, .27; STAP = L_ - 4 * R_ + .06
+def ketting(pts, vorm, mat, op=None):
+    d = [0]; [d.append(d[-1] + (b - a).length) for a, b in zip(pts, pts[1:])]; n = round(d[-1] / STAP); stap = d[-1] / n; i = 0
+    for k in range(n):
+        s = (k + .5) * stap
+        while d[i + 1] < s: i += 1
+        f = (s - d[i]) / max(d[i + 1] - d[i], 1e-9); p = pts[i].lerp(pts[i + 1], f); x = (pts[i + 1] - pts[i]).normalized(); y = (op(p) if op else Vector((0, 0, 1))).cross(x).normalized(); zz = x.cross(y); rol = math.radians((44 if k % 2 else -44) + random.uniform(-7, 7))
+        o = obj('schakel', vorm, None, Matrix.Translation(p + Vector((0, 0, random.uniform(-.05, .05)))) @ Matrix((x, y, zz)).transposed().to_4x4() @ Matrix.Rotation(rol, 4, 'X') @ Matrix.Rotation(math.radians(random.uniform(-3, 3)), 4, 'Z'))
+def naam(tekst, maat, mat):
+    from fontTools.ttLib import TTFont; from fontTools.pens.recordingPen import DecomposingRecordingPen; from shapely.geometry import Polygon; from shapely.ops import unary_union
+    for kern in (-.06, -.09, -.12, -.15, -.18, -.21, -.25):
+        f = TTFont(f'{M}/sacramento.ttf'); gs = f.getGlyphSet(); cm = f.getBestCmap(); sch = maat / f['head'].unitsPerEm; x = 0; delen = []
+        for n, t in enumerate(tekst):
+            g = cm[ord(t)]; pen = DecomposingRecordingPen(gs); gs[g].draw(pen); ringen = []; cur = []
+            for op, a in pen.value:
+                if op == 'moveTo': cur = [a[0]]
+                elif op == 'lineTo': cur.append(a[0])
+                elif op == 'qCurveTo':
+                    p0 = cur[-1]; q = list(a)
+                    for k in range(len(q) - 1):
+                        c = q[k]; e = q[k + 1] if k == len(q) - 2 else ((q[k][0] + q[k + 1][0]) / 2, (q[k][1] + q[k + 1][1]) / 2)
+                        cur += [((1 - u) ** 2 * p0[0] + 2 * (1 - u) * u * c[0] + u * u * e[0], (1 - u) ** 2 * p0[1] + 2 * (1 - u) * u * c[1] + u * u * e[1]) for u in [v / 14 for v in range(1, 15)]]; p0 = e
+                elif op in ('closePath', 'endPath') and len(cur) > 2: ringen.append([((px + x) * sch, py * sch) for px, py in cur])
+            vlak = None
+            for r in sorted(ringen, key=lambda r: -abs(Polygon(r).area)):
+                p = Polygon(r).buffer(0); vlak = p if vlak is None else (vlak.difference(p) if vlak.buffer(.01).contains(p) else vlak.union(p))
+            if vlak is not None: delen.append(vlak)
+            x += f['hmtx'][g][0] + (kern * f['head'].unitsPerEm if n == 0 and t.isupper() else 0)
+        v = unary_union([d.buffer(.02) for d in delen]).buffer(O.get('dik', .06)); v = v.buffer(-.06).buffer(.06).simplify(.004); stukken = list(v.geoms) if v.geom_type == 'MultiPolygon' else [v]
+        if len(stukken) == 1: break
+        if kern < -.24: print('LOSSE DELEN in', tekst, [round(p.area, 2) for p in stukken])
+    c = bpy.data.curves.new('naam', 'CURVE'); c.dimensions = '2D'; c.fill_mode = 'BOTH'; c.extrude = .32; c.bevel_depth = .13; c.bevel_resolution = 4; c.offset = -.13
+    for p in stukken:
+        for r in [p.exterior, *p.interiors]:
+            q = list(r.coords)[:-1]; sp = c.splines.new('POLY'); sp.points.add(len(q) - 1); sp.use_cyclic_u = True
+            for a, b in zip(sp.points, q): a.co = (*b, 0, 1)
+    o = obj('naam', c, mat); bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(o); return me
+pear = json.load(open(f'{M}/druppel.json'))
+def omtrek(sch, n=80):  # rand van de steen op z = 0
+    P = []
+    for i in range(n):
+        t = 2 * math.pi * i / n; r = max(math.sin(t / 2), 0) ** .80; P.append(Vector((.70 * math.sin(t) * r * 1.06 * sch, math.cos(t) * .96 * sch, 0)))
+    return P
+def hanger(J, maand, mat, draai=0, sch=5.2, basis=None):
+    """Oogje, steen en zetting. De punt van de druppel wijst naar J."""
+    basis = basis or Matrix.Translation(J) @ Matrix.Rotation(math.radians(draai), 4, 'Z'); H = Vector((0, -sch * .96 - 3.1, 2.75)); W = basis @ Matrix.Translation(H)
+    me = bpy.data.meshes.new('steen'); me.from_pydata([Vector(v) * sch for v in pear['v']], [], pear['f']); me.update(); obj('steen', me, steen(maand), W)
+    om = omtrek(sch); obj('rand', buis([p * .93 + Vector((0, 0, -.95)) for p in om], .27, True), mat, W); obj('rand2', buis([p * .60 + Vector((0, -.15 * sch * .4, -2.1)) for p in om], .22, True), mat, W)
+    for t in (.0, .36, .64):  # drie klauwen: de punt en twee onderaan
+        i = int(t * len(om)); p = om[i]; u = (p - Vector((0, -.25 * sch, 0))).normalized(); q = [p * .60 + Vector((0, -.06 * sch, -2.1)), p * .93 + Vector((0, 0, -.95)), p + u * .22 + Vector((0, 0, -.1)), p + u * .16 + Vector((0, 0, .42)), p - u * .38 + Vector((0, 0, .78)), p - u * .72 + Vector((0, 0, .86))]; s = []
+        for a, b in zip(q, q[1:]): s += [a.lerp(b, k / 6) for k in range(6)]
+        for _ in range(3): s = [s[0]] + [(s[k - 1] + s[k] * 2 + s[k + 1]) / 4 for k in range(1, len(s) - 1)] + [s[-1]]
+        obj('klauw', buis(s, .34), mat, W); bm = bpy.data.meshes.new('bol'); import bmesh; b_ = bmesh.new(); bmesh.ops.create_uvsphere(b_, u_segments=20, v_segments=12, radius=.36); [setattr(f, 'smooth', True) for f in b_.faces]; b_.to_mesh(bm); obj('bol', bm, mat, W @ Matrix.Translation(s[-1]))
+    # oog: een langwerpige lus van de punt naar het knooppunt
+    top = om[0] + Vector((0, .35, -.35)); lus = [Vector((1.0 * math.sin(a), 1.75 * -math.cos(a) + 1.45, 0)) for a in [2 * math.pi * i / 48 for i in range(48)]]; obj('oog', buis(lus, .36, True), mat, W @ Matrix.Translation(top) @ Matrix.Rotation(math.radians(38), 4, 'Y'))
+def compleet(k):
+    """Een hele ketting: J is het punt waar naam, ketting en steen samenkomen."""
+    J = Vector((*k['J'], 0)); mat = metaal(k.get('metaal', 'goud')); vorm = schakelvorm(L_, B_, R_); vorm.materials.append(mat); h = math.radians(k.get('hoek', -43)); zk = 1.15
+    me = naam(k['naam'], k.get('maat', 15), mat); v = [w.co for w in me.vertices]; l = min(v, key=lambda c: c.x); r = max(v, key=lambda c: c.x)
+    richting = Vector((math.cos(h), math.sin(h), 0)); rot = Matrix.Rotation(h, 4, 'Z'); eind = J - richting * 3.9 + Vector((0, 0, .75)); T = Matrix.Translation(eind) @ rot @ Matrix.Translation(-Vector((r.x + .55, r.y, 0))); obj('naam', me, mat, T)
+    ring(T @ Vector((r.x + .55, r.y, 0)), .72, .25, mat); A = T @ Vector((l.x - .55, l.y, 0)); ring(A, .72, .25, mat)
+    ring(J + Vector((0, 0, 1.2)), 1.05, .30, mat, (.35, .2, 1))
+    s0 = T @ Vector((r.x + .85, r.y, .35)); ketting([s0.lerp(J + Vector((-.35, .35, zk)), i / 60) for i in range(61)], vorm, mat)
+    a = [Vector((*q, zk)) for q in k['links']]; ketting(bezier([A + (a[0] - A).normalized() * .35 + Vector((0, 0, .4)), *a]), vorm, mat); b = [Vector((*q, zk)) for q in k['rechts']]; ketting(bezier([J + (b[0] - J).normalized() * .6, *b]), vorm, mat)
+    hanger(J, k['maand'], mat, k.get('draai', 0), k.get('steen', 5.2))
+
+import numpy as np
+SLEUTEL = np.array([(140, 53, 55, -4), (70, 53, 55, -4), (30, 56, 58, -1), (8, 64, 62, 3), (-12, 86, 68, 8), (-34, 122, 74, 12), (-60, 156, 80, 14), (-100, 176, 88, 17), (-160, 178, 95, 20), (-260, 165, 97, 18)], float)[::-1]
+def _spl(y, k):
+    Y, V = SLEUTEL[:, 0], SLEUTEL[:, k]; d = np.gradient(V, Y); y = np.clip(y, Y[0], Y[-1]); i = np.clip(np.searchsorted(Y, y) - 1, 0, len(Y) - 2); h = Y[i + 1] - Y[i]; t = (y - Y[i]) / h
+    return (2 * t ** 3 - 3 * t ** 2 + 1) * V[i] + (t ** 3 - 2 * t ** 2 + t) * h * d[i] + (-2 * t ** 3 + 3 * t ** 2) * V[i + 1] + (t ** 3 - t ** 2) * h * d[i + 1]
+def vorm_(p): return np.sqrt((p[..., 0] / _spl(p[..., 1], 1)) ** 2 + ((p[..., 2] - _spl(p[..., 1], 3)) / _spl(p[..., 1], 2)) ** 2)
+def norm_(p, h=.5):
+    g = np.stack([(vorm_(p + e) - vorm_(p - e)) / (2 * h) for e in np.eye(3) * h], -1); l = np.linalg.norm(g, axis=-1, keepdims=True); return g / l, l[..., 0]
+def baan(k, kant):
+    """Halve ketting vanaf het knooppunt: in een V over de borst, langs de hals naar achteren. Ligt altijd op de buste."""
+    J = np.array(k.get('J', [0, -60]), float); P = [J, J + [21 * kant, 27], [46 * kant, -16], [58.6 * kant, 17]]; t = np.linspace(0, 1, 500)[:, None]; q = (1 - t) ** 3 * P[0] + 3 * (1 - t) ** 2 * t * P[1] + 3 * (1 - t) * t * t * P[2] + t ** 3 * P[3]
+    a, b, c = (_spl(q[:, 1], n) for n in (1, 2, 3)); z = c + b * np.sqrt(np.maximum(1 - (q[:, 0] / a) ** 2, 0)); p = np.stack([q[:, 0], q[:, 1], z], 1); th = np.arcsin(np.clip(q[-1, 0] / a[-1], -1, 1)); u = np.linspace(0, 1, 260)[1:]; ho = th + (np.pi * kant - th) * u; y = 17 + 20 * np.sin(u * np.pi / 2)
+    p = np.concatenate([p, np.stack([_spl(y, 1) * np.sin(ho), y, _spl(y, 3) + _spl(y, 2) * np.cos(ho)], 1)]); return p + norm_(p)[0] * 1.05
+def assen(x, z): z = z.normalized(); x = (x - z * x.dot(z)).normalized(); return Matrix((x, z.cross(x), z)).transposed().to_4x4()
+def op_buste(k):
+    mat = metaal(k.get('metaal', 'goud')); lv = schakelvorm(L_, B_, R_); lv.materials.append(mat); me = naam(k['naam'], k.get('maat', 14), mat); vv = [w.co for w in me.vertices]; l = min(vv, key=lambda c: c.x); r = max(vv, key=lambda c: c.x); breed = r.x - l.x + 1.1
+    V3 = lambda q: Vector(q.tolist()); op = lambda q: V3(norm_(np.array([q]))[0][0]); re_, li_ = baan(k, 1), baan(k, -1); J = V3(re_[0]); d = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(li_, axis=0), axis=1))]); a1, a0 = np.searchsorted(d, 3.9), np.searchsorted(d, 3.9 + breed); A, E = V3(li_[a0]), V3(li_[a1])
+    mid = (A + E) / 2; z = op(mid); R = assen(E - A, z); T = Matrix.Translation(E + z * .35) @ R @ Matrix.Translation(-Vector((r.x + .55, (r.y + l.y) / 2, 0))); h = math.atan2(l.y - r.y, breed); obj('naam', me, mat, T)
+    re, ra = T @ Vector((r.x + .55, r.y, 0)), T @ Vector((l.x - .55, l.y, 0)); ring(re, .72, .25, mat, z); ring(ra, .72, .25, mat, z); zJ = op(J); ring(J + zJ * .3, 1.05, .30, mat, zJ + Vector((.3, .15, 0)))
+    ketting([re.lerp(J, i / 60) for i in range(3, 60)], lv, mat, op); rechts = [V3(q) for q in re_]; verder = next(i for i in range(a0, len(li_)) if (V3(li_[i]) - ra).length > 7); links = [ra.lerp(V3(li_[verder]), i / 14) for i in range(14)] + [V3(q) for q in li_[verder:]]
+    def fijn(P): return [P[i].lerp(P[i + 1], f / 4) for i in range(len(P) - 1) for f in range(4)] + [P[-1]]
+    ketting(fijn(rechts)[4:], lv, mat, op); ketting(fijn(links)[2:], lv, mat, op)
+    y = Vector((0, 1, 0)); y = (y - zJ * y.dot(zJ)).normalized(); F = Matrix((y.cross(zJ), y, zJ)).transposed().to_4x4(); hanger(Vector((0, 0, 0)), k['maand'], mat, 0, k.get('steen', 5.0), Matrix.Translation(J - zJ * .6) @ F)
+if O.get('buste'):
+    na, nh = 260, 420; Y = np.linspace(-255, 138, nh); T_ = 2 * np.pi * np.arange(na) / na; pts = np.stack([np.outer(_spl(Y, 1), np.sin(T_)), np.outer(Y, np.ones(na)), np.outer(_spl(Y, 2), np.cos(T_)) + _spl(Y, 3)[:, None]], -1).reshape(-1, 3); me = bpy.data.meshes.new('buste'); me.from_pydata(pts.tolist(), [], [(i * na + j, i * na + (j + 1) % na, (i + 1) * na + (j + 1) % na, (i + 1) * na + j) for i in range(nh - 1) for j in range(na)]); [setattr(f, 'use_smooth', True) for f in me.polygons]; me.update(); obj('buste', me, stuc())
+for h_ in O.get('hangers', []): hanger(Vector((*h_['J'], 0)), h_['maand'], metaal(h_.get('metaal', 'goud')), h_.get('draai', 0), h_.get('steen', 5.2))
+for k in O.get('kettingen', []): (op_buste if O.get('buste') else compleet)(k)
+
+# ---- ondergrond, licht en camera
+me = bpy.data.meshes.new('vlak'); q = 600; me.from_pydata([(-q, -q, 0), (q, -q, 0), (q, q, 0), (-q, q, 0)], [], [(0, 1, 2, 3)]); obj('vlak', me, stuc(), Matrix.Translation((0, 0, O.get('muur', 0))))
+w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; 
+t = w.node_tree; bg = t.nodes['Background']; bg.inputs[1].default_value = O.get('wereld', .55); tc = t.nodes.new('ShaderNodeTexCoord'); sx = t.nodes.new('ShaderNodeSeparateXYZ'); t.links.new(tc.outputs['Generated'], sx.inputs[0]); r_ = t.nodes.new('ShaderNodeValToRGB'); e = r_.color_ramp.elements; e[0].position = .05; e[0].color = (.16, .12, .09, 1); e[1].position = 1; e[1].color = (1.25, 1.18, 1.08, 1); x_ = e.new(.62); x_.color = (.42, .36, .30, 1); x_ = e.new(.86); x_.color = (1.05, .97, .87, 1); t.links.new(sx.outputs[2], r_.inputs[0]); t.links.new(r_.outputs[0], bg.inputs[0])
+def lamp(soort, plek, doel, kracht, maat, kleur=(1, .96, .9)):
+    l = bpy.data.lights.new('l', soort); l.energy = kracht; l.color = kleur
+    if soort == 'AREA': l.shape = 'RECTANGLE'; l.size, l.size_y = maat
+    else: l.angle = math.radians(maat)
+    o = obj('l', l); o.location = plek; o.rotation_euler = (Vector(doel) - Vector(plek)).to_track_quat('-Z', 'Y').to_euler(); return o
+C = Vector((*O.get('midden', (0, 0)), O.get('voor', 0))); zon = Vector((-150, 130, 190))
+lamp('SUN', C + zon, C, O.get('zon', 3.3), 1.3, (1, .93, .83)); lamp('AREA', C + Vector((-120, 60, 150)), C, 90000 * O.get('zacht', 1), (60, 160)); lamp('AREA', C + Vector((130, -30, 120)), C, 26000 * O.get('zacht', 1), (22, 150), (.95, .97, 1))
+for i, (x, y, z, m_) in enumerate([(-60, 20, 150, 9), (30, 70, 160, 7), (70, -60, 130, 8), (-20, -90, 140, 10), (10, 10, 190, 6), (-95, -40, 110, 9), (95, 45, 100, 8)]): lo = lamp('AREA', C + Vector((x, y, z)), C, 9000 * O.get('vonk', 1), (m_, m_), (1, .98, .95)); lo.visible_diffuse = False
+zw = principled('zwart', Base_Color=(.02, .017, .014, 1), Roughness=1.)[0]
+# raam: latten die de zon breken, buiten beeld
+u = zon.normalized(); e1 = u.cross(Vector((.55, .83, 0))).normalized(); e2 = u.cross(e1).normalized()
+for a, b in O.get('latten', [(-95, -34), (34, 50), (88, 190)]):
+    c = C + u * 330; me = bpy.data.meshes.new('lat'); me.from_pydata([c + e1 * s + e2 * t for s, t in ((a, -300), (b, -300), (b, 300), (a, 300))], [], [(0, 1, 2, 3)]); o = obj('lat', me, zw); o.visible_camera = o.visible_glossy = o.visible_diffuse = o.visible_transmission = False
+me = bpy.data.meshes.new('kaart'); me.from_pydata([C + Vector(p) for p in ((-40, -170, 60), (90, -170, 60), (90, -150, 150), (-40, -150, 150))], [], [(0, 1, 2, 3)]); o = obj('kaart', me, zw); o.visible_diffuse = o.visible_shadow = False
+cam = bpy.data.cameras.new('c'); cam.lens = 90; cam.sensor_width = 36; o = obj('c', cam); af = O.get('afstand', 170); ki = math.radians(O.get('kijk', 12)); zi = math.radians(O.get('opzij', 0)); o.location = C + Vector((math.sin(zi) * math.cos(ki) * af, -math.sin(ki) * af, math.cos(zi) * math.cos(ki) * af)); zr = (o.location - C).normalized(); xr = Vector((0, 1, 0)).cross(zr).normalized(); o.rotation_euler = Matrix((xr, zr.cross(xr), zr)).transposed().to_euler(); sc.camera = o; cam.dof.use_dof = O.get('scherpte', 0) > 0; cam.dof.focus_distance = af - 3; cam.dof.aperture_fstop = O.get('scherpte', 0) or 8
+sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.samples = O.get('stralen', 64); cy.use_adaptive_sampling = True; cy.adaptive_threshold = O.get('drempel', .03); cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.max_bounces = 24; cy.transmission_bounces = 24; cy.glossy_bounces = 8; cy.diffuse_bounces = 3; cy.caustics_reflective = False; cy.caustics_refractive = False; cy.sample_clamp_indirect = 8
+r = sc.render; r.resolution_x, r.resolution_y = O.get('beeld', [900, 900]); r.threads_mode = 'FIXED'; r.threads = 4; r.image_settings.file_format = 'PNG'; sc.view_settings.view_transform = O.get('kleur', 'AgX'); sc.view_settings.look = O.get('look', 'AgX - Medium High Contrast') if O.get('kleur', 'AgX') == 'AgX' else 'None'; sc.view_settings.exposure = O.get('belichting', 0); r.filepath = UIT; bpy.ops.render.render(write_still=True)
