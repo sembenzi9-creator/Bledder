@@ -7,7 +7,7 @@
 -%}
 <section class="tabs" id="kies-je-maand">
   {%- if product != blank and months.first != 'geen' -%}
-    <month-tabs>
+    <month-tabs data-start="{% render 'start-month' %}">
       <div class="tabs__head">
         <h2 class="visually-hidden">{{ section.settings.heading | escape }}</h2>
         <div class="tabs__list" role="tablist" aria-label="{{ section.settings.heading | escape }}">

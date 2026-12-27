@@ -1,4 +1,4 @@
-/* Tabs met vier maanden per keer. Opent op de tab van de gekozen maand en wisselt rustig. */
+/* Tabs met vier maanden per keer. Opent op de eerste tab, of op die van de maand die de bezoeker koos, en wisselt rustig. */
 if (!customElements.get('month-tabs')) customElements.define('month-tabs', class extends HTMLElement {
   connectedCallback() {
     this.tabs = [...this.querySelectorAll('[role="tab"]')];
@@ -12,7 +12,8 @@ if (!customElements.get('month-tabs')) customElements.define('month-tabs', class
       const next = (i + step + this.tabs.length) % this.tabs.length;
       this.show(next); this.tabs[next].focus();
     });
-    this.show(Math.floor((Number(document.documentElement.dataset.month) - 1) / 4) || 0, true);
+    const month = document.documentElement.dataset.month;
+    this.show(month === this.dataset.start ? 0 : Math.floor((Number(month) - 1) / 4) || 0, true);
   }
   async show(i, now) {
     const turn = this.turn = (this.turn || 0) + 1;

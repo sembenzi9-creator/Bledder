@@ -139,4 +139,24 @@ if 'lach' in WANT:
         out = foto.copy(); vak = out[y0:y1, x0:x1]; bin_ = np.abs(t) < .995; sc = lambda dx, dy, b: nd.gaussian_filter(nd.shift(A, (dy, dx), order=1), b)
         d = np.clip(.62 * sc(1.5, 3.2, 1.7) + .38 * sc(3, 7, 5), 0, .8) * np.clip((1 - np.abs(t)) / .03, 0, 1); vak *= 1 - d[..., None] * np.array([.62, .80, .92], np.float32)
         A = nd.gaussian_filter(A, .55)[..., None]; vak[:] = vak * (1 - A) + np.clip(K, 0, 1) * A; save(out, f'lach-{m:02d}-{MAAND[m - 1]}'); save(out[70:1670, 240:1840], f'lachdicht-{m:02d}-{MAAND[m - 1]}')
+if 'lach2' in WANT:
+    # de tweede lachende foto (1024 x 1536): alleen de twee stenen worden vervangen door de echte, op dezelfde plek en even groot
+    X0, Y0, B = 72, 140, 890; Z = 1200 / B; f_ = np.asarray(Image.open(f'{H}/bron/lach2.png').convert('RGB')).astype(np.float32) / 255; Y, X = np.mgrid[925:975, 548:600].astype(np.float32)
+    weg = np.zeros((50, 52), bool)
+    for pts in ([(560, 936), (575, 941), (573, 958.5), (556, 956)], [(583.5, 942), (585.5, 943), (588, 951), (587.5, 960), (582, 963.5), (575.5, 962), (574, 954), (577, 947)], [(572, 942), (578, 945), (576, 958), (571, 957)]): weg |= poly((50, 52), [(x - 548, y - 925) for x, y in pts], .3) > .1
+    weg = nd.binary_dilation(weg, iterations=2); vak = f_[925:975, 548:600].copy(); ketting = (X < 556) | (X > 591)
+    bekend = ~weg; goudig = bekend & ((vak[..., 0] - vak[..., 2] > .48) | (lum(vak) < .42)); bekend &= ~nd.binary_dilation(goudig, iterations=1)
+    vul = np.stack([np.where(bekend, vak[..., c], vak[..., c][bekend].mean()) for c in range(3)], -1)
+    for _ in range(1500):
+        g = np.stack([nd.uniform_filter(vul[..., c], 3, mode='nearest') for c in range(3)], -1); vul = np.where(bekend[..., None], vak, g)
+    zacht = nd.gaussian_filter(weg.astype(np.float32), .6)[..., None]; f_[925:975, 548:600] = vak * (1 - zacht) + vul * zacht
+    foto = np.asarray(Image.fromarray((np.clip(f_, 0, 1) * 255 + .5).astype(np.uint8)).crop((X0, Y0, X0 + B, Y0 + B)).resize((1200, 1200), Image.LANCZOS)).astype(np.float32) / 255
+    CX, CY, SCH, H_ = (574.4 - X0) * Z, (950.2 - Y0) * Z, 32.5 / 214 * Z, np.radians(7.5); y0, y1, x0, x1 = int(CY - 46), int(CY + 50), int(CX - 50), int(CX + 50); Y, X = np.mgrid[y0:y1, x0:x1].astype(np.float32); dx, dy = (X - CX) / SCH, (Y - CY) / SCH
+    sx, sy = 969 + dx * np.cos(H_) + dy * np.sin(H_), 1512 - dx * np.sin(H_) + dy * np.cos(H_); s_ = .40 / SCH; rng = np.random.default_rng(2)
+    for m in range(1, 13):
+        kleur, dek = armband(m, 1); oy, ox = 250 - 70, 370 - 70; dek = dek.copy(); xs = np.arange(dek.shape[1]) + ox; dek *= np.clip(np.minimum((xs - 846) / 8, (1106 - xs) / 4), 0, 1)[None]
+        kern = np.where(dek > .75, dek, 0) ** 2 + 1e-4; kl = np.stack([nd.gaussian_filter(kleur[..., c] * kern, s_) for c in range(3)], -1) / nd.gaussian_filter(kern, s_)[..., None]; al = nd.gaussian_filter(dek, s_); q = [sy - oy, sx - ox]
+        A = nd.map_coordinates(al, q, order=1, cval=0); K = np.stack([nd.map_coordinates(kl[..., c], q, order=1, mode='nearest') for c in range(3)], -1); K = (.02 + .95 * K) * np.array([1., .97, .93], np.float32) + .008 * nd.gaussian_filter(rng.standard_normal(A.shape), .7)[..., None]
+        out = foto.copy(); v = out[y0:y1, x0:x1]; sc = lambda a_, b_, c_: nd.gaussian_filter(nd.shift(A, (b_, a_), order=1), c_); d = np.clip(.5 * sc(.8, 2.4, 1.6) + .3 * sc(1.5, 5, 4), 0, .75); v *= 1 - d[..., None] * np.array([.6, .8, .92], np.float32)
+        A = nd.gaussian_filter(A, .45)[..., None]; v[:] = v * (1 - A) + np.clip(K, 0, 1) * A; save(out, f'lach2-{m:02d}-{MAAND[m - 1]}')
 print('klaar', WANT)

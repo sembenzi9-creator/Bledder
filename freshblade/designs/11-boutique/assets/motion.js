@@ -73,6 +73,25 @@
   }, true);
   addEventListener('pageshow', (e) => { if (e.persisted) document.querySelectorAll('.card__hang img').forEach((img) => { img.style.viewTransitionName = ''; }); });
 
+  /* Tijdens het wisselen van pagina negeert de browser elke tik. Daarom stopt een tik de beweging en doen we hem daarna alsnog. */
+  let tap = null;
+  const change = () => window.calmChange || document.activeViewTransition;
+  addEventListener('pointerdown', (e) => {
+    const running = change();
+    if (!running || e.target !== root) return;
+    running.skipTransition();
+    window.calmChange = null;
+    tap = { x: e.clientX, y: e.clientY };
+  }, true);
+  addEventListener('click', (e) => {
+    if (!tap || e.target !== root) { tap = null; return; }
+    const { x, y } = tap; tap = null;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const el = document.elementFromPoint(x, y)?.closest('a, button, label, input, summary');
+      if (el) el.click();
+    }));
+  });
+
   scan(); intro();
   const main = document.getElementById('main');
   if (main) new MutationObserver(() => { scan(); intro(); }).observe(main, { childList: true });

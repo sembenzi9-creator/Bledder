@@ -30,7 +30,9 @@ history.replaceState = (s, t, url) => { if (!String(url).startsWith('/')) realRe
 
 const go = (path, push = true) => {
   const calm = document.documentElement.dataset.motion === 'slow' && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (calm) document.startViewTransition(() => show(path, push)); else show(path, push);
+  if (!calm) { show(path, push); return; }
+  const change = window.calmChange = document.startViewTransition(() => show(path, push));
+  change.finished.finally(() => { if (window.calmChange === change) window.calmChange = null; });
 };
 const show = (path, push) => {
   const { html, route } = site.mainHtml(path, lines);
