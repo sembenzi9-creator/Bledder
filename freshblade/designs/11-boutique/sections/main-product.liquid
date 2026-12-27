@@ -24,14 +24,23 @@
           {%- assign alt_wrist = product.title | append: ', om de pols' -%}{%- assign alt_plate = product.title | append: ', van dichtbij' -%}
           <div>{%- render 'month-photo', kind: 'pols', alt: alt_wrist -%}</div><div>{%- render 'month-photo', kind: 'bord', alt: alt_plate -%}</div>
         {%- endif -%}
+        {%- comment -%} De armband zelf krijgt de beige foto's uit het thema, andere producten hun eigen foto's uit de winkel {%- endcomment -%}
+        {%- assign own = false -%}{%- if settings.month_product != blank and settings.month_product.id == product.id and section.settings.max_media > 0 -%}{%- assign own = true -%}{%- endif -%}
+        {%- if own -%}
+          {%- assign alt_two = product.title | append: ', twee naast elkaar' -%}{%- assign alt_bowl = product.title | append: ', vier maanden in een schaal' -%}
+          <div>{%- render 'photo', asset: 'foto-set-van-twee.webp', alt: alt_two -%}</div><div>{%- render 'photo', asset: 'foto-schaal.webp', alt: alt_bowl -%}</div>
+        {%- endif -%}
+        {%- capture taken -%}{%- for variant in product.variants -%}|{{ variant.featured_media.id }}|{%- endfor -%}{%- endcapture -%}
         {%- assign loose = 0 -%}
         {%- for media in product.media -%}
+          {%- if own -%}{%- break -%}{%- endif -%}
           {%- assign media_image = media.preview_image -%}
-          {%- if media.media_type == 'image' and media_image.attached_to_variant? != true -%}
+          {%- assign key = media.id | prepend: '|' | append: '|' -%}
+          {%- unless media.media_type != 'image' or taken contains key -%}
             {%- assign loose = loose | plus: 1 -%}{%- if loose <= skip -%}{%- continue -%}{%- endif -%}
             {%- assign shown = loose | minus: skip -%}{%- if shown > section.settings.max_media -%}{%- break -%}{%- endif -%}
             <div><img src="{{ media | image_url: width: 900 }}" srcset="{{ media | image_url: width: 450 }} 450w, {{ media | image_url: width: 900 }} 900w" sizes="(min-width: 900px) 26vw, 50vw" width="{{ media_image.width }}" height="{{ media_image.height }}" alt="{{ media.alt | escape }}" loading="lazy"></div>
-          {%- endif -%}
+          {%- endunless -%}
         {%- endfor -%}
         {%- if month != blank and section.settings.chart_heading != blank -%}
           <div class="chart">

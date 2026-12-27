@@ -28,9 +28,10 @@
     ]</script>
     {%- comment -%} Eerst een foto, en zodra iemand een naam typt de ketting met die naam. Foto's die bij een kleur horen (het getekende voorbeeld) slaan we over. {%- endcomment -%}
     {%- assign count = 0 -%}{%- assign words = section.settings.example -%}
+    {%- capture taken -%}{%- for variant in product.variants -%}|{{ variant.featured_media.id }}|{%- endfor -%}{%- endcapture -%}
     {%- capture photos -%}
       {%- for media in product.media -%}
-        {%- if media.media_type != 'image' or media.preview_image.attached_to_variant? or count >= section.settings.max_media -%}{%- continue -%}{%- endif -%}
+        {%- assign key = media.id | prepend: '|' | append: '|' -%}{%- if media.media_type != 'image' or taken contains key or count >= section.settings.max_media -%}{%- continue -%}{%- endif -%}
         {%- assign count = count | plus: 1 -%}
         <img class="lux__photo{% if count == 1 and section.settings.start == 'photo' %} is-on{% endif %}" data-slide="{{ count }}" {% if media.alt contains 'oorbeeld' %}data-example{% endif %} src="{{ media | image_url: width: 1200 }}" srcset="{{ media | image_url: width: 600 }} 600w, {{ media | image_url: width: 900 }} 900w, {{ media | image_url: width: 1200 }} 1200w, {{ media | image_url: width: 1800 }} 1800w" sizes="(min-width: 1000px) 55vw, 100vw" width="{{ media.preview_image.width }}" height="{{ media.preview_image.height }}" alt="{% if media.alt contains ' ' %}{{ media.alt | escape }}{% else %}{{ product.title | escape }}{% endif %}" {% if count > 1 %}loading="lazy"{% endif %}>
       {%- endfor -%}
@@ -50,7 +51,7 @@
           <button type="button" class="lux__thumb lux__thumb--name" data-view-to="0" aria-pressed="{% if first == 0 %}true{% else %}false{% endif %}" aria-label="{{ 'name.view_name' | t | escape }}"><span data-name-echo aria-hidden="true">{{ words | escape }}</span></button>
           {%- assign n = 0 -%}
           {%- for media in product.media -%}
-            {%- if media.media_type != 'image' or media.preview_image.attached_to_variant? or n >= section.settings.max_media -%}{%- continue -%}{%- endif -%}
+            {%- assign key = media.id | prepend: '|' | append: '|' -%}{%- if media.media_type != 'image' or taken contains key or n >= section.settings.max_media -%}{%- continue -%}{%- endif -%}
             {%- assign n = n | plus: 1 -%}
             <button type="button" class="lux__thumb" data-view-to="{{ n }}" aria-pressed="{% if n == first %}true{% else %}false{% endif %}" aria-label="{{ 'name.view_photo' | t: number: n | escape }}"><img src="{{ media | image_url: width: 240 }}" width="120" height="120" alt="" loading="lazy"></button>
           {%- endfor -%}

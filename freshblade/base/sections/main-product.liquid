@@ -18,12 +18,13 @@
           {%- assign shown = 1 -%}
           <li><button type="button" data-thumb="variant" aria-current="true" aria-label="{{ 'accessibility.show_photo' | t: index: 1 }}"><img data-variant-thumb src="{{ current.featured_image | image_url: width: 240 }}" width="{{ current.featured_image.width }}" height="{{ current.featured_image.height }}" alt=""></button></li>
         {%- endif -%}
+        {%- capture taken -%}{%- for variant in product.variants -%}|{{ variant.featured_media.id }}|{%- endfor -%}{%- endcapture -%}
         {%- for media in product.media -%}
           {%- assign media_image = media.preview_image -%}
-          {%- if media.media_type == 'image' and media_image.attached_to_variant? != true -%}
+          {%- assign key = media.id | prepend: '|' | append: '|' -%}{%- unless media.media_type != 'image' or taken contains key -%}
             {%- assign shown = shown | plus: 1 -%}
             <li><button type="button" data-thumb="{{ media | image_url: width: 1500 }}" data-alt="{{ media.alt | escape }}" aria-label="{{ 'accessibility.show_photo' | t: index: shown }}"><img src="{{ media | image_url: width: 240 }}" width="{{ media.preview_image.width }}" height="{{ media.preview_image.height }}" alt="" loading="lazy"></button></li>
-          {%- endif -%}
+          {%- endunless -%}
         {%- endfor -%}
       </ul>
     </div>

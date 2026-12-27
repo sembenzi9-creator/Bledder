@@ -25,12 +25,12 @@ export function createSite({ Liquid, Tokenizer, files, content, base }) {
   const make = (p) => {
   const product = { id: p.id, title: p.title, handle: p.handle, url: `/products/${p.handle}`, type: '', vendor: content.shop.name, object_type: 'product',
     options: p.options, description: '', template_suffix: p.template_suffix || '', has_only_default_variant: false, price_varies: false, available: true };
-  product.variants = p.variants.map((v) => ({ ...v, featured_image: { ...image(v.image, ''), attached_to_variant: true }, compare_at_price: null, url: `${product.url}?variant=${v.id}`, product }));
+  product.variants = p.variants.map((v) => ({ ...v, featured_image: { ...image(v.image, ''), attached_to_variant: true }, featured_media: { id: v.image, media_type: 'image', preview_image: image(v.image, '') }, compare_at_price: null, url: `${product.url}?variant=${v.id}`, product }));
   product.price = product.price_min = product.variants[0].price;
   product.selected_or_first_available_variant = product.variants.find((v) => v.available) || product.variants[0];
   const eigen = [...new Set(p.variants.map((v) => v.image))];  // in Shopify staat elke foto er een keer in
-  product.media = [...product.variants.filter((v, i) => p.variants.findIndex((x) => x.image === p.variants[i].image) === i).map((v) => ({ media_type: 'image', alt: '', preview_image: { ...v.featured_image, 'attached_to_variant?': true } })),
-    ...p.extra_images.filter((n) => !eigen.includes(n)).map((n) => ({ media_type: 'image', alt: product.title, preview_image: { ...image(n), 'attached_to_variant?': false } }))];
+  product.media = [...product.variants.filter((v, i) => p.variants.findIndex((x) => x.image === p.variants[i].image) === i).map((v) => ({ id: v.image, media_type: 'image', alt: '', preview_image: v.featured_image })),
+    ...p.extra_images.filter((n) => !eigen.includes(n)).map((n) => ({ id: n, media_type: 'image', alt: product.title, preview_image: image(n) }))];
   product.featured_image = image(p.extra_images[0]);
   return product; };
   const product = make(content.product);
