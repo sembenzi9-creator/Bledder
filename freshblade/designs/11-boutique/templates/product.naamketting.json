@@ -5,7 +5,7 @@
       "settings": {
         "example": "Mila",
         "max_letters": 12,
-        "bar": "Gratis verzending vanaf €55",
+        "bar": "Gratis verzending in de Benelux",
         "text": "<p>Je eigen naam, die van je kind of van iemand die je mist. In fijne letters, met een druppel in de kleur van een geboortemaand.</p>",
         "preview_note": "Gemaakt op de computer. In het echt kunnen letters en steen iets anders zijn.",
         "max_media": 6,
@@ -23,7 +23,7 @@
           "type": "fold",
           "settings": {
             "heading": "Verzenden",
-            "text": "<p>Verzending binnen Nederland kost €6,95. Vanaf €55 is het gratis. Lees meer bij <a href=\"/pages/verzending\">Verzending</a>.</p>"
+            "text": "<p>Verzending is gratis in Nederland, België en Luxemburg. Lees meer bij <a href=\"/pages/verzending\">Verzending</a>.</p>"
           }
         },
         "f3": {

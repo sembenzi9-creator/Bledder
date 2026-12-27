@@ -10,7 +10,7 @@
             {%- when 'letters' -%}<p class="steps__name" data-name-echo>{{ section.settings.example | escape }}</p>
             {%- when 'drops' -%}
               {%- for n in (1..12) -%}{%- assign file = n | prepend: '0' | slice: -2, 2 | prepend: 'druppel-' | append: '.webp' -%}<img src="{{ file | asset_url }}" width="360" height="480" alt="" loading="lazy">{%- endfor -%}
-            {%- when 'free' -%}<p>{{ section.settings.free_from | times: 100 | money_without_trailing_zeros }}</p><span>{{ 'steps.free' | t }}</span>
+            {%- when 'free' -%}<p>{{ section.settings.free_from | times: 100 | money_without_trailing_zeros }}</p><span>{% if section.settings.free_from > 0 %}{{ 'steps.free_from' | t }}{% else %}{{ 'steps.free' | t }}{% endif %}</span>
             {%- when 'clasp' -%}
               <img src="{{ 'sluiting.webp' | asset_url }}" width="1700" height="1013" alt="" loading="lazy">
           {%- endcase -%}
@@ -23,7 +23,7 @@
 </section>
 {% schema %}
 { "name": "Zo werkt het", "settings": [
-  { "type": "text", "id": "heading", "label": "Kop", "default": "Zo werkt het" }, { "type": "product", "id": "product", "label": "Product" }, { "type": "text", "id": "example", "label": "Voorbeeldnaam", "default": "Mila" }, { "type": "number", "id": "free_from", "label": "Gratis verzending vanaf (euro)", "default": 55, "info": "Zet hier hetzelfde bedrag als bij Instellingen, Verzending." } ], "max_blocks": 3,
+  { "type": "text", "id": "heading", "label": "Kop", "default": "Zo werkt het" }, { "type": "product", "id": "product", "label": "Product" }, { "type": "text", "id": "example", "label": "Voorbeeldnaam", "default": "Mila" }, { "type": "number", "id": "free_from", "label": "Gratis verzending vanaf (euro)", "default": 0, "info": "0 betekent altijd gratis. Zet hier hetzelfde als in Shopify bij Markten, Verzending." } ], "max_blocks": 3,
   "blocks": [ { "type": "step", "name": "Stap", "settings": [ { "type": "text", "id": "title", "label": "Titel" }, { "type": "text", "id": "text", "label": "Tekst" },
     { "type": "select", "id": "visual", "label": "Beeld", "default": "stones", "options": [ { "value": "stones", "label": "Twaalf stenen" }, { "value": "free", "label": "Gratis verzending" }, { "value": "letters", "label": "Naam in sierletters" }, { "value": "drops", "label": "Twaalf druppels" }, { "value": "clasp", "label": "Sluiting" } ] } ] } ],
   "presets": [ { "name": "Zo werkt het" } ] }

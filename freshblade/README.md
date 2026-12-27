@@ -31,7 +31,7 @@ cd freshblade/preview && npm install && npm run build
 
 Na het publiceren: geef de naamketting de template `naamketting` (tot die tijd stuurt het thema bezoekers er zelf heen), maak de pagina's Verzending en Retourneren (teksten in `content/pages.json`), en zet de Nederlandse productnamen in Shopify.
 
-Verzendkosten: in Shopify staat €6,95, en gratis vanaf €55. Het thema zegt overal hetzelfde. Verander je dat bedrag in Shopify, pas dan ook de teksten aan: balk bovenaan, homepage, productpagina's, winkelwagen (thema-instellingen) en de pagina Verzending.
+Verzendkosten: gratis in Nederland, België en Luxemburg. Let op: de kassa gebruikt de prijzen bij Markten in Shopify (markt "Netherlands & België"), niet het oude verzendprofiel. Verander je de prijs daar, pas dan ook de teksten aan: balk bovenaan, homepage, productpagina's, winkelwagen (thema-instellingen), het blok Zo werkt het en de pagina Verzending.
 
 Een backup van de producten van voor de komst van Boutique staat in `content/backup/`.
 

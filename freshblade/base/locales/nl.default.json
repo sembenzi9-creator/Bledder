@@ -148,7 +148,8 @@
     }
   },
   "steps": {
-    "free": "vanaf dit bedrag is verzending gratis"
+    "free": "verzendkosten in de Benelux",
+    "free_from": "vanaf dit bedrag is verzending gratis"
   },
   "name": {
     "label": "Welke naam?",
