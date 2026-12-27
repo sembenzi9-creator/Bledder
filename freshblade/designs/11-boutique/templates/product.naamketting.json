@@ -179,6 +179,12 @@
         "s2",
         "s3"
       ]
+    },
+    "reviews": {
+      "type": "reviews",
+      "settings": {
+        "heading": "Wat klanten zeggen"
+      }
     }
   },
   "order": [
@@ -188,6 +194,7 @@
     "stones",
     "steps",
     "pair",
+    "reviews",
     "faq"
   ]
 }
