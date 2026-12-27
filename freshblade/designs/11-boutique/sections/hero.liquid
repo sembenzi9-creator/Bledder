@@ -1,5 +1,5 @@
 <section class="hero">
-  <div class="hero__panel">
+  <div class="hero__panel stage">
     {%- assign product = section.settings.product -%}
     {%- if product != blank -%}
       <month-image>
@@ -7,6 +7,7 @@
         {%- render 'variant-data', product: product -%}
       </month-image>
     {%- endif -%}
+    {%- render 'stage' -%}
     <div class="hero__text">
       <h1>{{ section.settings.heading | escape }}</h1>
       <div class="rte">{{ section.settings.text }}</div>

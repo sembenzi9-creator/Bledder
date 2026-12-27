@@ -1,7 +1,7 @@
 {%- assign product = section.settings.product -%}
 {%- if product != blank -%}
   {%- capture month -%}{%- render 'start-month' -%}{%- endcapture -%}{%- assign month = month | strip -%}
-  <section class="nameteaser" id="naamketting">
+  <section class="nameteaser stage" id="naamketting">{%- render 'stage' -%}
     <name-form data-example="{{ section.settings.example | escape }}" data-wrong="{{ 'name.wrong' | t | escape }}">
       <div class="nameteaser__view">{%- render 'necklace', uid: section.id, name: section.settings.example, month: month -%}</div>
       <div class="nameteaser__text">

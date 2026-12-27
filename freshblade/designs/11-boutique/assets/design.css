@@ -175,3 +175,15 @@ name-form { display: block; } name-form.product__inner { display: grid; } .neckl
 
 .ideas__view name-form { position: absolute; inset: 0; } .ideas__view .necklace { height: 100%; } .ideas__view .stage__sun { z-index: 1; }
 @media (max-width: 999px) { .lux__stage .necklace { height: 104%; margin-top: -13%; } .lux__stage { height: min(118vw, 74svh); } }
+
+/* Alle producten op dezelfde beige wand met zonlicht */
+.stage { background: var(--sand) var(--stuc) center / cover; } .mosaic__main.stage { background-color: var(--sand); padding: clamp(28px, 7%, 72px) 14%; } .mosaic__points { background: var(--soft); } .hero__panel.stage, .nameteaser.stage, .anatomy__stage.stage { background: var(--sand) var(--stuc) center / cover; } .hero__text, .nameteaser name-form { position: relative; z-index: 2; } .part { z-index: 2; } .anatomy month-image { z-index: auto; }
+.card { background: none; padding: 0 0 18px; gap: 16px; } .card__hang { display: block; padding: 11% 15% 12%; background: var(--sand) var(--stuc-zon) 50% 40% / 130% auto; overflow: hidden; } .cards li:nth-child(3n+2) .card__hang { background-position: 0 70%; } .cards li:nth-child(3n) .card__hang { background-position: 100% 10%; } .card__hang img { width: 100%; transition: transform 1.2s var(--calm); } .card:hover .card__hang { transform: none; } .card:hover .card__hang img { transform: scale(1.045); }
+.cards { gap: 26px 10px; } .cards .big { min-height: 0; }
+.pair { background: none; } .pair__view.stage { padding: 0 12%; } .pair__view .stage__sun { z-index: 1; } .pair__view month-image { padding: 11% 4%; } @media (min-width: 900px) { .pair { align-items: stretch; background: var(--soft); } .pair__view { display: grid; align-items: center; } } @media (max-width: 899px) { .pair { background: var(--soft); } }
+.line__image { background: var(--sand) var(--stuc-zon) center / cover; } .product__mini { background: var(--sand) var(--stuc-zon) center / cover; } .steps__visual--clasp { background: var(--sand) var(--stuc-zon) center / cover; }
+.duo__side, .duo__half { background-image: var(--stuc); background-size: cover; background-blend-mode: multiply; } .duo__side[data-side="1"], .duo__half[data-side="1"] { background-color: #f3ead9; } .duo__side[data-side="2"], .duo__half[data-side="2"] { background-color: #fff; }
+@media (min-width: 1000px) { .duo__side[data-side="1"] { background-color: #f3ead9; } }
+
+.gift.stage { background: var(--sand) var(--stuc) center / cover; } .gift__text { z-index: 2; }
+.pair__text { padding-top: 32px; } @media (min-width: 900px) { .pair__text { padding: 48px clamp(28px, 5vw, 90px); } }

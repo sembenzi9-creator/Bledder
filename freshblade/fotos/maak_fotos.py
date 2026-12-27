@@ -159,4 +159,13 @@ if 'lach2' in WANT:
         A = nd.map_coordinates(al, q, order=1, cval=0); K = np.stack([nd.map_coordinates(kl[..., c], q, order=1, mode='nearest') for c in range(3)], -1); K = (.02 + .95 * K) * np.array([1., .97, .93], np.float32) + .008 * nd.gaussian_filter(rng.standard_normal(A.shape), .7)[..., None]
         out = foto.copy(); v = out[y0:y1, x0:x1]; sc = lambda a_, b_, c_: nd.gaussian_filter(nd.shift(A, (b_, a_), order=1), c_); d = np.clip(.5 * sc(.8, 2.4, 1.6) + .3 * sc(1.5, 5, 4), 0, .75); v *= 1 - d[..., None] * np.array([.6, .8, .92], np.float32)
         A = nd.gaussian_filter(A, .45)[..., None]; v[:] = v * (1 - A) + np.clip(K, 0, 1) * A; save(out, f'lach2-{m:02d}-{MAAND[m - 1]}')
+if 'los' in WANT:
+    # losse armbanden met een doorzichtige achtergrond en een zachte schaduw, op dezelfde plek en maat als altijd (1200 x 1380)
+    for m in range(1, 13):
+        kleur, dek = armband(m, 1); ys, xs = np.where(dek > .5); W_, H_ = 1200, 1380; dx, dy = 39 - xs.min(), 39 - ys.min(); doek = np.zeros((H_, W_), np.float32); kl = np.zeros((H_, W_, 3), np.float32)
+        h, w = dek.shape; y0, x0 = max(dy, 0), max(dx, 0); sy, sx = max(-dy, 0), max(-dx, 0); hh, ww = min(h - sy, H_ - y0), min(w - sx, W_ - x0); doek[y0:y0 + hh, x0:x0 + ww] = dek[sy:sy + hh, sx:sx + ww]; kl[y0:y0 + hh, x0:x0 + ww] = kleur[sy:sy + hh, sx:sx + ww]
+        kern = np.where(doek > .8, doek, 0) + 1e-4; vol = np.stack([nd.gaussian_filter(kl[..., c] * kern, 1.6) for c in range(3)], -1) / nd.gaussian_filter(kern, 1.6)[..., None]; r = np.clip((.98 - doek) / .3, 0, 1)[..., None]; kl = kl * (1 - r) + vol * r  # randen krijgen de kleur van het metaal, niet het wit van de foto
+        sch = lambda x, y, b: nd.gaussian_filter(nd.shift(doek, (y, x), order=1), b); s_ = np.clip(1 - (1 - .40 * np.clip(sch(-6, 7, 3.4), 0, 1)) * (1 - .24 * np.clip(sch(-12, 15, 9), 0, 1)) * (1 - .2 * np.clip(sch(-3, 3, 1.6), 0, 1)), 0, .8)
+        al = doek + s_ * (1 - doek); uit = (kl * doek[..., None] + np.array([62, 42, 24]) / 255 * (s_ * (1 - doek))[..., None]) / np.maximum(al, 1e-4)[..., None]
+        im = Image.fromarray((np.clip(np.dstack([uit, al]), 0, 1) * 255 + .5).astype(np.uint8), 'RGBA'); im.save(f'{OUT}/armband-{m:02d}.png', optimize=True); im.save(f'{OUT}/armband-{m:02d}.webp', quality=88, method=5)
 print('klaar', WANT)

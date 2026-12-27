@@ -111,7 +111,7 @@
     "promise": {
       "type": "promise",
       "settings": {
-        "image": "shopify://shop_images/alle-maanden.jpg",
+        "image": "shopify://shop_images/alle-twaalf.jpg",
         "heading": "Mois is maand, moi ben jij",
         "text": "<p>Twee stenen naast elkaar heten bij juweliers <em>toi et moi</em>: jij en ik. Bij ons staat de vierkante steen voor je geboortemaand. De druppel geeft hem een tweede kleur.</p><p>En mois en moi spreek je precies hetzelfde uit. Mwah, mwah.</p>"
       }

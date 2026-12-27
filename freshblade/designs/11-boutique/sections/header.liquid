@@ -32,7 +32,7 @@
 {%- render 'search-sheet', product: section.settings.product, extra: section.settings.extra_product -%}
 <script>document.documentElement.dataset.motion = 'slow'; addEventListener('pagereveal', (e) => { window.calmChange = e.viewTransition; });</script>
 <script src="{{ 'motion.js' | asset_url }}" defer></script>
-<style>:root { --slow: {{ section.settings.popup_speed }}ms; --sand: {{ section.settings.panel_color }}; } :root, [data-month] { --ink: {{ section.settings.panel_ink }}; } :root, [data-month]:not([data-side="2"]) { --field: {{ section.settings.panel_color }}; }</style>
+<style>:root { --slow: {{ section.settings.popup_speed }}ms; --sand: {{ section.settings.panel_color }}; --stuc: url({{ 'podium.webp' | asset_url }}); --stuc-zon: url({{ 'podium-zon.webp' | asset_url }}); } :root, [data-month] { --ink: {{ section.settings.panel_ink }}; } :root, [data-month]:not([data-side="2"]) { --field: {{ section.settings.panel_color }}; }</style>
 <script src="{{ 'month-search.js' | asset_url }}" defer></script>
 <script src="{{ 'name-necklace.js' | asset_url }}" defer></script>
 {% schema %}

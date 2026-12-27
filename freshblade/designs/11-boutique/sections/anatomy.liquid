@@ -3,7 +3,7 @@
 {%- if product != blank -%}
   <section class="anatomy">
     <div class="anatomy__head"><h2>{{ section.settings.heading | escape }}</h2><div class="rte">{{ section.settings.text }}</div></div>
-    <div class="anatomy__stage">
+    <div class="anatomy__stage stage">{%- render 'stage' -%}
       <month-image>
         {%- render 'variant-image', product: product, variant: product.selected_or_first_available_variant, sizes: '(min-width: 900px) 46vw, 90vw', lazy: true -%}
         {%- render 'variant-data', product: product -%}

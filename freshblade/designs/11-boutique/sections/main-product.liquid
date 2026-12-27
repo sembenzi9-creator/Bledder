@@ -10,7 +10,7 @@
   <month-form class="product__inner" data-update-url="{{ product.url }}" {% if product.selected_variant %}data-explicit{% endif %}>
     {%- render 'variant-data', product: product -%}
     <div class="mosaic">
-      <div class="mosaic__main" data-hang>{%- render 'variant-image', product: product, variant: current, sizes: '(min-width: 900px) 50vw, 100vw' -%}</div>
+      <div class="mosaic__main stage" data-hang>{%- render 'variant-image', product: product, variant: current, sizes: '(min-width: 900px) 50vw, 100vw' -%}{%- render 'stage' -%}</div>
       <ul class="mosaic__points" role="list">
         {%- for block in section.blocks -%}{%- if block.type == 'point' and block.settings.on_photo -%}<li>{%- render 'icon', name: block.settings.icon -%}{{ block.settings.title | escape }}</li>{%- endif -%}{%- endfor -%}
       </ul>
