@@ -35,7 +35,9 @@
       "settings": {
         "menu": "mois-menu",
         "product": "toi-et-moi-armband",
-        "popup_speed": 1200
+        "popup_speed": 1200,
+        "panel_color": "#E7D9C4",
+        "panel_ink": "#2B211A"
       }
     }
   },

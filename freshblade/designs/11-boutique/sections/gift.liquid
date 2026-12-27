@@ -15,7 +15,8 @@
   assign months = map | strip | split: ','
 -%}
 {%- if show -%}
-  <section class="gift" data-month="{{ month }}">
+  {%- assign field_key = 'month_' | append: month | append: '_field' -%}
+  <section class="gift" style="--field: {{ settings[field_key] }};">
     <div class="gift__text">
       <h2>{{ section.settings.heading | escape }}</h2>
       <div class="rte">{{ section.settings.text }}</div>

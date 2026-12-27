@@ -42,7 +42,7 @@ for (const slug of fs.readdirSync(`${root}/designs`).sort()) {
   const files = {}; for (const f of walk(theme)) if (/\.(liquid|json)$/.test(f)) files[f] = fs.readFileSync(`${theme}/${f}`, 'utf8');
   const site = createSite({ Liquid, files, content, base: '../../shared/' });
   const web = `${out}/site/d/${slug.slice(0, 2)}`; fs.rmSync(web, { recursive: true, force: true }); fs.mkdirSync(`${web}/assets`, { recursive: true });
-  const key = `fb-month-${slug.slice(0, 2)}`;
+  const key = `fb-maand-${slug.slice(0, 2)}`;
   let html = site.page('/').replaceAll("'fb-month'", `'${key}'`).replace('%%HEAD%%', '<script type="module" src="../../shared/preview.js"></script>').replace(/<title>[^<]*<\/title>/, `<title>${d.name}</title>`).replace(/<link rel="canonical"[^>]*>/, '');
   const asset = (n) => fs.readFileSync(`${theme}/assets/${n}`, 'utf8');
   html = html.replace('<link rel="stylesheet" href="assets/theme.css">', () => `<style>${asset('theme.css')}</style>`).replace('<link rel="stylesheet" href="assets/design.css">', () => `<style>${asset('design.css')}</style>`)

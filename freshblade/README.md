@@ -34,4 +34,5 @@ Dit ontwerp volgt de opbouw van de grote sieradenwinkels: maanden in tabs, hoge 
 - **Zoekbalk**: schuift van boven in beeld en toont tijdens het typen de maanden die bij een maand of kleur passen. Vindt hij niets, dan zoekt hij in de hele winkel.
 - **Beweging**: alles opent en wisselt rustig (`assets/motion.js`). Eén instelling regelt alles: thema-editor, Header, "Snelheid van alle bewegingen" (standaard 1200 ms, hoger is langzamer). Wie op zijn toestel "minder beweging" aan heeft staan, ziet geen animaties.
 - **Levertijd**: staat alleen nog op de pagina Verzending (`content/pages.json`). Laat hem daar staan: een webwinkel moet de levertijd vóór de bestelling noemen.
+- **Kleur**: de vlakken zijn beige voor elke maand, alleen de stenen geven kleur. Achtergrond en tekstkleur staan in de thema-editor bij Header. Het Valentijnsblok houdt de kleur van zijn eigen maand (oktober, roze).
 - **Valentijnsblok**: verdwijnt vanzelf na 26 januari 2027. De datum staat in de sectie Cadeau.
