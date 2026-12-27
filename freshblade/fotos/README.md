@@ -32,3 +32,10 @@ Alles is op maat nagemaakt, maar het blijven voorbeelden: dat staat ook onder de
 De foto's van de leverancier zijn niet gebruikt: alle zeven zijn van Olivia Jewelry (vergeleken op 27-12-2026 met "Signature Name and Birthstone Necklace").
 
 `maak_ketting.cjs` maakte de eerdere, getekende versies met de ketting van de productpagina zelf.
+
+## Foto's voor het blok "Gemaakt om vaak te dragen"
+
+`ketting3d/B1-belofte-ketting.json`, `B2-belofte-armband.json` en `B3-zandgolven.json` geven de avondzonfoto's en de zandgolven (script `ketting3d.py`). De zandgolven zijn daarna voor 45% met beige gemengd, zodat de tekst goed leesbaar blijft.
+In de winkel staan ze bij Bestanden in Shopify (`belofte-ketting.jpg`, `belofte-armband.jpg`, `zandgolven.jpg`).
+
+De tekst belooft alleen wat bekend is: roestvrij staal, verstelbaar, op naam gemaakt. Waterdicht, 18 karaat verguld, nikkelvrij en garantie staan er bewust niet in: dat heeft de leverancier nog niet bevestigd.

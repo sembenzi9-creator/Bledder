@@ -190,11 +190,22 @@
         "button": "Bekijk de naamketting",
         "example": "Mila"
       }
+    },
+    "quality": {
+      "type": "quality",
+      "settings": {
+        "asset": "belofte-armband.webp",
+        "photo_alt": "Voorbeeld: de Toi et Moi armband met een blauwe en een roze steen in de avondzon",
+        "heading": "Gemaakt om vaak te dragen",
+        "text": "<p>Een mooie armband hoort niet in een doosje te blijven liggen. Daarom is deze van <strong>goudkleurig roestvrij staal</strong>. Dat is sterk en roest niet snel.</p><p>Met de extra ogen bij de sluiting maak je hem <strong>precies passend</strong>. En is er iets mis? <strong>Mail ons, dan lossen we het op.</strong></p>",
+        "tip": "Tip: doe hem af als je gaat douchen of zwemmen. Zo blijft hij langer mooi."
+      }
     }
   },
   "order": [
     "main",
     "reviews",
+    "quality",
     "pair",
     "steps",
     "promise",

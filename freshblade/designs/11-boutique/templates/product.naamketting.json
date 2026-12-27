@@ -187,12 +187,23 @@
       "settings": {
         "heading": "Wat klanten zeggen"
       }
+    },
+    "quality": {
+      "type": "quality",
+      "settings": {
+        "asset": "belofte-ketting.webp",
+        "photo_alt": "Voorbeeld: naamketting met de naam Emma en een roze steen in de avondzon",
+        "heading": "Gemaakt om vaak te dragen",
+        "text": "<p>Een ketting met jouw naam hoort niet in een doosje te blijven liggen. Daarom is hij van <strong>roestvrij staal</strong>, goudkleurig of zilverkleurig. Dat is sterk en roest niet snel.</p><p>We maken hem <strong>speciaal voor jou</strong>, met de naam en de steen die jij kiest. En is er iets mis? <strong>Mail ons, dan lossen we het op.</strong></p>",
+        "tip": "Tip: doe hem af als je gaat douchen of zwemmen. Zo blijft hij langer mooi."
+      }
     }
   },
   "order": [
     "main",
     "closeup",
     "ideas",
+    "quality",
     "stones",
     "steps",
     "pair",
