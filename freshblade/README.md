@@ -39,5 +39,4 @@ Dit ontwerp volgt de opbouw van de grote sieradenwinkels: maanden in tabs, hoge 
 - **Naamketting**: eigen productpagina (`templates/product.naamketting.json`, sectie `main-name-necklace`). De naam gaat als regeleigenschap `Naam` mee in de bestelling. Ook te proberen op de homepage (`name-teaser`). De ketting is zelf getekend (`snippets/necklace.liquid`, stenen uit `fotos/maak_druppels.py`).
   - Gebruik de foto's van de leverancier NIET: het zijn de productfoto's van een concurrent (Olivia Jewelry). Daarom staat het aantal productfoto's op 0 tot er eigen foto's zijn.
   - Nog uitzoeken bij CJ: hoeveel letters mogen, welke tekens en welk lettertype, lengte van de ketting, en hoe de naam bij een bestelling bij CJ terechtkomt.
-  - In `content/ketting.json` staat 30,00 voor alle varianten. In de winkel stonden 23 van de 24 varianten op 1, 3 of 6 euro.
 - **Valentijnsblok**: verdwijnt vanzelf na 26 januari 2027. De datum staat in de sectie Cadeau.

@@ -9,15 +9,14 @@
     "Color",
     "month"
   ],
-  "note": "Prijs 30,00 voor elke variant: dat is de enige volledige prijs in de winkel. De andere 23 varianten stonden op 27-12-2026 op 1, 3 of 6 euro.",
+  "note": "Prijs 44,95 voor elke variant, gelijk aan de winkel op 27-12-2026.",
   "variants": [
     {
       "id": 55746568061275,
       "option1": "Gold",
       "option2": "April",
       "title": "Gold / April",
-      "price": 3000,
-      "live_price": 3000,
+      "price": 4495,
       "available": true,
       "sku": "CJLX320524604DW",
       "image": "ketting-goud.jpg"
@@ -27,8 +26,7 @@
       "option1": "Gold",
       "option2": "August",
       "title": "Gold / August",
-      "price": 3000,
-      "live_price": 100,
+      "price": 4495,
       "available": true,
       "sku": "CJLX320524608HS",
       "image": "ketting-goud.jpg"
@@ -38,8 +36,7 @@
       "option1": "Gold",
       "option2": "December",
       "title": "Gold / December",
-      "price": 3000,
-      "live_price": 600,
+      "price": 4495,
       "available": true,
       "sku": "CJLX320524612LO",
       "image": "ketting-goud.jpg"
@@ -49,8 +46,7 @@
       "option1": "Gold",
       "option2": "February",
       "title": "Gold / February",
-      "price": 3000,
-      "live_price": 100,
+      "price": 4495,
       "available": true,
       "sku": "CJLX320524602BY",
       "image": "ketting-goud.jpg"
@@ -60,8 +56,7 @@
       "option1": "Gold",
       "option2": "January",
       "title": "Gold / January",
-      "price": 3000,
-      "live_price": 100,
+      "price": 4495,
       "available": true,
       "sku": "CJLX320524601AZ",
       "image": "ketting-goud.jpg"
@@ -71,8 +66,7 @@
       "option1": "Gold",
       "option2": "July",
       "title": "Gold / July",
-      "price": 3000,
-      "live_price": 100,
+      "price": 4495,
       "available": true,
       "sku": "CJLX320524607GT",
       "image": "ketting-goud.jpg"
@@ -82,8 +76,7 @@
       "option1": "Gold",
       "option2": "June",
       "title": "Gold / June",
-      "price": 3000,
-      "live_price": 100,
+      "price": 4495,
       "available": true,
       "sku": "CJLX320524606FU",
       "image": "ketting-goud.jpg"
@@ -93,8 +86,7 @@
       "option1": "Gold",
       "option2": "March",
       "title": "Gold / March",
-      "price": 3000,
-      "live_price": 100,
+      "price": 4495,
       "available": true,
       "sku": "CJLX320524603CX",
       "image": "ketting-goud.jpg"
@@ -104,8 +96,7 @@
       "option1": "Gold",
       "option2": "May",
       "title": "Gold / May",
-      "price": 3000,
-      "live_price": 100,
+      "price": 4495,
       "available": true,
       "sku": "CJLX320524605EV",
       "image": "ketting-goud.jpg"
@@ -115,8 +106,7 @@
       "option1": "Gold",
       "option2": "November",
       "title": "Gold / November",
-      "price": 3000,
-      "live_price": 100,
+      "price": 4495,
       "available": true,
       "sku": "CJLX320524611KP",
       "image": "ketting-goud.jpg"
@@ -126,8 +116,7 @@
       "option1": "Gold",
       "option2": "October",
       "title": "Gold / October",
-      "price": 3000,
-      "live_price": 300,
+      "price": 4495,
       "available": true,
       "sku": "CJLX320524610JQ",
       "image": "ketting-goud.jpg"
@@ -137,8 +126,7 @@
       "option1": "Gold",
       "option2": "September",
       "title": "Gold / September",
-      "price": 3000,
-      "live_price": 100,
+      "price": 4495,
       "available": true,
       "sku": "CJLX320524609IR",
       "image": "ketting-goud.jpg"
@@ -148,8 +136,7 @@
       "option1": "Silver",
       "option2": "April",
       "title": "Silver / April",
-      "price": 3000,
-      "live_price": 100,
+      "price": 4495,
       "available": true,
       "sku": "CJLX320524616PK",
       "image": "ketting-zilver.jpg"
@@ -159,8 +146,7 @@
       "option1": "Silver",
       "option2": "August",
       "title": "Silver / August",
-      "price": 3000,
-      "live_price": 100,
+      "price": 4495,
       "available": true,
       "sku": "CJLX320524620TG",
       "image": "ketting-zilver.jpg"
@@ -170,8 +156,7 @@
       "option1": "Silver",
       "option2": "December",
       "title": "Silver / December",
-      "price": 3000,
-      "live_price": 100,
+      "price": 4495,
       "available": true,
       "sku": "CJLX320524624XC",
       "image": "ketting-zilver.jpg"
@@ -181,8 +166,7 @@
       "option1": "Silver",
       "option2": "February",
       "title": "Silver / February",
-      "price": 3000,
-      "live_price": 100,
+      "price": 4495,
       "available": true,
       "sku": "CJLX320524614NM",
       "image": "ketting-zilver.jpg"
@@ -192,8 +176,7 @@
       "option1": "Silver",
       "option2": "January",
       "title": "Silver / January",
-      "price": 3000,
-      "live_price": 100,
+      "price": 4495,
       "available": true,
       "sku": "CJLX320524613MN",
       "image": "ketting-zilver.jpg"
@@ -203,8 +186,7 @@
       "option1": "Silver",
       "option2": "July",
       "title": "Silver / July",
-      "price": 3000,
-      "live_price": 100,
+      "price": 4495,
       "available": true,
       "sku": "CJLX320524619SH",
       "image": "ketting-zilver.jpg"
@@ -214,8 +196,7 @@
       "option1": "Silver",
       "option2": "June",
       "title": "Silver / June",
-      "price": 3000,
-      "live_price": 100,
+      "price": 4495,
       "available": true,
       "sku": "CJLX320524618RI",
       "image": "ketting-zilver.jpg"
@@ -225,8 +206,7 @@
       "option1": "Silver",
       "option2": "March",
       "title": "Silver / March",
-      "price": 3000,
-      "live_price": 100,
+      "price": 4495,
       "available": true,
       "sku": "CJLX320524615OL",
       "image": "ketting-zilver.jpg"
@@ -236,8 +216,7 @@
       "option1": "Silver",
       "option2": "May",
       "title": "Silver / May",
-      "price": 3000,
-      "live_price": 100,
+      "price": 4495,
       "available": true,
       "sku": "CJLX320524617QJ",
       "image": "ketting-zilver.jpg"
@@ -247,8 +226,7 @@
       "option1": "Silver",
       "option2": "November",
       "title": "Silver / November",
-      "price": 3000,
-      "live_price": 100,
+      "price": 4495,
       "available": true,
       "sku": "CJLX320524623WD",
       "image": "ketting-zilver.jpg"
@@ -258,8 +236,7 @@
       "option1": "Silver",
       "option2": "October",
       "title": "Silver / October",
-      "price": 3000,
-      "live_price": 100,
+      "price": 4495,
       "available": true,
       "sku": "CJLX320524622VE",
       "image": "ketting-zilver.jpg"
@@ -269,8 +246,7 @@
       "option1": "Silver",
       "option2": "September",
       "title": "Silver / September",
-      "price": 3000,
-      "live_price": 100,
+      "price": 4495,
       "available": true,
       "sku": "CJLX320524621UF",
       "image": "ketting-zilver.jpg"
