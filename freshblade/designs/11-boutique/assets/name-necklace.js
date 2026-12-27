@@ -82,6 +82,7 @@
       stage.toggleAttribute('data-example', !next || next.hasAttribute('data-example'));
       this.querySelectorAll('[data-view-to]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.viewTo === String(n)));
       const thumb = this.querySelector(`[data-view-to="${n}"]`);
+      if (this.again) this.again();
       if (thumb) { const row = thumb.parentElement; row.scrollTo({ left: thumb.offsetLeft - (row.clientWidth - thumb.offsetWidth) / 2, behavior: still() || now ? 'instant' : 'smooth' }); }
     }
     gallery() {
@@ -101,7 +102,7 @@
       }, { passive: true });
       this.hover(stage);
     }
-    /* Telefoon: wie een naam typt of een steen kiest, ziet de ketting boven in beeld meelopen. Ook als het toetsenbord open is. */
+    /* Telefoon: wie een naam typt of een steen kiest, houdt de ketting boven in beeld. Hij krimpt mee met het scrollen, zodat de naam altijd te zien is. Ook als het toetsenbord open is. */
     hover(stage) {
       const frame = stage.parentElement; const phone = matchMedia('(max-width: 999px)'); const eye = window.visualViewport;
       const first = this.querySelector('.metals'); const field = this.querySelector('.lux__name'); const head = document.querySelector('.header');
@@ -113,27 +114,33 @@
       };
       const land = (quick) => {
         if (!on) return; on = false;
-        const drop = () => { leaving = null; stage.classList.remove('is-float', 'is-top'); stage.style.removeProperty('--tall'); stage.style.removeProperty('--from'); };
+        const drop = () => { leaving = null; stage.classList.remove('is-float', 'is-top'); ['--tall', '--from', '--high', '--lift'].forEach((v) => stage.style.removeProperty(v)); };
         if (quick || still()) return drop();
         leaving = stage.animate([{ opacity: 1 }, { opacity: 0 }], { duration: slow(0.35), easing: 'ease-in-out' }); leaving.finished.then(drop, () => {});
       };
       const place = () => {
         busy = false;
         const box = frame.getBoundingClientRect(); const s = size(); const need = s.from + s.tall;
-        if (!phone.matches || !this.engaged || box.bottom > s.from + s.tall * 0.7) return land(true);
+        if (!phone.matches || !this.engaged || stage.dataset.view !== '0' || box.top >= s.from) return land(true);
         if (field.getBoundingClientRect().bottom < need + 30 || first.getBoundingClientRect().top > s.high + (eye ? eye.offsetTop : 0)) return land();
-        stage.style.setProperty('--tall', `${s.tall}px`); stage.style.setProperty('--from', `${s.from}px`); stage.classList.toggle('is-top', s.keys);
+        const tall = s.keys ? s.tall : Math.max(s.tall, Math.round(box.bottom - s.from));
+        const part = Math.min(1, (tall - s.tall) / Math.max(1, box.height - s.tall)); const mix = (small, large) => small + (large - small) * part;
+        const put = { '--tall': tall, '--from': s.from, '--high': mix(1.5 * s.tall, 1.04 * box.height), '--lift': mix(-0.4 * s.tall, -0.13 * box.width) };
+        Object.entries(put).forEach(([key, value]) => stage.style.setProperty(key, `${value.toFixed(1)}px`)); stage.classList.toggle('is-top', s.keys);
         if (on) return;
         on = true; if (leaving) { leaving.cancel(); leaving = null; }
         stage.classList.add('is-float');
-        if (!still()) stage.animate([{ opacity: 0 }, { opacity: 1 }], { duration: slow(0.6), easing: 'ease-in-out' });
+        /* Nog deels in beeld: dan glijdt hij naar zijn plek. Helemaal uit beeld: dan komt hij langzaam op. */
+        const glide = box.bottom > s.from + 40;
+        if (!still()) stage.animate(glide ? [{ transform: `translateY(${box.top - s.from}px)` }, { transform: 'none' }] : [{ opacity: 0 }, { opacity: 1 }], { duration: slow(0.6), easing: 'ease-in-out' });
       };
       const soon = () => { if (!busy) { busy = true; requestAnimationFrame(place); } };
       this.float = () => { this.engaged = true; soon(); };
+      this.again = soon;
       /* Na het kiezen van een steen staat de ketting boven in beeld en de keuze er net onder */
       this.near = (el) => {
         const s = size(); const gap = el.getBoundingClientRect().top - (s.from + s.tall + 14);
-        if (phone.matches && gap < 0 && frame.getBoundingClientRect().bottom <= s.from + s.tall * 0.7) scrollBy({ top: gap, behavior: 'instant' });
+        if (phone.matches && gap < 0 && frame.getBoundingClientRect().top < s.from) scrollBy({ top: gap, behavior: 'instant' });
       };
       let later; const again = () => { clearTimeout(later); later = setTimeout(() => settle(), 140); };
       this.unhook = () => { removeEventListener('scroll', soon); removeEventListener('resize', soon); removeEventListener('resize', again); if (eye) { eye.removeEventListener('resize', again); eye.removeEventListener('resize', soon); eye.removeEventListener('scroll', soon); } };
