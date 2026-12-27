@@ -5,7 +5,7 @@
       "settings": {
         "set_of_two": true,
         "dynamic": false,
-        "bar": "Gratis verzending. Levertijd 8 tot 18 dagen.",
+        "bar": "Gratis verzending in Nederland",
         "text": "<p>Een vierkante steen in de kleur van je geboortemaand, met een druppel ernaast in een tweede kleur. Samen lijken ze op een hartje. Draag je eigen maand, of die van iemand van wie je houdt.</p>",
         "chart_heading": "De stenen per maand"
       },
@@ -64,7 +64,7 @@
           "type": "fold",
           "settings": {
             "heading": "Verzenden en retourneren",
-            "text": "<p>Verzending binnen Nederland is gratis. De levertijd is 8 tot 18 dagen. Je hebt 14 dagen bedenktijd nadat je de armband hebt ontvangen. Lees hoe het werkt bij <a href=\"/pages/retourneren\">Retourneren</a>.</p>"
+            "text": "<p>Verzending binnen Nederland is gratis. Je hebt 14 dagen bedenktijd nadat je de armband hebt ontvangen. Lees meer bij <a href=\"/pages/verzending\">Verzending</a> en <a href=\"/pages/retourneren\">Retourneren</a>.</p>"
           }
         }
       },
@@ -123,13 +123,6 @@
             "answer": "<p>Ja. Bij de sluiting zit een verlengkettinkje met extra ogen, zodat je zelf kiest hoe strak hij zit.</p>"
           }
         },
-        "q5": {
-          "type": "question",
-          "settings": {
-            "question": "Wanneer heb ik mijn bestelling?",
-            "answer": "<p>Reken op 8 tot 18 dagen. Verzending binnen Nederland is gratis.</p>"
-          }
-        },
         "q6": {
           "type": "question",
           "settings": {
@@ -143,7 +136,6 @@
         "q2",
         "q3",
         "q4",
-        "q5",
         "q6"
       ],
       "settings": {
@@ -154,9 +146,7 @@
       "type": "steps",
       "settings": {
         "heading": "Zo werkt het",
-        "product": "toi-et-moi-armband",
-        "days_min": 8,
-        "days_max": 18
+        "product": "toi-et-moi-armband"
       },
       "blocks": {
         "s1": {
@@ -171,8 +161,8 @@
           "type": "step",
           "settings": {
             "title": "Wij sturen hem op",
-            "text": "Gratis in Nederland. Je krijgt een e-mail zodra hij onderweg is.",
-            "visual": "timeline"
+            "text": "Je krijgt een e-mail zodra hij onderweg is.",
+            "visual": "free"
           }
         },
         "s3": {

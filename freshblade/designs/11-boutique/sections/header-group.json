@@ -20,7 +20,7 @@
         "l3": {
           "type": "line",
           "settings": {
-            "text": "Levertijd 8 tot 18 dagen"
+            "text": "Elke maand twee kleuren"
           }
         }
       },
@@ -35,7 +35,7 @@
       "settings": {
         "menu": "mois-menu",
         "product": "toi-et-moi-armband",
-        "popup_speed": 1000
+        "popup_speed": 1200
       }
     }
   },

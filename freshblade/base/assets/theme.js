@@ -14,12 +14,45 @@
 
   const current = (el, on) => { if (on) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current'); };
 
+  /* Rustige overgangen: alleen als het ontwerp data-motion="slow" op <html> zet */
+  const calm = () => root.dataset.motion === 'slow' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const slow = (part = 1) => (parseFloat(getComputedStyle(root).getPropertyValue('--slow')) || 1000) * part;
+  const fadeIn = (el) => { if (calm()) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: slow(0.8), easing: 'ease' }); };
+  const write = (el, text) => { if (el.textContent !== text) { el.textContent = text; fadeIn(el); } };
+
+  /* De oude foto blijft liggen tot de nieuwe er langzaam overheen is gekomen */
+  const crossfade = async (img, swap) => {
+    const box = img.getBoundingClientRect();
+    if (!calm() || !img.complete || !box.width || box.bottom < 0 || box.top > innerHeight) { swap(); return false; }
+    const old = img.cloneNode();
+    old.removeAttribute('srcset');
+    old.src = img.currentSrc || img.src;
+    old.alt = '';
+    old.setAttribute('aria-hidden', 'true');
+    old.className = 'is-old';
+    Object.assign(old.style, { position: 'absolute', zIndex: -1, left: `${img.offsetLeft}px`, top: `${img.offsetTop}px`, width: `${img.offsetWidth}px`, height: `${img.offsetHeight}px`, opacity: getComputedStyle(img).opacity });
+    img.before(old);
+    img.getAnimations().forEach((a) => a.cancel());
+    swap();
+    const turn = img.turn = (img.turn || 0) + 1;
+    img.style.opacity = 0;
+    await Promise.race([img.decode().catch(() => {}), new Promise((r) => setTimeout(r, 2500))]);
+    if (img.turn === turn) {
+      img.style.opacity = '';
+      img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: slow(), easing: 'ease-in-out' });
+    }
+    old.animate([{ opacity: old.style.opacity }, { opacity: old.style.opacity, offset: 0.6 }, { opacity: 0 }], { duration: slow(1.15), fill: 'forwards' }).finished.then(() => old.remove(), () => old.remove());
+    return true;
+  };
+
   const showImage = (holder, variant) => {
-    const img = holder && holder.querySelector('img');
+    const img = holder && holder.querySelector('img:not(.is-old)');
     if (!img || !variant.image || img.getAttribute('src') === variant.image) return;
-    img.removeAttribute('srcset');
-    img.src = variant.image;
-    img.alt = variant.alt;
+    crossfade(img, () => {
+      img.removeAttribute('srcset');
+      img.src = variant.image;
+      img.alt = variant.alt;
+    });
     holder.classList.remove('is-new');
     void holder.offsetWidth;
     holder.classList.add('is-new');
@@ -95,17 +128,17 @@
       const set = (sel, fn) => this.querySelectorAll(sel).forEach(fn);
       const two = this.second();
       const available = v.available && (!two || two.available);
-      set('[data-title]', (el) => { el.textContent = v.title; });
-      set('[data-colour]', (el) => { el.textContent = v.colour; });
-      set('[data-price]', (el) => { if (two) el.textContent = money(v.cents + two.cents); else el.innerHTML = v.price; });
-      set('[data-second-title]', (el) => { el.textContent = two ? two.title : ''; });
-      set('[data-second-colour]', (el) => { el.textContent = two ? two.colour : ''; });
+      set('[data-title]', (el) => write(el, v.title));
+      set('[data-colour]', (el) => write(el, v.colour));
+      set('[data-price]', (el) => { const was = el.textContent.trim(); if (two) el.textContent = money(v.cents + two.cents); else el.innerHTML = v.price; if (el.textContent.trim() !== was) fadeIn(el); });
+      set('[data-second-title]', (el) => write(el, two ? two.title : ''));
+      set('[data-second-colour]', (el) => write(el, two ? two.colour : ''));
       set('[data-hang-second]', (el) => { if (two) showImage(el, two); });
       set('[data-side="1"]', (el) => { el.dataset.month = v.month; });
       set('[data-side="2"]', (el) => { if (two) el.dataset.month = two.month; });
       set('[data-product-link]', (el) => { el.href = `${el.href.split('?')[0]}?variant=${v.id}`; });
       set('[data-add]', (el) => { el.disabled = !available; });
-      set('[data-add-label]', (el) => { el.textContent = available ? t.add : t.soon; });
+      set('[data-add-label]', (el) => write(el, available ? t.add : t.soon));
       set('[data-hang]', (el) => showImage(el, v));
       set('[data-variant-thumb]', (el) => { if (v.image) el.src = v.image; });
       set('[data-thumb]', (el) => current(el, el.dataset.thumb === 'variant'));
@@ -185,13 +218,30 @@
       if (!html) return;
       const next = new DOMParser().parseFromString(html, 'text/html').querySelector('[data-cart-body]');
       if (!next) return;
+      const keys = (box) => new Set([...box.querySelectorAll('.line__title')].map((a) => a.getAttribute('href')));
+      const total = (box) => box.querySelector('.summary__total')?.textContent;
+      const had = keys(el); const was = total(el);
       el.innerHTML = next.innerHTML;
+      if (calm()) {
+        el.querySelectorAll('.line').forEach((line) => { if (!had.has(line.querySelector('.line__title').getAttribute('href'))) fold(line, false); });
+        if (was && total(el) && was !== total(el)) fadeIn(el.querySelector('.summary__total span:last-child'));
+        if (had.size && !keys(el).size) [...el.children].forEach(fadeIn);
+      }
       el.dataset.count = next.dataset.count;
       document.querySelectorAll('[data-cart-count]').forEach((c) => { c.textContent = next.dataset.count; });
     });
   };
+  /* Regel in de winkelwagen langzaam open- of dichtvouwen */
+  const fold = (line, away) => {
+    const open = { height: `${line.offsetHeight}px`, opacity: 1, paddingBlock: getComputedStyle(line).paddingTop };
+    const shut = { height: '0px', opacity: 0, paddingBlock: '0px' };
+    line.style.overflow = 'clip';
+    const a = line.animate(away ? [open, shut] : [shut, open], { duration: slow(0.8), easing: 'cubic-bezier(.45, 0, .3, 1)', fill: away ? 'forwards' : 'none' });
+    return a.finished.then(() => { if (!away) line.style.overflow = ''; }, () => {});
+  };
   const changeLine = async (line, quantity) => {
     const t = T();
+    const leaving = Number(quantity) <= 0 && calm() ? Promise.all(bodies().map((el) => el.querySelectorAll('.line')[line - 1]).filter((el) => el && el.offsetHeight).map((el) => fold(el, true))) : null;
     bodies().forEach((el) => el.setAttribute('aria-busy', 'true'));
     try {
       const res = await fetch(`${t.cartChange}.js`, {
@@ -200,6 +250,7 @@
         body: JSON.stringify({ line: Number(line), quantity: Number(quantity), sections: sectionIds(), sections_url: location.pathname }),
       });
       const data = await res.json();
+      await leaving;
       if (res.ok) updateCart(data.sections);
     } finally {
       bodies().forEach((el) => el.removeAttribute('aria-busy'));

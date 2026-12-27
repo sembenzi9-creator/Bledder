@@ -54,6 +54,7 @@
           </fieldset>
         {%- endif -%}
         <div class="product__buy">
+          <span class="product__mini" data-hang aria-hidden="true">{%- render 'variant-image', product: product, variant: current, sizes: '160px' -%}</span>
           {%- render 'buy-button', variant: current -%}
           {%- if section.settings.dynamic -%}{{ form | payment_button }}{%- endif -%}
         </div>

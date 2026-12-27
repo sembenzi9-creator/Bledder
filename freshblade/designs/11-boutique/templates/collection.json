@@ -41,13 +41,6 @@
             "answer": "<p>Ja. Bij de sluiting zit een verlengkettinkje met extra ogen, zodat je zelf kiest hoe strak hij zit.</p>"
           }
         },
-        "q5": {
-          "type": "question",
-          "settings": {
-            "question": "Wanneer heb ik mijn bestelling?",
-            "answer": "<p>Reken op 8 tot 18 dagen. Verzending binnen Nederland is gratis.</p>"
-          }
-        },
         "q6": {
           "type": "question",
           "settings": {
@@ -61,7 +54,6 @@
         "q2",
         "q3",
         "q4",
-        "q5",
         "q6"
       ],
       "settings": {
@@ -83,9 +75,7 @@
       "type": "steps",
       "settings": {
         "heading": "Zo werkt het",
-        "product": "toi-et-moi-armband",
-        "days_min": 8,
-        "days_max": 18
+        "product": "toi-et-moi-armband"
       },
       "blocks": {
         "s1": {
@@ -100,8 +90,8 @@
           "type": "step",
           "settings": {
             "title": "Wij sturen hem op",
-            "text": "Gratis in Nederland. Je krijgt een e-mail zodra hij onderweg is.",
-            "visual": "timeline"
+            "text": "Je krijgt een e-mail zodra hij onderweg is.",
+            "visual": "free"
           }
         },
         "s3": {

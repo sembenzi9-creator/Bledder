@@ -1,0 +1,28 @@
+{%- comment -%} De armband van de gekozen maand met uitleg bij vier onderdelen. {%- endcomment -%}
+{%- assign product = section.settings.product -%}
+{%- if product != blank -%}
+  <section class="anatomy">
+    <div class="anatomy__head"><h2>{{ section.settings.heading | escape }}</h2><div class="rte">{{ section.settings.text }}</div></div>
+    <div class="anatomy__stage">
+      <month-image>
+        {%- render 'variant-image', product: product, variant: product.selected_or_first_available_variant, sizes: '(min-width: 900px) 46vw, 90vw', lazy: true -%}
+        {%- render 'variant-data', product: product -%}
+        <span class="dot dot--ring" aria-hidden="true">1</span><span class="dot dot--chain" aria-hidden="true">2</span><span class="dot dot--square" aria-hidden="true">3</span><span class="dot dot--drop" aria-hidden="true">4</span>
+      </month-image>
+      <ul role="list">
+        <li class="part part--ring"><span class="dot" aria-hidden="true">1</span><div><h3>{{ section.settings.ring_title | escape }}</h3><p>{{ section.settings.ring_text | escape }}</p></div></li>
+        <li class="part part--chain"><span class="dot" aria-hidden="true">2</span><div><h3>{{ section.settings.chain_title | escape }}</h3><p>{{ section.settings.chain_text | escape }}</p></div></li>
+        <li class="part part--square"><span class="dot" aria-hidden="true">3</span><div><h3>{{ section.settings.square_title | escape }}</h3><p>{{ section.settings.square_text | escape }}</p></div></li>
+        <li class="part part--drop"><span class="dot" aria-hidden="true">4</span><div><h3>{{ section.settings.drop_title | escape }}</h3><p>{{ section.settings.drop_text | escape }}</p></div></li>
+      </ul>
+    </div>
+  </section>
+{%- endif -%}
+{% schema %}
+{ "name": "Armband van dichtbij", "settings": [
+  { "type": "product", "id": "product", "label": "Product" }, { "type": "text", "id": "heading", "label": "Kop", "default": "Van dichtbij" }, { "type": "richtext", "id": "text", "label": "Tekst" },
+  { "type": "header", "content": "Extra ogen" }, { "type": "text", "id": "ring_title", "label": "Titel" }, { "type": "text", "id": "ring_text", "label": "Tekst" },
+  { "type": "header", "content": "Schakel" }, { "type": "text", "id": "chain_title", "label": "Titel" }, { "type": "text", "id": "chain_text", "label": "Tekst" },
+  { "type": "header", "content": "Vierkante steen" }, { "type": "text", "id": "square_title", "label": "Titel" }, { "type": "text", "id": "square_text", "label": "Tekst" },
+  { "type": "header", "content": "Druppel" }, { "type": "text", "id": "drop_title", "label": "Titel" }, { "type": "text", "id": "drop_text", "label": "Tekst" } ], "presets": [ { "name": "Armband van dichtbij" } ] }
+{% endschema %}

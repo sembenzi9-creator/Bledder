@@ -29,6 +29,10 @@ const realReplace = history.replaceState.bind(history);
 history.replaceState = (s, t, url) => { if (!String(url).startsWith('/')) realReplace(s, t, url); };
 
 const go = (path, push = true) => {
+  const calm = document.documentElement.dataset.motion === 'slow' && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calm) document.startViewTransition(() => show(path, push)); else show(path, push);
+};
+const show = (path, push) => {
   const { html, route } = site.mainHtml(path, lines);
   if (route.variant) {
     const v = site.product.variants.find((x) => String(x.id) === route.variant);

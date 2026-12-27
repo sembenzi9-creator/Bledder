@@ -1,0 +1,24 @@
+<dialog class="drawer" id="CartDrawer" aria-label="{{ 'cart.title' | t }}">
+  <div class="drawer__body" data-cart-body data-section="{{ section.id }}" data-count="{{ cart.item_count }}">
+    <div class="drawer__head">
+      <h2>{{ 'cart.title' | t }}</h2>
+      <button class="iconbtn" type="button" data-close aria-label="{{ 'accessibility.close' | t }}">{%- render 'icon', name: 'close' -%}</button>
+    </div>
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post">
+        {%- render 'cart-lines' -%}
+        {%- render 'cart-summary' -%}
+        <p class="center"><a href="{{ routes.cart_url }}">{{ 'cart.view' | t }}</a></p>
+      </form>
+    {%- else -%}
+      <div class="cart-empty">
+        <div class="cart-empty__stones" aria-hidden="true">{%- for n in (1..12) -%}{%- assign month = n | append: '' -%}{%- render 'stone', month: month, lazy: true -%}{%- endfor -%}</div>
+        <p>{{ 'cart.empty' | t }}</p>
+        <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'cart.empty_cta' | t }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</dialog>
+{% schema %}
+{ "name": "Winkelwagen zijkant", "settings": [] }
+{% endschema %}

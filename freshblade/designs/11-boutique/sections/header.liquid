@@ -30,6 +30,8 @@
   </ul>
 </dialog>
 {%- render 'search-sheet', product: section.settings.product -%}
+<script>document.documentElement.dataset.motion = 'slow';</script>
+<script src="{{ 'motion.js' | asset_url }}" defer></script>
 <style>:root { --slow: {{ section.settings.popup_speed }}ms; }</style>
 <script src="{{ 'month-search.js' | asset_url }}" defer></script>
 {% schema %}
@@ -37,5 +39,5 @@
   { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Leeg laten toont de naam in de letter van dit ontwerp." },
   { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
   { "type": "product", "id": "product", "label": "Product in de zoekbalk", "info": "Toont alle maanden van dit product tijdens het zoeken." },
-  { "type": "range", "id": "popup_speed", "label": "Snelheid van winkelwagen, zoekbalk en menu", "min": 200, "max": 1600, "step": 100, "unit": "ms", "default": 1000, "info": "Hoger is langzamer." } ] }
+  { "type": "range", "id": "popup_speed", "label": "Snelheid van alle bewegingen", "min": 200, "max": 2400, "step": 100, "unit": "ms", "default": 1200, "info": "Hoger is langzamer." } ] }
 {% endschema %}

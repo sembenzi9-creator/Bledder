@@ -103,53 +103,6 @@
         "b3"
       ]
     },
-    "spot": {
-      "type": "spotlight",
-      "settings": {
-        "image": "shopify://shop_images/pols.jpg",
-        "heading": "Toi et moi"
-      },
-      "blocks": {
-        "t1": {
-          "type": "tile",
-          "settings": {
-            "month": 9,
-            "title": "Twee stenen",
-            "text": "Een vierkante en een druppel. Samen lijken ze op een hartje."
-          }
-        },
-        "t2": {
-          "type": "tile",
-          "settings": {
-            "month": 1,
-            "title": "Zirkonia",
-            "text": "Geslepen in de kleuren van je maand. Geen echte edelstenen."
-          }
-        },
-        "t3": {
-          "type": "tile",
-          "settings": {
-            "month": 11,
-            "title": "Roestvrij staal",
-            "text": "Goudkleurig, met een fijne schakel."
-          }
-        },
-        "t4": {
-          "type": "tile",
-          "settings": {
-            "month": 7,
-            "title": "Verstelbaar",
-            "text": "Met extra ogen bij de sluiting."
-          }
-        }
-      },
-      "block_order": [
-        "t1",
-        "t2",
-        "t3",
-        "t4"
-      ]
-    },
     "reviews": {
       "type": "reviews",
       "settings": {
@@ -195,13 +148,6 @@
             "answer": "<p>Ja. Bij de sluiting zit een verlengkettinkje met extra ogen, zodat je zelf kiest hoe strak hij zit.</p>"
           }
         },
-        "q5": {
-          "type": "question",
-          "settings": {
-            "question": "Wanneer heb ik mijn bestelling?",
-            "answer": "<p>Reken op 8 tot 18 dagen. Verzending binnen Nederland is gratis.</p>"
-          }
-        },
         "q6": {
           "type": "question",
           "settings": {
@@ -215,7 +161,6 @@
         "q2",
         "q3",
         "q4",
-        "q5",
         "q6"
       ],
       "settings": {
@@ -239,7 +184,7 @@
         "product": "toi-et-moi-armband",
         "month": 10,
         "heading": "Op tijd voor Valentijn",
-        "text": "<p>Valentijnsdag is 14 februari. Bestel uiterlijk 26 januari, want de levertijd is 8 tot 18 dagen.</p><p>Je hoeft alleen te weten in welke maand iemand jarig is.</p>",
+        "text": "<p>Valentijnsdag is 14 februari. Bestel uiterlijk 26 januari.</p><p>Je hoeft alleen te weten in welke maand iemand jarig is.</p>",
         "button": "Kies een maand",
         "link": "shopify://collections/toi-et-moi-armbanden",
         "hide_after": "2027-01-26"
@@ -249,9 +194,7 @@
       "type": "steps",
       "settings": {
         "heading": "Zo werkt het",
-        "product": "toi-et-moi-armband",
-        "days_min": 8,
-        "days_max": 18
+        "product": "toi-et-moi-armband"
       },
       "blocks": {
         "s1": {
@@ -266,8 +209,8 @@
           "type": "step",
           "settings": {
             "title": "Wij sturen hem op",
-            "text": "Gratis in Nederland. Je krijgt een e-mail zodra hij onderweg is.",
-            "visual": "timeline"
+            "text": "Je krijgt een e-mail zodra hij onderweg is.",
+            "visual": "free"
           }
         },
         "s3": {
@@ -284,6 +227,22 @@
         "s2",
         "s3"
       ]
+    },
+    "anatomy": {
+      "type": "anatomy",
+      "settings": {
+        "product": "toi-et-moi-armband",
+        "heading": "Van dichtbij",
+        "text": "<p>Beide stenen zijn zirkonia, geslepen in de kleuren van je maand. Het zijn geen echte edelstenen.</p>",
+        "square_title": "Vierkante steen",
+        "square_text": "De kleur van je geboortemaand.",
+        "drop_title": "Druppel",
+        "drop_text": "Een tweede kleur die erbij past.",
+        "ring_title": "Extra ogen",
+        "ring_text": "Zo draag je hem strakker of losser.",
+        "chain_title": "Roestvrij staal",
+        "chain_text": "Goudkleurig, met een fijne schakel."
+      }
     }
   },
   "order": [
@@ -293,7 +252,7 @@
     "tabs",
     "banners",
     "duo",
-    "spot",
+    "anatomy",
     "gift",
     "steps",
     "promise",
