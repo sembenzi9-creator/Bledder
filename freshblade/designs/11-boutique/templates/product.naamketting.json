@@ -12,27 +12,6 @@
         "start": "photo"
       },
       "blocks": {
-        "b1": {
-          "type": "badge",
-          "settings": {
-            "text": "Roestvrij staal",
-            "icon": "adjust"
-          }
-        },
-        "b2": {
-          "type": "badge",
-          "settings": {
-            "text": "Met jouw naam",
-            "icon": "pen"
-          }
-        },
-        "b3": {
-          "type": "badge",
-          "settings": {
-            "text": "Gratis verzending",
-            "icon": "truck"
-          }
-        },
         "f1": {
           "type": "fold",
           "settings": {
@@ -56,9 +35,6 @@
         }
       },
       "block_order": [
-        "b1",
-        "b2",
-        "b3",
         "f1",
         "f2",
         "f3"
