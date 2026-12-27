@@ -177,5 +177,10 @@
       "m11": "honinggeel",
       "m12": "helderblauw"
     }
+  },
+  "nav": {
+    "bracelets": "Armband",
+    "necklace": "Naamketting",
+    "months": "Kies je maand"
   }
 }

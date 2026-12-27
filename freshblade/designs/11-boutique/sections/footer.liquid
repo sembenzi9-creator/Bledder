@@ -8,7 +8,7 @@
     {%- for block in section.blocks -%}
       <div {{ block.shopify_attributes }}>
         <h2>{{ block.settings.heading | escape }}</h2>
-        <ul role="list">{%- for link in block.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}</ul>
+        <ul role="list">{%- for link in block.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- else -%}{%- render 'links', kind: block.settings.kind, product: settings.month_product, extra: settings.name_product -%}{%- endfor -%}</ul>
       </div>
     {%- endfor -%}
     {%- if section.settings.newsletter -%}
@@ -36,5 +36,5 @@
   { "type": "text", "id": "about_heading", "label": "Kop", "default": "Over ons" }, { "type": "richtext", "id": "about", "label": "Tekst" },
   { "type": "checkbox", "id": "newsletter", "label": "Toon aanmelden voor nieuwsbrief", "default": true }, { "type": "text", "id": "news_text", "label": "Tekst bij de nieuwsbrief", "default": "Hoor het als eerste als er iets nieuws is." },
   { "type": "checkbox", "id": "show_payment", "label": "Toon betaalmethoden", "default": true } ],
-  "blocks": [ { "type": "menu", "name": "Menu", "settings": [ { "type": "text", "id": "heading", "label": "Kop" }, { "type": "link_list", "id": "menu", "label": "Menu" } ] } ] }
+  "blocks": [ { "type": "menu", "name": "Menu", "settings": [ { "type": "text", "id": "heading", "label": "Kop" }, { "type": "link_list", "id": "menu", "label": "Menu" }, { "type": "select", "id": "kind", "label": "Als er geen menu gekozen is", "default": "shop", "options": [ { "value": "shop", "label": "Toon de producten" }, { "value": "help", "label": "Toon hulppagina's" }, { "value": "legal", "label": "Toon het beleid" } ] } ] } ] }
 {% endschema %}

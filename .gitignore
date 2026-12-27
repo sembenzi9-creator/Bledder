@@ -1,3 +1,4 @@
 build/
 __pycache__/
 freshblade/dist/
+freshblade/dist-live/

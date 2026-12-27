@@ -88,9 +88,9 @@
     "promise": {
       "type": "promise",
       "settings": {
-        "image": "shopify://shop_images/set-van-twee.jpg",
         "heading": "Mois is maand, moi ben jij",
-        "text": "<p>Twee stenen naast elkaar heten bij juweliers <em>toi et moi</em>: jij en ik. Bij ons staat de vierkante steen voor je geboortemaand. De druppel geeft hem een tweede kleur.</p><p>En mois en moi spreek je precies hetzelfde uit. Mwah, mwah.</p>"
+        "text": "<p>Twee stenen naast elkaar heten bij juweliers <em>toi et moi</em>: jij en ik. Bij ons staat de vierkante steen voor je geboortemaand. De druppel geeft hem een tweede kleur.</p><p>En mois en moi spreek je precies hetzelfde uit. Mwah, mwah.</p>",
+        "asset": "foto-set-van-twee.webp"
       }
     },
     "faq": {

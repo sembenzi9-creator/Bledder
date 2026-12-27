@@ -1,3 +1,5 @@
+{%- assign photo_1 = section.settings.image_1 | default: section.settings.asset_1 -%}
+{%- assign photo_2 = section.settings.image_2 | default: section.settings.asset_2 -%}
 <section class="collection">
   <div class="collection__head">
     <h1>{{ collection.title }}</h1>
@@ -16,10 +18,10 @@
               {%- if months[forloop.index0] == month -%}
                 {%- assign total = total | plus: 1 -%}
                 <li>{%- render 'month-card', product: product, variant: variant, month: month -%}</li>
-                {%- if total == 2 and section.settings.image_1 != blank -%}
-                  <li class="big">{{ section.settings.image_1 | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '600,1000,1400', sizes: '(min-width: 1100px) 50vw, 100vw' }}<p>{{ section.settings.text_1 | escape }}</p></li>
-                {%- elsif total == 8 and section.settings.image_2 != blank -%}
-                  <li class="big">{{ section.settings.image_2 | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '600,1000,1400', sizes: '(min-width: 1100px) 50vw, 100vw' }}<p>{{ section.settings.text_2 | escape }}</p></li>
+                {%- if total == 2 and photo_1 != blank -%}
+                  <li class="big">{%- render 'photo', image: section.settings.image_1, asset: section.settings.asset_1, sizes: '(min-width: 1100px) 50vw, 100vw' -%}<p>{{ section.settings.text_1 | escape }}</p></li>
+                {%- elsif total == 8 and photo_2 != blank -%}
+                  <li class="big">{%- render 'photo', image: section.settings.image_2, asset: section.settings.asset_2, sizes: '(min-width: 1100px) 50vw, 100vw' -%}<p>{{ section.settings.text_2 | escape }}</p></li>
                 {%- endif -%}
               {%- endif -%}
             {%- endfor -%}
@@ -37,6 +39,6 @@
 </section>
 {% schema %}
 { "name": "Collectie", "settings": [ { "type": "checkbox", "id": "split_months", "label": "Toon elke maand als eigen kaart", "default": true },
-  { "type": "image_picker", "id": "image_1", "label": "Grote foto 1" }, { "type": "text", "id": "text_1", "label": "Tekst op foto 1" },
-  { "type": "image_picker", "id": "image_2", "label": "Grote foto 2" }, { "type": "text", "id": "text_2", "label": "Tekst op foto 2" } ] }
+  { "type": "image_picker", "id": "image_1", "label": "Grote foto 1" }, { "type": "text", "id": "text_1", "label": "Tekst op foto 1" }, { "type": "text", "id": "asset_1", "label": "Foto 1 uit het thema", "info": "Wordt gebruikt als er geen foto gekozen is, bijvoorbeeld foto-detail.webp." },
+  { "type": "image_picker", "id": "image_2", "label": "Grote foto 2" }, { "type": "text", "id": "text_2", "label": "Tekst op foto 2" }, { "type": "text", "id": "asset_2", "label": "Foto 2 uit het thema", "info": "Wordt gebruikt als er geen foto gekozen is, bijvoorbeeld foto-detail.webp." } ] }
 {% endschema %}

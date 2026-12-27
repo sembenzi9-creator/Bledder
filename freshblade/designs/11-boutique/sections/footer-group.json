@@ -16,21 +16,24 @@
           "type": "menu",
           "settings": {
             "heading": "Winkel",
-            "menu": "mois-menu"
+            "menu": "mois-menu",
+            "kind": "shop"
           }
         },
         "help": {
           "type": "menu",
           "settings": {
             "heading": "Hulp",
-            "menu": "mois-hulp"
+            "menu": "mois-hulp",
+            "kind": "help"
           }
         },
         "legal": {
           "type": "menu",
           "settings": {
             "heading": "Juridisch",
-            "menu": "mois-juridisch"
+            "menu": "mois-juridisch",
+            "kind": "legal"
           }
         }
       },

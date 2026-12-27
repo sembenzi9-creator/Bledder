@@ -1,0 +1,7 @@
+{%- comment -%} Bestandsnaam van de foto in het thema, of leeg. Gebruik: capture + render 'own-photo', product: product, variant: variant {%- endcomment -%}
+{%- if settings.name_product != blank and settings.name_product.id == product.id -%}
+  {%- if variant.option1 contains 'ilver' -%}ketting-zilver.webp{%- else -%}ketting-goud.webp{%- endif -%}
+{%- elsif settings.month_product != blank and settings.month_product.id == product.id -%}
+  {%- capture month -%}{%- render 'month-number', value: variant.option1 -%}{%- endcapture -%}{%- assign month = month | strip -%}
+  {%- if month != blank -%}{{ month | prepend: '0' | slice: -2, 2 | prepend: 'armband-' | append: '.webp' }}{%- endif -%}
+{%- endif -%}

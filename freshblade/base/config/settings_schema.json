@@ -15,6 +15,18 @@
         "content": "De gekozen geboortemaand bepaalt de kleur van de hele winkel."
       },
       {
+        "type": "product",
+        "id": "month_product",
+        "label": "Armband met geboortestenen",
+        "info": "Voor dit product gebruikt het thema zijn eigen losse foto's per maand."
+      },
+      {
+        "type": "product",
+        "id": "name_product",
+        "label": "Naamketting",
+        "info": "Voor dit product gebruikt het thema de getekende ketting."
+      },
+      {
         "type": "select",
         "id": "start_month",
         "label": "Maand bij het eerste bezoek",

@@ -1,0 +1,16 @@
+{%- comment -%}
+  Links als er nog geen menu gekozen is. Toont alleen wat in deze winkel bestaat.
+  Gebruik: render 'links', kind: 'shop', product: product, extra: product  (of kind: 'help', kind: 'legal')
+{%- endcomment -%}
+{%- case kind -%}
+  {%- when 'shop' -%}
+    {%- if product != blank -%}<li><a href="{{ product.url }}">{{ 'nav.bracelets' | t }}</a></li>{%- endif -%}
+    {%- if extra != blank -%}<li><a href="{{ extra.url }}">{{ 'nav.necklace' | t }}</a></li>{%- endif -%}
+    <li><a href="{{ routes.root_url }}#kies-je-maand">{{ 'nav.months' | t }}</a></li>
+    {%- if pages['contact'].url != blank -%}<li><a href="{{ pages['contact'].url }}">{{ pages['contact'].title }}</a></li>{%- endif -%}
+  {%- when 'help' -%}
+    {%- assign handles = 'veelgestelde-vragen,verzending,retourneren,contact' | split: ',' -%}
+    {%- for handle in handles -%}{%- if pages[handle].url != blank -%}<li><a href="{{ pages[handle].url }}">{{ pages[handle].title }}</a></li>{%- endif -%}{%- endfor -%}
+  {%- when 'legal' -%}
+    {%- for policy in shop.policies -%}<li><a href="{{ policy.url }}">{{ policy.title }}</a></li>{%- endfor -%}
+{%- endcase -%}

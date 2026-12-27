@@ -71,28 +71,28 @@
         "b1": {
           "type": "banner",
           "settings": {
-            "image": "shopify://shop_images/detail.jpg",
             "title": "Voor jezelf",
             "button": "Kies je maand",
-            "link": "shopify://collections/toi-et-moi-armbanden"
+            "link": "shopify://collections/toi-et-moi-armbanden",
+            "asset": "foto-detail.webp"
           }
         },
         "b2": {
           "type": "banner",
           "settings": {
-            "image": "shopify://shop_images/set-van-twee.jpg",
             "title": "Set van twee",
             "button": "Stel je set samen",
-            "link": "#set-van-twee"
+            "link": "#set-van-twee",
+            "asset": "foto-set-van-twee.webp"
           }
         },
         "b3": {
           "type": "banner",
           "settings": {
-            "image": "shopify://shop_images/schaal.jpg",
             "title": "Cadeau",
             "button": "Kies een maand",
-            "link": "shopify://collections/toi-et-moi-armbanden"
+            "link": "shopify://collections/toi-et-moi-armbanden",
+            "asset": "foto-schaal.webp"
           }
         }
       },
@@ -111,9 +111,9 @@
     "promise": {
       "type": "promise",
       "settings": {
-        "image": "shopify://shop_images/alle-twaalf.jpg",
         "heading": "Mois is maand, moi ben jij",
-        "text": "<p>Twee stenen naast elkaar heten bij juweliers <em>toi et moi</em>: jij en ik. Bij ons staat de vierkante steen voor je geboortemaand. De druppel geeft hem een tweede kleur.</p><p>En mois en moi spreek je precies hetzelfde uit. Mwah, mwah.</p>"
+        "text": "<p>Twee stenen naast elkaar heten bij juweliers <em>toi et moi</em>: jij en ik. Bij ons staat de vierkante steen voor je geboortemaand. De druppel geeft hem een tweede kleur.</p><p>En mois en moi spreek je precies hetzelfde uit. Mwah, mwah.</p>",
+        "asset": "foto-alle-twaalf.webp"
       }
     },
     "faq": {

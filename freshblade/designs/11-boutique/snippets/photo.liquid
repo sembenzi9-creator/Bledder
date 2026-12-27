@@ -1,0 +1,9 @@
+{%- comment -%}
+  Foto uit de thema-editor, of anders een foto die bij het thema zit.
+  Gebruik: render 'photo', image: section.settings.image, asset: section.settings.asset, sizes: '100vw', alt: 'Omschrijving'
+{%- endcomment -%}
+{%- if image != blank -%}
+  {{- image | image_url: width: 1500 | image_tag: loading: 'lazy', widths: '600,1000,1500', sizes: sizes -}}
+{%- elsif asset != blank -%}
+  <img src="{{ asset | asset_url }}" width="1400" height="1400" alt="{{ alt | escape }}" loading="lazy">
+{%- endif -%}

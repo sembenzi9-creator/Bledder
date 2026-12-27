@@ -10,6 +10,7 @@ export function createSite({ Liquid, Tokenizer, files, content, base }) {
   const settings = {};
   settingsSchema.forEach((g) => (g.settings || []).forEach((s) => { if (s.id) settings[s.id] = settingsData[s.id] ?? s.default ?? null; }));
 
+  const themeProducts = settingsSchema.flatMap((g) => g.settings || []).filter((s) => s.type === 'product').map((s) => s.id);
   const image = (name, alt = '') => name && ({
     __img: name, src: name, alt, id: name,
     width: /^armband/.test(name) ? 1200 : 1588, height: /^armband/.test(name) ? 1380 : 1588,
@@ -33,11 +34,12 @@ export function createSite({ Liquid, Tokenizer, files, content, base }) {
   return product; };
   const product = make(content.product);
   const products = [product, ...(content.extra || []).map(make)];
+  themeProducts.forEach((id) => { settings[id] = products.find((q) => q.handle === settings[id]) || null; });
   const variantById = (id) => products.flatMap((q) => q.variants).find((v) => String(v.id) === String(id));
   const collection = { title: 'Toi et Moi armbanden', handle: 'toi-et-moi-armbanden', url: '/collections/toi-et-moi-armbanden', description: '<p>Twaalf maanden, twaalf kleurenparen. Welke geboortestenen zijn van jou?</p>', products: [product], products_count: 1, sort_options: [] };
   const linklists = Object.fromEntries(Object.entries(content.menus).map(([h, l]) => [h, { handle: h, links: l.map(([title, url]) => ({ title, url })) }]));
   const pages = Object.fromEntries(Object.entries(content.pages).map(([h, x]) => [h, { ...x, handle: h, url: `/pages/${h}` }]));
-  const shop = { name: content.shop.name, url: '/', description: '', customer_accounts_enabled: false, enabled_payment_types: [], money_format: '€{{amount_with_comma_separator}}' };
+  const shop = { name: content.shop.name, url: '/', description: '', customer_accounts_enabled: false, policies: [{ title: 'Privacybeleid', url: '/policies/privacy-policy' }], enabled_payment_types: [], money_format: '€{{amount_with_comma_separator}}' };
   const routes = { root_url: '/', cart_url: '/cart', cart_add_url: '/cart/add', cart_change_url: '/cart/change', account_url: '/account', search_url: '/search', all_products_collection_url: collection.url };
 
   // --- Liquid ---
@@ -54,7 +56,7 @@ export function createSite({ Liquid, Tokenizer, files, content, base }) {
     t, money, money_without_currency: (c) => money(c).slice(1),
     image_url: imgUrl,
     image_tag: (src, ...a) => { const o = Object.fromEntries(a.filter(Array.isArray)); return `<img src="${src}" alt="${esc(o.alt || '')}" loading="${o.loading || 'lazy'}"${o.class ? ` class="${o.class}"` : ''} width="1588" height="1588">`; },
-    asset_url: (n) => (/^steen-\d/.test(n) ? `${base}img/${n}` : `assets/${n}`),
+    asset_url: (n) => (/^(steen-\d|armband-\d|ketting-(goud|zilver)\.)/.test(n) ? `${base}img/${n}` : `assets/${n}`),
     stylesheet_tag: (u) => `<link rel="stylesheet" href="${u}">`,
     placeholder_svg_tag: (n, c = '') => `<svg class="${c}" viewBox="0 0 10 10"></svg>`,
     structured_data: () => '{}', payment_button: () => '', payment_type_svg_tag: () => '', font_face: () => '', format_code: (x) => x, default_errors: () => '', time_tag: (x) => x, handleize: (x) => String(x).toLowerCase().replace(/[^a-z0-9]+/g, '-'),
@@ -116,14 +118,14 @@ export function createSite({ Liquid, Tokenizer, files, content, base }) {
   };
   const searchFor = (q) => { const hits = q ? products.filter((x) => `${x.title} ${x.variants.map((v) => v.title)}`.toLowerCase().includes(q.toLowerCase())) : []; return { performed: !!q, terms: q || '', results: hits, results_count: hits.length }; };
   const globalsFor = (route, lines) => ({
-    settings, shop, routes, linklists, product: route.type === 'product' ? route.product : undefined, collection: route.type === 'collection' ? collection : undefined,
+    settings, shop, routes, linklists, pages, product: route.type === 'product' ? route.product : undefined, collection: route.type === 'collection' ? collection : undefined,
     page: route.page, cart: cartObject(lines), search: searchFor(route.q), collections: [collection],
     page_title: route.title, page_description: '', canonical_url: '', request: { page_type: route.type, locale: { iso_code: 'nl' }, design_mode: false }, template: { name: route.type },
   });
   const routeOf = (path) => {
     const [clean, query = ''] = path.replace(/#.*/, '').split('?');
     if (clean === '/' || clean === '') return { type: 'index', template: 'index', title: shop.name };
-    if (clean.startsWith('/products/')) { const q = products.find((x) => clean === x.url) || product; const own = `product.${q.template_suffix}`; return { type: 'product', product: q, template: files[`templates/${own}.json`] ? own : 'product', title: q.title, variant: new URLSearchParams(query).get('variant') }; }
+    if (clean.startsWith('/products/')) { const q = products.find((x) => clean === x.url) || product; const own = `product.${q.template_suffix || new URLSearchParams(query).get('view') || ''}`; return { type: 'product', product: q, template: files[`templates/${own}.json`] ? own : 'product', title: q.title, variant: new URLSearchParams(query).get('variant') }; }
     if (clean.startsWith('/collections')) return { type: 'collection', template: 'collection', title: collection.title };
     if (clean === '/cart') return { type: 'cart', template: 'cart', title: 'Winkelwagen' };
     if (clean === '/search') return { type: 'search', template: 'search', title: 'Zoeken', q: new URLSearchParams(query).get('q') };

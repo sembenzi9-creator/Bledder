@@ -4,6 +4,7 @@
     {%- capture month -%}{%- render 'month-number', value: item.variant.option1 -%}{%- endcapture -%}
     {%- assign month = month | strip -%}
     {%- assign second = false -%}
+    {%- capture own -%}{%- render 'own-photo', product: item.product, variant: item.variant -%}{%- endcapture -%}{%- assign own = own | strip -%}
     {%- if month == blank and item.variant.option2 != blank -%}
       {%- capture month -%}{%- render 'month-number', value: item.variant.option2 -%}{%- endcapture -%}
       {%- assign month = month | strip -%}{%- if month != blank -%}{%- assign second = true -%}{%- endif -%}
@@ -13,6 +14,8 @@
         {%- if second -%}
           {%- assign drop = month | prepend: '0' | slice: -2, 2 | prepend: 'druppel-' | append: '.webp' -%}
           <img class="drop-img" src="{{ drop | asset_url }}" width="360" height="480" alt="" loading="lazy">
+        {%- elsif own != blank -%}
+          <img src="{{ own | asset_url }}" width="1200" height="1380" alt="" loading="lazy">
         {%- elsif item.image -%}
           <img src="{{ item.image | image_url: width: 240 }}" width="{{ item.image.width }}" height="{{ item.image.height }}" alt="" loading="lazy">
         {%- endif -%}

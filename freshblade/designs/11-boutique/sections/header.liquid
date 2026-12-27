@@ -14,6 +14,8 @@
     <ul role="list">
       {%- for link in section.settings.menu.links -%}
         <li><a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title }}</a></li>
+      {%- else -%}
+        {%- render 'links', kind: 'shop', product: section.settings.product, extra: section.settings.extra_product -%}
       {%- endfor -%}
     </ul>
   </nav>
@@ -25,7 +27,7 @@
 <dialog class="menu" id="MenuDrawer" aria-label="{{ 'accessibility.main_nav' | t }}">
   <button class="close" type="button" data-close>{{ 'accessibility.close' | t }}</button>
   <ul role="list">
-    {%- for link in section.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+    {%- for link in section.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- else -%}{%- render 'links', kind: 'shop', product: section.settings.product, extra: section.settings.extra_product -%}{%- endfor -%}
     {%- if shop.customer_accounts_enabled -%}<li><a href="{{ routes.account_url }}">{{ 'header.account' | t }}</a></li>{%- endif -%}
   </ul>
 </dialog>
@@ -38,7 +40,7 @@
 {% schema %}
 { "name": "Header", "settings": [
   { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Leeg laten toont de naam in de letter van dit ontwerp." },
-  { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+  { "type": "link_list", "id": "menu", "label": "Menu" , "info": "Leeg laten toont vanzelf je producten en contact." },
   { "type": "product", "id": "product", "label": "Product in de zoekbalk", "info": "Toont alle maanden van dit product tijdens het zoeken." },
   { "type": "product", "id": "extra_product", "label": "Tweede product in de zoekbalk" },
   { "type": "color", "id": "panel_color", "label": "Achtergrondkleur van de vlakken", "default": "#E7D9C4" }, { "type": "color", "id": "panel_ink", "label": "Tekstkleur op de vlakken", "default": "#2B211A" },

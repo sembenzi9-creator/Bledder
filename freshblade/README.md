@@ -25,6 +25,12 @@ cd freshblade/preview && npm install && npm run build
 - De naam staat in `content/shop.json`. Een andere naam: pas dat bestand aan, draai `python3 preview/wordmark.py "Nieuwe naam"` (nodig: `pip install fonttools brotli`) en bouw opnieuw.
 - In het voorbeeld heet het product "Toi et Moi armband". In Shopify staat nog de Engelse naam van CJ.
 
+## Naar Shopify
+
+`cd preview && node build.mjs ../dist-live 11 live` maakt in `dist-live/themes/11-boutique` het thema voor de winkel zoals die nu is: met de huidige productnamen in de links en zonder menu's of pagina's die nog niet bestaan. Alle foto's zitten in het thema. Zip de inhoud van die map en upload hem bij Online Store, Themes. Hij komt daar als concept te staan.
+
+Na het publiceren: geef de naamketting de template `naamketting` (tot die tijd stuurt het thema bezoekers er zelf heen), maak de pagina's Verzending en Retourneren (teksten in `content/pages.json`), en zet de Nederlandse productnamen in Shopify.
+
 ## 11 Boutique
 
 Dit ontwerp volgt de opbouw van de grote sieradenwinkels: maanden in tabs, hoge banners, een productpagina met fotomozaïek en een collectie met grote foto's ertussen. Teksten, foto's, logo en kleuren zijn van Mois & Moi zelf.

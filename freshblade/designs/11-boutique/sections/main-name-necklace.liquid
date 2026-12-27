@@ -60,7 +60,7 @@
         {%- for block in section.blocks -%}
           {%- case block.type -%}
             {%- when '@app' -%}{% render block %}
-            {%- when 'fold' -%}<details class="product__fold" {{ block.shopify_attributes }}><summary>{{ block.settings.heading | escape }}</summary><div class="rte">{{ block.settings.text }}</div></details>
+            {%- when 'fold' -%}<details class="product__fold" {{ block.shopify_attributes }}><summary>{{ block.settings.heading | escape }}</summary><div class="rte">{%- render 'safe-links', html: block.settings.text -%}</div></details>
           {%- endcase -%}
         {%- endfor -%}
       {%- endform -%}

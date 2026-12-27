@@ -8,6 +8,22 @@ const walk = (d, b = d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e
 const cp = (a, b) => { fs.mkdirSync(path.dirname(b), { recursive: true }); fs.copyFileSync(a, b); };
 const J = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const content = { product: J(`${root}/content/product.json`), menus: J(`${root}/content/menus.json`), pages: J(`${root}/content/pages.json`), shop: J(`${root}/content/shop.json`), extra: [J(`${root}/content/ketting.json`)] };
+// "live": hetzelfde thema, maar met de producten zoals ze nu in de winkel staan en zonder menu's en pagina's die er nog niet zijn
+const live = process.argv[4] === 'live';
+const names = new Map([content.product, ...content.extra].map((q) => [q.handle, q.live_handle]));
+const toLive = (v, key) => {
+  if (Array.isArray(v)) return v.map((x) => toLive(x, key));
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, toLive(x, k)]));
+  if (typeof v !== 'string') return v;
+  if (names.has(v)) return names.get(v);
+  if (v.startsWith('shopify://products/')) return `shopify://products/${names.get(v.slice(19)) || v.slice(19)}`;
+  if (v.startsWith('shopify://collections/')) return '#kies-je-maand';
+  return key === 'menu' ? '' : v;
+};
+if (live) {
+  for (const q of [content.product, ...content.extra]) { q.handle = q.live_handle; q.title = q.live_title; delete q.template_suffix; }
+  content.menus = {}; content.pages = { contact: content.pages.contact }; content.live = true;
+}
 const shared = `${out}/site/shared`; fs.mkdirSync(`${shared}/img`, { recursive: true });
 fs.writeFileSync(`${shared}/content.json`, JSON.stringify(content));
 cp(path.join(tools, 'node_modules/liquidjs/dist/liquid.browser.mjs'), `${shared}/liquid.js`);
@@ -38,6 +54,7 @@ for (const slug of fs.readdirSync(`${root}/designs`).sort()) {
     if (d.index.order) ix.order = d.index.order;
     fs.writeFileSync(ip, JSON.stringify(ix, null, 2));
   }
+  if (live) for (const f of walk(theme)) if (/^(templates|sections|config)\/.*\.json$/.test(f) && !f.endsWith('schema.json')) fs.writeFileSync(`${theme}/${f}`, JSON.stringify(toLive(J(`${theme}/${f}`)), null, 2));
   // voorbeeld
   const files = {}; for (const f of walk(theme)) if (/\.(liquid|json)$/.test(f)) files[f] = fs.readFileSync(`${theme}/${f}`, 'utf8');
   const site = createSite({ Liquid, files, content, base: '../../shared/' });
@@ -49,9 +66,9 @@ for (const slug of fs.readdirSync(`${root}/designs`).sort()) {
     .replace('<script src="assets/theme.js" defer></script>', '').replace('</body>', () => `<script type="application/json" id="bundle">${JSON.stringify(files).replace(/</g, '\\u003c')}</script><script>${asset('theme.js').replace("'fb-month'", `'${key}'`)}</script></body>`);
   if (/href="assets\/(theme|design)|src="assets\/theme/.test(html)) throw new Error('niet alles ingevoegd');
   fs.writeFileSync(`${web}/index.html`, html);
-  for (const f of walk(`${theme}/assets`)) if (f.endsWith('.woff2') || /^(lach-|pols-|bord-|druppel-|podium|zonlicht)/.test(f) || (f.endsWith('.js') && f !== 'theme.js')) cp(`${theme}/assets/${f}`, `${web}/assets/${f}`);
+  for (const f of walk(`${theme}/assets`)) if (f.endsWith('.woff2') || /^(lach-|pols-|bord-|druppel-|podium|zonlicht|foto-)/.test(f) || (f.endsWith('.js') && f !== 'theme.js')) cp(`${theme}/assets/${f}`, `${web}/assets/${f}`);
   // elke pagina één keer renderen zodat fouten nu opvallen
-  for (const p of ['/products/x', `/products/x?variant=${content.product.variants[0].id}`, '/collections/x', '/cart', '/search', '/products/naamketting-met-geboortesteen', '/404', '/policies/privacy-policy', ...Object.keys(content.pages).map((x) => `/pages/${x}`)]) site.mainHtml(p, [{ id: content.product.variants[0].id, quantity: 2 }]);
+  for (const p of ['/products/x', `/products/x?variant=${content.product.variants[0].id}`, '/collections/x', '/cart', '/search', `/products/${content.extra[0].handle}`, '/404', '/policies/privacy-policy', ...Object.keys(content.pages).map((x) => `/pages/${x}`)]) site.mainHtml(p, [{ id: content.product.variants[0].id, quantity: 2 }]);
   site.sectionById('cart-drawer', [{ id: content.product.variants[1].id, quantity: 1 }]);
   console.log('ok', slug);
 }

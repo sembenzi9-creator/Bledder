@@ -4,10 +4,10 @@
       "type": "main-collection",
       "settings": {
         "split_months": true,
-        "image_1": "shopify://shop_images/pols.jpg",
         "text_1": "Jouw maand om je pols",
-        "image_2": "shopify://shop_images/alle-twaalf.jpg",
-        "text_2": "Alle twaalf maanden"
+        "text_2": "Alle twaalf maanden",
+        "asset_1": "foto-pols.webp",
+        "asset_2": "foto-alle-twaalf.webp"
       }
     },
     "faq": {

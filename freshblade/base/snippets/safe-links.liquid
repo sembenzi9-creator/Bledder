@@ -1,0 +1,6 @@
+{%- comment -%} Haalt links weg naar pagina's die nog niet bestaan. Gebruik: render 'safe-links', html: block.settings.text {%- endcomment -%}
+{%- assign handles = 'verzending,retourneren,contact,over-de-stenen,veelgestelde-vragen' | split: ',' -%}
+{%- for handle in handles -%}
+  {%- if pages[handle].url == blank -%}{%- assign old = handle | prepend: '<a href="/pages/' | append: '">' -%}{%- assign html = html | replace: old, '<a>' -%}{%- endif -%}
+{%- endfor -%}
+{{- html -}}
