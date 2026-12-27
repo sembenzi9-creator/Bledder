@@ -7,7 +7,7 @@ const { createSite } = await import(pathToFileURL(path.join(here, 'engine.mjs'))
 const walk = (d, b = d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name), b) : [path.relative(b, path.join(d, e.name))]));
 const cp = (a, b) => { fs.mkdirSync(path.dirname(b), { recursive: true }); fs.copyFileSync(a, b); };
 const J = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
-const content = { product: J(`${root}/content/product.json`), menus: J(`${root}/content/menus.json`), pages: J(`${root}/content/pages.json`), shop: J(`${root}/content/shop.json`) };
+const content = { product: J(`${root}/content/product.json`), menus: J(`${root}/content/menus.json`), pages: J(`${root}/content/pages.json`), shop: J(`${root}/content/shop.json`), extra: [J(`${root}/content/ketting.json`)] };
 const shared = `${out}/site/shared`; fs.mkdirSync(`${shared}/img`, { recursive: true });
 fs.writeFileSync(`${shared}/content.json`, JSON.stringify(content));
 cp(path.join(tools, 'node_modules/liquidjs/dist/liquid.browser.mjs'), `${shared}/liquid.js`);
@@ -24,7 +24,7 @@ for (const slug of fs.readdirSync(`${root}/designs`).sort()) {
   for (const f of d.fonts) {
     const src = `${tools}/node_modules/${f.file}`; const name = path.basename(src).replace(/-latin.*$/, '') + (f.style ? `-${f.style}` : '') + (f.suffix || '') + '.woff2';
     cp(src, `${theme}/assets/${name}`);
-    css += `  @font-face { font-family: "${f.family}"; src: url("{{ '${name}' | asset_url }}") format("woff2"); font-weight: ${f.weight}; font-style: ${f.style || 'normal'}; font-display: swap; }\n`;
+    css += `  @font-face { font-family: "${f.family}"; src: url("{{ '${name}' | asset_url }}") format("woff2"); font-weight: ${f.weight}; font-style: ${f.style || 'normal'}; font-display: swap;${f.range ? ` unicode-range: ${f.range};` : ''} }\n`;
   }
   css += `  :root { --display: ${d.display}; --body: ${d.body}; }\n`;
   fs.writeFileSync(`${theme}/snippets/brand-fonts.liquid`, css);
@@ -49,9 +49,9 @@ for (const slug of fs.readdirSync(`${root}/designs`).sort()) {
     .replace('<script src="assets/theme.js" defer></script>', '').replace('</body>', () => `<script type="application/json" id="bundle">${JSON.stringify(files).replace(/</g, '\\u003c')}</script><script>${asset('theme.js').replace("'fb-month'", `'${key}'`)}</script></body>`);
   if (/href="assets\/(theme|design)|src="assets\/theme/.test(html)) throw new Error('niet alles ingevoegd');
   fs.writeFileSync(`${web}/index.html`, html);
-  for (const f of walk(`${theme}/assets`)) if (f.endsWith('.woff2') || /^(lach|pols|bord)-/.test(f) || (f.endsWith('.js') && f !== 'theme.js')) cp(`${theme}/assets/${f}`, `${web}/assets/${f}`);
+  for (const f of walk(`${theme}/assets`)) if (f.endsWith('.woff2') || /^(lach|pols|bord|druppel)-/.test(f) || (f.endsWith('.js') && f !== 'theme.js')) cp(`${theme}/assets/${f}`, `${web}/assets/${f}`);
   // elke pagina één keer renderen zodat fouten nu opvallen
-  for (const p of ['/products/x', `/products/x?variant=${content.product.variants[0].id}`, '/collections/x', '/cart', '/search', '/404', '/policies/privacy-policy', ...Object.keys(content.pages).map((x) => `/pages/${x}`)]) site.mainHtml(p, [{ id: content.product.variants[0].id, quantity: 2 }]);
+  for (const p of ['/products/x', `/products/x?variant=${content.product.variants[0].id}`, '/collections/x', '/cart', '/search', '/products/naamketting-met-geboortesteen', '/404', '/policies/privacy-policy', ...Object.keys(content.pages).map((x) => `/pages/${x}`)]) site.mainHtml(p, [{ id: content.product.variants[0].id, quantity: 2 }]);
   site.sectionById('cart-drawer', [{ id: content.product.variants[1].id, quantity: 1 }]);
   console.log('ok', slug);
 }

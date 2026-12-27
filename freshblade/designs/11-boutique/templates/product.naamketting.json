@@ -1,0 +1,109 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-name-necklace",
+      "settings": {
+        "example": "Mila",
+        "max_letters": 12,
+        "bar": "Gratis verzending in Nederland",
+        "text": "<p>Een naam die je bij je draagt, met een druppel in de kleur van een geboortemaand. Je eigen naam, die van je kind of van iemand die je mist.</p>",
+        "preview_note": "Dit is een getekend voorbeeld. De letters en de steen kunnen er in het echt iets anders uitzien."
+      },
+      "blocks": {
+        "p1": {
+          "type": "point",
+          "settings": {
+            "title": "Met jouw naam",
+            "text": "Speciaal voor jou gemaakt",
+            "icon": "gift"
+          }
+        },
+        "p2": {
+          "type": "point",
+          "settings": {
+            "title": "Geboortesteen",
+            "text": "In de kleur van je maand",
+            "icon": "gem"
+          }
+        },
+        "f1": {
+          "type": "fold",
+          "settings": {
+            "heading": "Materiaal",
+            "text": "<p>De ketting is van roestvrij staal, goudkleurig of zilverkleurig. De steen is geen echte edelsteen.</p>"
+          }
+        },
+        "f2": {
+          "type": "fold",
+          "settings": {
+            "heading": "Verzenden",
+            "text": "<p>Verzending binnen Nederland is gratis. Lees meer bij <a href=\"/pages/verzending\">Verzending</a>.</p>"
+          }
+        },
+        "f3": {
+          "type": "fold",
+          "settings": {
+            "heading": "Retourneren",
+            "text": "<p>We maken deze ketting speciaal met de naam die jij kiest. Daarom kun je hem niet retourneren. Is er iets mis met je ketting? Mail ons, dan lossen we het op.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "f1",
+        "f2",
+        "f3"
+      ]
+    },
+    "pair": {
+      "type": "pair",
+      "settings": {
+        "product": "toi-et-moi-armband",
+        "heading": "Mooi samen met de armband",
+        "text": "<p>De Toi et Moi armband, in dezelfde maand.</p>",
+        "button": "Bekijk de armband",
+        "example": "Mila"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "heading": "Veelgestelde vragen"
+      },
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Kan ik de naam nog veranderen?",
+            "answer": "<p>Mail ons zo snel mogelijk als je een typefout hebt gemaakt. Zodra de ketting gemaakt wordt, kan het niet meer.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Kan ik de ketting terugsturen?",
+            "answer": "<p>Nee, omdat we hem speciaal met jouw naam maken. Is er iets mis met de ketting? Dan lossen we het natuurlijk op.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Is het een echte edelsteen?",
+            "answer": "<p>Nee. Je krijgt de kleur van de geboortemaand, niet de edelsteen zelf.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "pair",
+    "faq"
+  ]
+}

@@ -21,15 +21,19 @@ export function createSite({ Liquid, Tokenizer, files, content, base }) {
   };
 
   // --- winkelgegevens ---
-  const p = content.product;
+  const make = (p) => {
   const product = { id: p.id, title: p.title, handle: p.handle, url: `/products/${p.handle}`, type: '', vendor: content.shop.name, object_type: 'product',
-    options: p.options, description: '', has_only_default_variant: false, price_varies: false, available: true };
+    options: p.options, description: '', template_suffix: p.template_suffix || '', has_only_default_variant: false, price_varies: false, available: true };
   product.variants = p.variants.map((v) => ({ ...v, featured_image: { ...image(v.image, ''), attached_to_variant: true }, compare_at_price: null, url: `${product.url}?variant=${v.id}`, product }));
   product.price = product.price_min = product.variants[0].price;
   product.selected_or_first_available_variant = product.variants.find((v) => v.available) || product.variants[0];
   product.media = [...product.variants.map((v) => ({ media_type: 'image', alt: '', preview_image: { ...v.featured_image, 'attached_to_variant?': true } })),
     ...p.extra_images.map((n) => ({ media_type: 'image', alt: product.title, preview_image: { ...image(n), 'attached_to_variant?': false } }))];
   product.featured_image = image(p.extra_images[0]);
+  return product; };
+  const product = make(content.product);
+  const products = [product, ...(content.extra || []).map(make)];
+  const variantById = (id) => products.flatMap((q) => q.variants).find((v) => String(v.id) === String(id));
   const collection = { title: 'Toi et Moi armbanden', handle: 'toi-et-moi-armbanden', url: '/collections/toi-et-moi-armbanden', description: '<p>Twaalf maanden, twaalf kleurenparen. Welke geboortestenen zijn van jou?</p>', products: [product], products_count: 1, sort_options: [] };
   const linklists = Object.fromEntries(Object.entries(content.menus).map(([h, l]) => [h, { handle: h, links: l.map(([title, url]) => ({ title, url })) }]));
   const pages = Object.fromEntries(Object.entries(content.pages).map(([h, x]) => [h, { ...x, handle: h, url: `/pages/${h}` }]));
@@ -88,7 +92,7 @@ export function createSite({ Liquid, Tokenizer, files, content, base }) {
       let v = values[d.id] ?? d.default ?? null;
       if (v != null && v !== '') {
         if (d.type === 'image_picker') v = image(v.replace('shopify://shop_images/', ''));
-        else if (d.type === 'product') v = v === product.handle ? product : null;
+        else if (d.type === 'product') v = products.find((q) => q.handle === v) || null;
         else if (d.type === 'collection') v = collection;
         else if (d.type === 'link_list') v = linklists[v] || { links: [] };
         else if (d.type === 'url') v = link(v);
@@ -107,19 +111,19 @@ export function createSite({ Liquid, Tokenizer, files, content, base }) {
     return `<div id="shopify-section-${id}" class="shopify-section section-${type}">${html}</div>`;
   };
   const cartObject = (lines) => {
-    const items = lines.map((l, index) => { const v = product.variants.find((x) => x.id === l.id); return { index, quantity: l.quantity, product, variant: v, title: v.title, url: v.url, image: v.featured_image, original_line_price: v.price * l.quantity, final_line_price: v.price * l.quantity, line_level_discount_allocations: [], url_to_remove: '#' }; });
+    const items = lines.map((l, index) => { const v = variantById(l.id); return { index, quantity: l.quantity, product: v.product, variant: v, properties: Object.entries(l.properties || {}), title: v.title, url: v.url, image: v.featured_image, original_line_price: v.price * l.quantity, final_line_price: v.price * l.quantity, line_level_discount_allocations: [], url_to_remove: '#' }; });
     return { items, item_count: items.reduce((a, b) => a + b.quantity, 0), total_price: items.reduce((a, b) => a + b.final_line_price, 0), cart_level_discount_applications: [], currency: { iso_code: 'EUR' } };
   };
-  const searchFor = (q) => { const hit = q && `${product.title} ${product.variants.map((v) => v.title)}`.toLowerCase().includes(q.toLowerCase()); return { performed: !!q, terms: q || '', results: hit ? [product] : [], results_count: hit ? 1 : 0 }; };
+  const searchFor = (q) => { const hits = q ? products.filter((x) => `${x.title} ${x.variants.map((v) => v.title)}`.toLowerCase().includes(q.toLowerCase())) : []; return { performed: !!q, terms: q || '', results: hits, results_count: hits.length }; };
   const globalsFor = (route, lines) => ({
-    settings, shop, routes, linklists, product: route.type === 'product' ? product : undefined, collection: route.type === 'collection' ? collection : undefined,
+    settings, shop, routes, linklists, product: route.type === 'product' ? route.product : undefined, collection: route.type === 'collection' ? collection : undefined,
     page: route.page, cart: cartObject(lines), search: searchFor(route.q), collections: [collection],
     page_title: route.title, page_description: '', canonical_url: '', request: { page_type: route.type, locale: { iso_code: 'nl' }, design_mode: false }, template: { name: route.type },
   });
   const routeOf = (path) => {
     const [clean, query = ''] = path.replace(/#.*/, '').split('?');
     if (clean === '/' || clean === '') return { type: 'index', template: 'index', title: shop.name };
-    if (clean.startsWith('/products/')) return { type: 'product', template: 'product', title: product.title, variant: new URLSearchParams(query).get('variant') };
+    if (clean.startsWith('/products/')) { const q = products.find((x) => clean === x.url) || product; const own = `product.${q.template_suffix}`; return { type: 'product', product: q, template: files[`templates/${own}.json`] ? own : 'product', title: q.title, variant: new URLSearchParams(query).get('variant') }; }
     if (clean.startsWith('/collections')) return { type: 'collection', template: 'collection', title: collection.title };
     if (clean === '/cart') return { type: 'cart', template: 'cart', title: 'Winkelwagen' };
     if (clean === '/search') return { type: 'search', template: 'search', title: 'Zoeken', q: new URLSearchParams(query).get('q') };
@@ -130,7 +134,7 @@ export function createSite({ Liquid, Tokenizer, files, content, base }) {
   };
   const mainHtml = (path, lines) => {
     const route = routeOf(path);
-    const chosen = route.variant && product.variants.find((v) => String(v.id) === route.variant);
+    const product = route.product || products[0]; const chosen = route.variant && product.variants.find((v) => String(v.id) === route.variant);
     product.selected_variant = chosen || null;
     product.selected_or_first_available_variant = chosen || product.variants[0];
     const g = globalsFor(route, lines);
@@ -154,5 +158,5 @@ export function createSite({ Liquid, Tokenizer, files, content, base }) {
     const fill = { '%%HEADER%%': group('header-group', []), '%%FOOTER%%': group('footer-group', []), '%%DRAWER%%': sectionById('cart-drawer', []), '%%MAIN%%': html };
     return engine.renderSync(engine.parse(layout), g, { globals: g }).replace(/%%(HEADER|FOOTER|DRAWER|MAIN)%%/g, (m) => fill[m]);
   };
-  return { page, mainHtml, sectionById, cartObject, product, routeOf };
+  return { page, mainHtml, sectionById, cartObject, product, variantById, routeOf };
 }

@@ -1,0 +1,18 @@
+{%- assign product = section.settings.product -%}
+{%- if product != blank -%}
+  {%- capture month -%}{%- render 'start-month' -%}{%- endcapture -%}{%- assign month = month | strip -%}
+  <section class="nameteaser" id="naamketting">
+    <name-form data-example="{{ section.settings.example | escape }}" data-wrong="{{ 'name.wrong' | t | escape }}">
+      <div class="nameteaser__view">{%- render 'necklace', uid: section.id, name: section.settings.example, month: month -%}</div>
+      <div class="nameteaser__text">
+        <h2>{{ section.settings.heading | escape }}</h2><div class="rte">{{ section.settings.text }}</div>
+        <div class="namefield"><label for="Name-{{ section.id }}">{{ 'name.label' | t }}</label><input type="text" id="Name-{{ section.id }}" maxlength="{{ section.settings.max_letters }}" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="{{ section.settings.example | escape }}" data-name></div>
+        {%- render 'drop-picker', uid: section.id, month: month -%}
+        <a class="button" href="{{ product.url }}" data-go>{{ section.settings.button | escape }}</a>
+      </div>
+    </name-form>
+  </section>
+{%- endif -%}
+{% schema %}
+{ "name": "Maak je naamketting", "settings": [ { "type": "product", "id": "product", "label": "Product" }, { "type": "text", "id": "heading", "label": "Kop", "default": "Jouw naam, jouw steen" }, { "type": "richtext", "id": "text", "label": "Tekst" }, { "type": "text", "id": "button", "label": "Knop", "default": "Maak je ketting" }, { "type": "text", "id": "example", "label": "Voorbeeldnaam", "default": "Mila" }, { "type": "range", "id": "max_letters", "label": "Hoeveel letters mag een naam hebben", "min": 5, "max": 20, "step": 1, "default": 12 } ], "presets": [ { "name": "Maak je naamketting" } ] }
+{% endschema %}

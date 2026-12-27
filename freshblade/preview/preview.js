@@ -17,7 +17,9 @@ window.fetch = async (url, init = {}) => {
   if (u.startsWith('/cart/add')) {
     sections = init.body.get('sections').split(',');
     const ids = init.body.get('id') ? [init.body.get('id')] : [init.body.get('items[1][id]'), init.body.get('items[0][id]')];
-    ids.map(Number).forEach((id) => { const found = lines.find((l) => l.id === id); if (found) found.quantity += 1; else lines.unshift({ id, quantity: 1 }); });
+    const properties = {}; for (const [k, v] of init.body) { const m = k.match(/^properties\[(.+)\]$/); if (m && v) properties[m[1]] = v; }
+    const key = JSON.stringify(properties);
+    ids.map(Number).forEach((id) => { const found = lines.find((l) => l.id === id && JSON.stringify(l.properties || {}) === key); if (found) found.quantity += 1; else lines.unshift({ id, quantity: 1, properties }); });
   } else {
     const b = JSON.parse(init.body); sections = b.sections;
     if (b.quantity <= 0) lines.splice(b.line - 1, 1); else lines[b.line - 1].quantity = b.quantity;
@@ -37,8 +39,8 @@ const go = (path, push = true) => {
 const show = (path, push) => {
   const { html, route } = site.mainHtml(path, lines);
   if (route.variant) {
-    const v = site.product.variants.find((x) => String(x.id) === route.variant);
-    if (v) document.documentElement.dataset.month = monthOf(v);
+    const v = site.variantById(route.variant);
+    if (v && /\d/.test(v.image)) document.documentElement.dataset.month = monthOf(v);
   }
   main.innerHTML = html;
   document.body.className = `template-${route.type}`;

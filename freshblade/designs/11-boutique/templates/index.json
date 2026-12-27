@@ -30,7 +30,7 @@
         "p2": {
           "type": "point",
           "settings": {
-            "title": "14 dagen bedenktijd",
+            "title": "14 dagen bedenktijd op armbanden",
             "icon": "return"
           }
         },
@@ -242,6 +242,17 @@
         "chain_title": "Roestvrij staal",
         "chain_text": "Goudkleurig, met een fijne schakel."
       }
+    },
+    "naam": {
+      "type": "name-teaser",
+      "settings": {
+        "product": "naamketting-met-geboortesteen",
+        "heading": "Jouw naam, jouw steen",
+        "text": "<p>Typ een naam, kies een maand en zie meteen hoe je ketting eruitziet.</p>",
+        "button": "Maak je ketting",
+        "example": "Mila",
+        "max_letters": 12
+      }
     }
   },
   "order": [
@@ -250,6 +261,7 @@
     "trust",
     "tabs",
     "banners",
+    "naam",
     "duo",
     "anatomy",
     "gift",

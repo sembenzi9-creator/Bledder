@@ -180,11 +180,22 @@
         "s2",
         "s3"
       ]
+    },
+    "pair": {
+      "type": "pair",
+      "settings": {
+        "product": "naamketting-met-geboortesteen",
+        "heading": "Mooi samen met de naamketting",
+        "text": "<p>Dezelfde maand, maar dan met een naam erbij.</p>",
+        "button": "Bekijk de naamketting",
+        "example": "Mila"
+      }
     }
   },
   "order": [
     "main",
     "reviews",
+    "pair",
     "steps",
     "promise",
     "faq"

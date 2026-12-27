@@ -6,7 +6,7 @@
   const soft = 'cubic-bezier(.3, .1, .2, 1)';
 
   /* Secties: tekst en kaarten komen langzaam omhoog, foto's zakken langzaam op hun plek */
-  const RISE = '.trust li, .tabs__head, .cards > li, .banner, .duo__head, .duo__pair, .duo__buy, .anatomy__head, .anatomy__stage > month-image, .part, .gift__text, .gift__media, .steps h2, .steps li, .promise__text, .faq h2, .faq details, .reviews h2, .reviews li, .mosaic__grid > div, .footer__cols > *';
+  const RISE = '.nameteaser__view, .nameteaser__text > *, .pair__view, .pair__text > *, .trust li, .tabs__head, .cards > li, .banner, .duo__head, .duo__pair, .duo__buy, .anatomy__head, .anatomy__stage > month-image, .part, .gift__text, .gift__media, .steps h2, .steps li, .promise__text, .faq h2, .faq details, .reviews h2, .reviews li, .mosaic__grid > div, .footer__cols > *';
   const PHOTO = '.banner img, .promise__photo img, .cards .big img, .mosaic__grid > div > img';
   const seen = new WeakSet();
   const watcher = 'IntersectionObserver' in window && new IntersectionObserver((entries) => {

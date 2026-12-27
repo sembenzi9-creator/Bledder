@@ -87,8 +87,8 @@
     "none": "Niets gevonden voor “{{ terms }}”. Probeer een maand, zoals februari.",
     "hint": "Zoek een maand of kleur",
     "found": {
-      "one": "{{ count }} armband gevonden",
-      "other": "{{ count }} armbanden gevonden"
+      "one": "{{ count }} resultaat gevonden",
+      "other": "{{ count }} resultaten gevonden"
     },
     "all": "Alle maanden"
   },
@@ -149,5 +149,18 @@
   },
   "steps": {
     "free": "verzendkosten in Nederland"
+  },
+  "name": {
+    "label": "Welke naam?",
+    "hint": "Maximaal {{ count }} letters. We nemen de naam precies over zoals je hem typt.",
+    "empty": "Vul eerst de naam in.",
+    "wrong": "Gebruik alleen letters, spaties en streepjes.",
+    "metal": "Kleur",
+    "gold": "Goudkleurig",
+    "silver": "Zilverkleurig",
+    "stone": "Steen",
+    "month": "Kies een geboortemaand",
+    "example": "Voorbeeld van de ketting met de naam {{ name }}",
+    "line": "Naam"
   }
 }

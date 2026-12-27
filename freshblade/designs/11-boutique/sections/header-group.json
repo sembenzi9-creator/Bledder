@@ -14,7 +14,7 @@
         "l2": {
           "type": "line",
           "settings": {
-            "text": "14 dagen bedenktijd"
+            "text": "14 dagen bedenktijd op armbanden"
           }
         },
         "l3": {
@@ -37,7 +37,8 @@
         "product": "toi-et-moi-armband",
         "popup_speed": 1200,
         "panel_color": "#E7D9C4",
-        "panel_ink": "#2B211A"
+        "panel_ink": "#2B211A",
+        "extra_product": "naamketting-met-geboortesteen"
       }
     }
   },

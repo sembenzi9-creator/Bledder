@@ -29,16 +29,18 @@
     {%- if shop.customer_accounts_enabled -%}<li><a href="{{ routes.account_url }}">{{ 'header.account' | t }}</a></li>{%- endif -%}
   </ul>
 </dialog>
-{%- render 'search-sheet', product: section.settings.product -%}
+{%- render 'search-sheet', product: section.settings.product, extra: section.settings.extra_product -%}
 <script>document.documentElement.dataset.motion = 'slow'; addEventListener('pagereveal', (e) => { window.calmChange = e.viewTransition; });</script>
 <script src="{{ 'motion.js' | asset_url }}" defer></script>
 <style>:root { --slow: {{ section.settings.popup_speed }}ms; --sand: {{ section.settings.panel_color }}; } :root, [data-month] { --ink: {{ section.settings.panel_ink }}; } :root, [data-month]:not([data-side="2"]) { --field: {{ section.settings.panel_color }}; }</style>
 <script src="{{ 'month-search.js' | asset_url }}" defer></script>
+<script src="{{ 'name-necklace.js' | asset_url }}" defer></script>
 {% schema %}
 { "name": "Header", "settings": [
   { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Leeg laten toont de naam in de letter van dit ontwerp." },
   { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
   { "type": "product", "id": "product", "label": "Product in de zoekbalk", "info": "Toont alle maanden van dit product tijdens het zoeken." },
+  { "type": "product", "id": "extra_product", "label": "Tweede product in de zoekbalk" },
   { "type": "color", "id": "panel_color", "label": "Achtergrondkleur van de vlakken", "default": "#E7D9C4" }, { "type": "color", "id": "panel_ink", "label": "Tekstkleur op de vlakken", "default": "#2B211A" },
   { "type": "range", "id": "popup_speed", "label": "Snelheid van alle bewegingen", "min": 200, "max": 2400, "step": 100, "unit": "ms", "default": 1200, "info": "Hoger is langzamer." } ] }
 {% endschema %}

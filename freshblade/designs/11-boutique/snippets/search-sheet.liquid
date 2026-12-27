@@ -27,6 +27,9 @@
               {%- endfor -%}
             {%- endfor -%}
           </ul>
+          {%- if extra != blank -%}
+            <ul role="list" class="sheet__extra"><li data-words="{{ extra.title | escape }} ketting naamketting naam collier letters"><a href="{{ extra.url }}"><img src="{{ 'druppel-05.webp' | asset_url }}" width="360" height="480" alt="" loading="lazy"><strong>{{ extra.title }}</strong><span>{{ extra.price | money }}</span></a></li></ul>
+          {%- endif -%}
         </div>
       {%- endif -%}
     {%- endif -%}

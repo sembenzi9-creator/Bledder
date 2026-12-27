@@ -10,6 +10,7 @@
     try { localStorage.setItem(KEY, month); } catch (e) {}
     document.dispatchEvent(new CustomEvent('month:change', { detail: { month, source } }));
   };
+  document.addEventListener('month:pick', (e) => setMonth(e.detail.month, e.detail.source));
   const savedMonth = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
 
   const current = (el, on) => { if (on) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current'); };

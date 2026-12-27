@@ -1,0 +1,9 @@
+{%- comment -%} Twaalf druppels om een maand te kiezen. Gebruik: render 'drop-picker', uid: section.id, month: '5' {%- endcomment -%}
+<fieldset class="stones drops">
+  <legend class="visually-hidden">{{ 'name.month' | t }}</legend>
+  {%- for n in (1..12) -%}
+    {%- assign m = n | append: '' -%}{%- assign long_key = 'months.m' | append: m -%}{%- assign short_key = 'months.short.m' | append: m -%}{%- assign file = m | prepend: '0' | slice: -2, 2 | prepend: 'druppel-' | append: '.webp' -%}
+    <label class="stone"><input type="radio" name="maand" id="Drop-{{ uid }}-{{ m }}" value="{{ m }}" data-month-pick {% if m == month %}checked{% endif %}>
+      <img class="drop-img" src="{{ file | asset_url }}" width="360" height="480" alt=""><span class="stone__name"><span class="visually-hidden">{{ long_key | t }}</span><span aria-hidden="true">{{ short_key | t }}</span></span></label>
+  {%- endfor -%}
+</fieldset>

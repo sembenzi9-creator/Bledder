@@ -1,0 +1,18 @@
+{%- comment -%} Verwijst naar het andere product, in de maand die de klant al koos. {%- endcomment -%}
+{%- assign other = section.settings.product -%}
+{%- if other != blank -%}
+  <section class="pair">
+    <a class="pair__view" href="{{ other.url }}" tabindex="-1" aria-hidden="true">
+      {%- if other.template_suffix == 'naamketting' -%}
+        {%- capture month -%}{%- render 'start-month' -%}{%- endcapture -%}{%- assign month = month | strip -%}
+        <name-form data-example="{{ section.settings.example | escape }}">{%- render 'necklace', uid: section.id, name: section.settings.example, month: month -%}</name-form>
+      {%- else -%}
+        <month-image>{%- render 'variant-image', product: other, variant: other.selected_or_first_available_variant, sizes: '(min-width: 900px) 40vw, 80vw', lazy: true -%}{%- render 'variant-data', product: other -%}</month-image>
+      {%- endif -%}
+    </a>
+    <div class="pair__text"><h2>{{ section.settings.heading | escape }}</h2><div class="rte">{{ section.settings.text }}</div><p class="price">{%- render 'price', variant: other.selected_or_first_available_variant -%}</p><a class="button" href="{{ other.url }}">{{ section.settings.button | escape }}</a></div>
+  </section>
+{%- endif -%}
+{% schema %}
+{ "name": "Mooi samen", "settings": [ { "type": "product", "id": "product", "label": "Product" }, { "type": "text", "id": "heading", "label": "Kop", "default": "Mooi samen" }, { "type": "richtext", "id": "text", "label": "Tekst" }, { "type": "text", "id": "button", "label": "Knop", "default": "Bekijk" }, { "type": "text", "id": "example", "label": "Voorbeeldnaam op de ketting", "default": "Mila" } ], "presets": [ { "name": "Mooi samen" } ] }
+{% endschema %}

@@ -1,0 +1,33 @@
+{%- comment -%}
+  Getekende naamketting. name-necklace.js zet de naam erin en laat de ketting meebewegen met de lengte.
+  Gebruik: render 'necklace', uid: section.id, name: 'Mila', month: '5'
+{%- endcomment -%}
+{%- assign file = month | prepend: '0' | slice: -2, 2 | prepend: 'druppel-' | append: '.webp' -%}
+<svg class="necklace" viewBox="0 0 1000 1080" role="img" aria-label="{{ 'name.example' | t: name: name }}" data-necklace data-metal="gold">
+  <defs>
+    <linearGradient id="g-{{ uid }}" x1="0" y1="0" x2="1" y2="1"><stop class="m-light" offset="0"/><stop class="m-mid" offset=".45"/><stop class="m-dark" offset="1"/></linearGradient>
+    <filter id="f-{{ uid }}" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/>
+      <feSpecularLighting class="m-glow" in="b" surfaceScale="5" specularConstant="1.05" specularExponent="22" result="s"><feDistantLight azimuth="235" elevation="42"/></feSpecularLighting>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="s"/>
+      <feDiffuseLighting in="b" surfaceScale="4" diffuseConstant="1.24" lighting-color="#fff" result="d"><feDistantLight azimuth="235" elevation="50"/></feDiffuseLighting>
+      <feComposite in="d" in2="SourceGraphic" operator="arithmetic" k1="1.15" k2="0" k3="0" k4="0" result="m"/>
+      <feComposite in="m" in2="SourceAlpha" operator="in" result="m"/>
+      <feComposite in="s" in2="m" operator="arithmetic" k1="0" k2=".85" k3="1" k4="0" result="o"/>
+      <feDropShadow in="o" dx="7" dy="11" stdDeviation="8" flood-color="#5a3d22" flood-opacity=".26"/>
+    </filter>
+    <mask id="k-{{ uid }}" maskUnits="userSpaceOnUse" x="-50" y="-60" width="1100" height="1200"><rect x="-50" y="-60" width="1100" height="1200" fill="#fff"/><g fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" stroke-dasharray="10 20" stroke-dashoffset="-3"><path data-left/><path d="M850,-40 C840,300 700,560 560,690"/></g></mask>
+  </defs>
+  <g filter="url(#f-{{ uid }})">
+    <g fill="none" class="m-line-dark" stroke-width="5"><path data-left/><path d="M850,-40 C840,300 700,560 560,690"/></g>
+    <g mask="url(#k-{{ uid }})" fill="none" stroke="url(#g-{{ uid }})" stroke-width="17" stroke-linecap="round" stroke-dasharray="10 20" stroke-dashoffset="-3"><path data-left/><path d="M850,-40 C840,300 700,560 560,690"/></g>
+    <circle data-ring r="10" fill="none" class="m-line" stroke-width="5"/>
+    <g data-word><text data-letters class="m-line" text-anchor="end" y="46" fill="url(#g-{{ uid }})" stroke-width="5" stroke-linejoin="round" font-size="230">{{ name | escape }}</text></g>
+    <circle cx="560" cy="694" r="15" fill="none" class="m-line" stroke-width="7"/>
+    <path d="M560 706C545 728 545 748 560 762C575 748 575 728 560 706Z" fill="none" class="m-line" stroke-width="8"/>
+  </g>
+  <path filter="url(#f-{{ uid }})" class="m-fill" d="M560 752C528 800 484 848 484 905A76 76 0 0 0 636 905C636 848 592 800 560 752Z"/>
+  <g data-stone><image href="{{ file | asset_url }}" x="488" y="760" width="144" height="217" preserveAspectRatio="none"/></g>
+  <g filter="url(#f-{{ uid }})" class="m-line" stroke-width="11" stroke-linecap="round"><path d="M560 754v17M497 938l15 -9M623 938l-15 -9"/></g>
+</svg>
+<script type="application/json" data-stones>[{%- for n in (1..12) -%}{%- assign f = n | prepend: '0' | slice: -2, 2 | prepend: 'druppel-' | append: '.webp' -%}{{ f | asset_url | json }}{% unless forloop.last %},{% endunless %}{%- endfor -%}]</script>
