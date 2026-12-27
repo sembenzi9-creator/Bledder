@@ -132,3 +132,9 @@ details::details-content { height: 0; overflow: clip; opacity: 0; transition: he
 
 /* Set van twee: twee tinten van dezelfde kleur */
 [data-side="2"] { --field: color-mix(in srgb, var(--sand) 52%, #fff); }
+
+/* Niets mag naast het scherm uitsteken, ook niet terwijl een foto nog beweegt */
+html { overflow-x: clip; } .hero__photo, .promise__photo, .cards .big { overflow: clip; } .month-photo { position: relative; }
+/* Telefoon: de koopbalk is een dichte balk, zodat de maanden er niet doorheen schijnen */
+@media (max-width: 899px) { .product__buy { bottom: 0; margin-inline: calc(var(--gutter) * -1); padding: 10px var(--gutter); background: #fff; } }
+@media (max-width: 899px) { html:has(.product__buy) { scroll-padding: 80px 0 100px; } }
