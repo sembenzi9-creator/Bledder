@@ -1,0 +1,3 @@
+{%- comment -%} Vijf sterren, ook gedeeltelijk gevuld. Gebruik: render 'stars', score: 4.8 {%- endcomment -%}
+{%- assign shown = score | round: 1 | append: '' | remove: '.0' | replace: '.', ',' -%}
+<span class="stars" role="img" aria-label="{{ 'reviews.score' | t: score: shown }}" style="--score: {{ score | times: 20 }}%"></span>

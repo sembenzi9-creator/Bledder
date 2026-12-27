@@ -105,7 +105,8 @@
     "reviews": {
       "type": "reviews",
       "settings": {
-        "heading": "Wat klanten zeggen"
+        "heading": "Wat klanten zeggen",
+        "show_form": false
       }
     },
     "promise": {

@@ -185,7 +185,7 @@
     "reviews": {
       "type": "reviews",
       "settings": {
-        "heading": "Wat klanten zeggen"
+        "heading": "Beoordelingen"
       }
     },
     "quality": {

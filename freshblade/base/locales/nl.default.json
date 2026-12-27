@@ -185,5 +185,32 @@
     "bracelets": "Armband",
     "necklace": "Naamketting",
     "months": "Kies je maand"
+  },
+  "reviews": {
+    "score": "{{ score }} van 5 sterren",
+    "count": {
+      "one": "{{ count }} beoordeling",
+      "other": "{{ count }} beoordelingen"
+    },
+    "stars": {
+      "one": "{{ count }} ster",
+      "other": "{{ count }} sterren"
+    },
+    "none": "Nog geen beoordelingen",
+    "first": "Heb je hem al? Vertel als eerste wat je ervan vindt.",
+    "write": "Schrijf een beoordeling",
+    "subject": "Nieuwe beoordeling",
+    "rate": "Hoeveel sterren geef je?",
+    "text": "Je beoordeling",
+    "name": "Je naam",
+    "order": "Je bestelnummer",
+    "privacy": "We zetten alleen je naam, sterren en tekst op de site. Je bestelnummer en e-mailadres niet.",
+    "send": "Verstuur",
+    "thanks": "Dank je wel! We kijken je bestelnummer na en zetten je beoordeling daarna op de site.",
+    "verified": "Geverifieerd",
+    "more": {
+      "one": "Toon {{ count }} beoordeling",
+      "other": "Toon alle {{ count }} beoordelingen"
+    }
   }
 }
