@@ -28,8 +28,9 @@ export function createSite({ Liquid, Tokenizer, files, content, base }) {
   product.variants = p.variants.map((v) => ({ ...v, featured_image: { ...image(v.image, ''), attached_to_variant: true }, compare_at_price: null, url: `${product.url}?variant=${v.id}`, product }));
   product.price = product.price_min = product.variants[0].price;
   product.selected_or_first_available_variant = product.variants.find((v) => v.available) || product.variants[0];
-  product.media = [...product.variants.map((v) => ({ media_type: 'image', alt: '', preview_image: { ...v.featured_image, 'attached_to_variant?': true } })),
-    ...p.extra_images.map((n) => ({ media_type: 'image', alt: product.title, preview_image: { ...image(n), 'attached_to_variant?': false } }))];
+  const eigen = [...new Set(p.variants.map((v) => v.image))];  // in Shopify staat elke foto er een keer in
+  product.media = [...product.variants.filter((v, i) => p.variants.findIndex((x) => x.image === p.variants[i].image) === i).map((v) => ({ media_type: 'image', alt: '', preview_image: { ...v.featured_image, 'attached_to_variant?': true } })),
+    ...p.extra_images.filter((n) => !eigen.includes(n)).map((n) => ({ media_type: 'image', alt: product.title, preview_image: { ...image(n), 'attached_to_variant?': false } }))];
   product.featured_image = image(p.extra_images[0]);
   return product; };
   const product = make(content.product);
