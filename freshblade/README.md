@@ -35,4 +35,5 @@ Dit ontwerp volgt de opbouw van de grote sieradenwinkels: maanden in tabs, hoge 
 - **Beweging**: alles opent en wisselt rustig (`assets/motion.js`). Eén instelling regelt alles: thema-editor, Header, "Snelheid van alle bewegingen" (standaard 1200 ms, hoger is langzamer). Wie op zijn toestel "minder beweging" aan heeft staan, ziet geen animaties.
 - **Levertijd**: staat alleen nog op de pagina Verzending (`content/pages.json`). Laat hem daar staan: een webwinkel moet de levertijd vóór de bestelling noemen.
 - **Kleur**: de vlakken zijn beige voor elke maand, alleen de stenen geven kleur. Achtergrond en tekstkleur staan in de thema-editor bij Header. Het Valentijnsblok houdt de kleur van zijn eigen maand (oktober, roze).
+- **Foto's per maand**: `assets/lach-NN.webp` (homepage), `pols-NN.webp` en `bord-NN.webp` (productpagina) volgen de gekozen maand. Ze zijn gemaakt met `fotos/maak_fotos.py`. Een eigen foto kiezen op de homepage kan in de thema-editor bij Gedeelde hero.
 - **Valentijnsblok**: verdwijnt vanzelf na 26 januari 2027. De datum staat in de sectie Cadeau.

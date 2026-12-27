@@ -8,15 +8,24 @@
 -%}
 <section class="product">
   <month-form class="product__inner" data-update-url="{{ product.url }}" {% if product.selected_variant %}data-explicit{% endif %}>
+    {%- render 'variant-data', product: product -%}
     <div class="mosaic">
       <div class="mosaic__main" data-hang>{%- render 'variant-image', product: product, variant: current, sizes: '(min-width: 900px) 50vw, 100vw' -%}</div>
       <ul class="mosaic__points" role="list">
         {%- for block in section.blocks -%}{%- if block.type == 'point' and block.settings.on_photo -%}<li>{%- render 'icon', name: block.settings.icon -%}{{ block.settings.title | escape }}</li>{%- endif -%}{%- endfor -%}
       </ul>
       <div class="mosaic__grid" tabindex="0" role="group" aria-label="{{ 'accessibility.photos' | t }}">
+        {%- assign skip = 0 -%}
+        {%- if section.settings.month_photos and month != blank -%}
+          {%- assign skip = section.settings.skip_media -%}
+          {%- assign alt_wrist = product.title | append: ', om de pols' -%}{%- assign alt_plate = product.title | append: ', van dichtbij' -%}
+          <div>{%- render 'month-photo', kind: 'pols', alt: alt_wrist -%}</div><div>{%- render 'month-photo', kind: 'bord', alt: alt_plate -%}</div>
+        {%- endif -%}
+        {%- assign loose = 0 -%}
         {%- for media in product.media -%}
           {%- assign media_image = media.preview_image -%}
           {%- if media.media_type == 'image' and media_image.attached_to_variant? != true -%}
+            {%- assign loose = loose | plus: 1 -%}{%- if loose <= skip -%}{%- continue -%}{%- endif -%}
             <div><img src="{{ media | image_url: width: 900 }}" srcset="{{ media | image_url: width: 450 }} 450w, {{ media | image_url: width: 900 }} 900w" sizes="(min-width: 900px) 26vw, 50vw" width="{{ media_image.width }}" height="{{ media_image.height }}" alt="{{ media.alt | escape }}" loading="lazy"></div>
           {%- endif -%}
         {%- endfor -%}
@@ -73,13 +82,13 @@
         {%- endfor -%}
       {%- endform -%}
     </div>
-    {%- render 'variant-data', product: product -%}
   </month-form>
 </section>
 <script type="application/ld+json">{{ product | structured_data }}</script>
 {% schema %}
 { "name": "Product", "settings": [
   { "type": "checkbox", "id": "set_of_two", "label": "Toon keuze voor een set van twee", "default": true }, { "type": "checkbox", "id": "dynamic", "label": "Toon snelle betaalknop", "default": false },
+  { "type": "checkbox", "id": "month_photos", "label": "Toon pols en close-up in de kleur van de maand", "default": true }, { "type": "range", "id": "skip_media", "label": "Losse productfoto's overslaan", "info": "Slaat de eerste foto's over die al per maand getoond worden.", "min": 0, "max": 4, "step": 1, "default": 2 },
   { "type": "text", "id": "bar", "label": "Balk onder de knop" }, { "type": "richtext", "id": "text", "label": "Omschrijving", "info": "Leeg laten toont de omschrijving van het product." }, { "type": "text", "id": "chart_heading", "label": "Kop bij het stenenoverzicht", "default": "De stenen per maand" } ],
   "blocks": [ { "type": "@app" },
     { "type": "point", "name": "Pluspunt", "settings": [ { "type": "text", "id": "title", "label": "Titel" }, { "type": "text", "id": "text", "label": "Tekst" }, { "type": "checkbox", "id": "on_photo", "label": "Ook onder de grote foto", "default": false },

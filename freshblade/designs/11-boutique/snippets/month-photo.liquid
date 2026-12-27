@@ -1,0 +1,15 @@
+{%- comment -%}
+  Sfeerfoto die meekleurt met de gekozen maand. De bestanden staan in assets: lach-01 t/m 12, pols-01 t/m 12 en bord-01 t/m 12.
+  Gebruik: render 'month-photo', kind: 'pols', alt: 'Armband om de pols', eager: true
+{%- endcomment -%}
+{%- capture start -%}{%- render 'start-month' -%}{%- endcapture -%}
+{%- assign first = start | strip | prepend: '0' | slice: -2, 2 | prepend: '-' | prepend: kind | append: '.webp' -%}
+<month-image class="month-photo">
+  <img src="{{ first | asset_url }}" width="1200" height="1200" alt="{{ alt | escape }}" {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+  <script type="application/json" data-variants>[
+    {%- for n in (1..12) -%}
+      {%- assign file = n | prepend: '0' | slice: -2, 2 | prepend: '-' | prepend: kind | append: '.webp' -%}
+      {"month": "{{ n }}", "image": {{ file | asset_url | json }}, "alt": {{ alt | json }}}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]</script>
+</month-image>

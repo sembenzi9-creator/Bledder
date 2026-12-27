@@ -113,4 +113,30 @@ if 'kaart' in WANT:
     im = Image.fromarray((np.clip(licht(v, raam(2400, 2000, x=.33, breed=.25), .86), 0, 1) * 255).astype(np.uint8)); d = ImageDraw.Draw(im); d.text((1000, 190), 'Welke maand ben jij?', font=f2, fill=(43, 33, 26), anchor='mm')
     for m in range(1, 13): d.text((330 + (m - 1) % 3 * 670, 775 + (m - 1) // 3 * 490), MAAND[m - 1].capitalize(), font=f1, fill=(43, 33, 26), anchor='mm')
     im.save(f'{OUT}/stenen-per-maand.jpg', quality=92, subsampling=0)
+def strook(m, half=1.38):
+    """Buigt de onderkant van de armband recht: een strook met de stenen in het midden (x = lengte, y = dwars)."""
+    a = src(m); kleur, dek = armband(m, 1); vol = np.ones_like(a); al = np.zeros(a.shape[:2], np.float32); h, w = dek.shape; vol[180:180 + h, 300:300 + w] = kleur[:1740, :1620]; al[180:180 + h, 300:300 + w] = dek
+    cx, cy = 980., 930.; th = np.linspace(-half, half, 1200); r = np.arange(480, 720)
+    ry, rx = cy + r[:, None] * np.cos(th)[None], cx + r[:, None] * np.sin(th)[None]; pol = nd.map_coordinates(al, [ry, rx], order=1)
+    keten = np.abs(th) > .27; mid = (pol * r[:, None]).sum(0) / np.maximum(pol.sum(0), 1e-3); ok = keten & (pol.sum(0) > 4); mid = np.polyval(np.polyfit(th[ok], mid[ok], 6), th)
+    ds = np.hypot(np.gradient(mid * np.sin(th)), np.gradient(mid * np.cos(th))); u = np.cumsum(ds); u -= np.interp(0, th, u); U = np.arange(int(u[0]) + 1, int(u[-1])); T = np.interp(U, u, th); M = np.interp(U, u, mid); v = np.arange(-150, 151)
+    # dwarsrichting: v positief is naar beneden (naar buiten)
+    yy, xx = cy + (M + v[:, None]) * np.cos(T), cx + (M + v[:, None]) * np.sin(T); g = lambda q: nd.map_coordinates(q, [yy, xx], order=1, mode='nearest')
+    return np.stack([g(vol[..., c]) for c in range(3)], -1), g(al), U[0]
+if 'lach' in WANT:
+    # uitsnede uit de gekregen foto en de plek van de pols daarin (gemeten in de foto van 1667 x 2500)
+    X0, Y0, B, V = 330, 640, 1200, 5 / 3; foto = Image.open(f'{H}/bron/lach.jpg').convert('RGB').crop((X0, Y0, X0 + B, Y0 + 1500)).resize((2000, 2500), Image.LANCZOS); foto = np.asarray(foto).astype(np.float32) / 255
+    L, R_, YE, ZAK, KANTEL = (1073.5 - X0) * V, (1234.5 - X0) * V, (1520 - Y0) * V, 17 * V, .035; XC, RAD = (L + R_) / 2, (R_ - L) / 2; SCH = 36 / 205 * V; STEEN = -.24
+    y0, y1, x0, x1 = int(YE - 60), int(YE + 130), int(L - 12), int(R_ + 12); Y, X = np.mgrid[y0:y1, x0:x1].astype(np.float32); t = (X - XC) / RAD; tc = np.clip(t, -.9999, .9999)
+    boog = YE + KANTEL * (X - XC) + ZAK * np.sqrt(1 - tc ** 2); helling = KANTEL - ZAK / RAD * tc / np.sqrt(1 - np.minimum(tc ** 2, .985)); vv = (Y - boog) / np.hypot(1, helling) / SCH; uu = (np.arcsin(tc) - np.arcsin(STEEN)) * RAD / SCH
+    rand = np.clip((.992 - np.abs(t)) / .012, 0, 1); huid = foto[y0:y1, x0:x1]; hl = nd.gaussian_filter(lum(huid), 9); top = np.percentile(hl[np.abs(t) < .6], 92); sterkte = np.clip(hl / top, .34, 1.04) ** .85; rng = np.random.default_rng(1)
+    for m in range(1, 13):
+        kl, al, u0 = strook(m); s_ = .42 / SCH; ruw = al; al = nd.gaussian_filter(ruw, s_); kern = np.where(ruw > .75, ruw, 0) ** 2 + 1e-4  # alleen de kleur van het metaal en de stenen telt, niet het wit eromheen
+        kl = np.stack([nd.gaussian_filter(kl[..., c] * kern, s_) for c in range(3)], -1) / nd.gaussian_filter(kern, s_)[..., None]; q = [vv + 150, uu - u0]
+        A = nd.map_coordinates(al, q, order=1, cval=0) * rand; K = np.stack([nd.map_coordinates(kl[..., c], q, order=1, mode='nearest') for c in range(3)], -1)
+        goud = np.clip((np.abs(uu - 8) - 92) / 14, 0, 1)[..., None]; g_ = lum(K); glans = np.clip((g_ - .34) / .40, 0, 1) ** 1.3  # ketting: van donker brons naar lichtgoud
+        K = K * (1 - goud) + goud * (np.array([.40, .20, .06]) * (1 - glans[..., None]) + np.array([1.0, .81, .46]) * glans[..., None]); K = (.03 + .94 * K).astype(np.float32); K *= np.array([1.0, .96, .89], np.float32) * sterkte[..., None]; K += .012 * nd.gaussian_filter(rng.standard_normal(A.shape), .8)[..., None]
+        out = foto.copy(); vak = out[y0:y1, x0:x1]; bin_ = np.abs(t) < .995; sc = lambda dx, dy, b: nd.gaussian_filter(nd.shift(A, (dy, dx), order=1), b)
+        d = np.clip(.62 * sc(1.5, 3.2, 1.7) + .38 * sc(3, 7, 5), 0, .8) * np.clip((1 - np.abs(t)) / .03, 0, 1); vak *= 1 - d[..., None] * np.array([.62, .80, .92], np.float32)
+        A = nd.gaussian_filter(A, .55)[..., None]; vak[:] = vak * (1 - A) + np.clip(K, 0, 1) * A; save(out, f'lach-{m:02d}-{MAAND[m - 1]}'); save(out[70:1670, 240:1840], f'lachdicht-{m:02d}-{MAAND[m - 1]}')
 print('klaar', WANT)

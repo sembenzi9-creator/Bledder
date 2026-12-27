@@ -11,7 +11,6 @@
       "type": "hero",
       "settings": {
         "product": "toi-et-moi-armband",
-        "image": "shopify://shop_images/pols.jpg",
         "heading": "Draag je maand",
         "text": "<p>Een fijne armband met twee stenen, in de kleuren van jouw geboortemaand.</p>",
         "button": "Kies je maand",
@@ -81,7 +80,7 @@
         "b2": {
           "type": "banner",
           "settings": {
-            "image": "shopify://shop_images/twee-armbanden.jpg",
+            "image": "shopify://shop_images/set-van-twee.jpg",
             "title": "Set van twee",
             "button": "Stel je set samen",
             "link": "#set-van-twee"
