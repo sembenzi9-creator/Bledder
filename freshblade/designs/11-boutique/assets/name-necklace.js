@@ -3,9 +3,11 @@
   const root = document.documentElement;
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const slow = (part) => (parseFloat(getComputedStyle(root).getPropertyValue('--slow')) || 1200) * part;
-  const KEEP = 'mois-naam';
+  const KEEP = 'mois-naam'; const KEEP_STONE = 'mois-steen';
   const Base = customElements.get('month-form');
   if (!Base || customElements.get('name-form')) return;
+  /* De muur met stenen: pas een steen aanwijzen als de klant er echt een heeft gekozen */
+  const wall = () => { const form = document.querySelector('name-form[data-picker]'); document.querySelectorAll('[data-wall-month]').forEach((el) => el.setAttribute('aria-pressed', el.dataset.wallMonth === root.dataset.month && (!form || form.hasAttribute('data-picked')))); };
 
   customElements.define('name-form', class extends Base {
     connectedCallback() {
@@ -17,18 +19,37 @@
       this.svg = this.querySelector('[data-necklace]');
       this.input = this.querySelector('[data-name]');
       this.shop = !!data;
+      /* Op de productpagina kiest de klant zelf een steen. Tot die tijd hangt er een voorbeeld aan de ketting. */
+      this.picked = !this.hasAttribute('data-picker') || this.hasAttribute('data-picked');
       this.addEventListener('input', (e) => { if (e.target === this.input) { this.fault(''); this.draw(); if (this.input.value.trim()) this.view(0); } });
-      this.addEventListener('change', (e) => { if (e.target.matches('[data-month-pick], [data-metal-pick]')) { this.choose(true); this.view(0); if (this.float) this.float(true); } });
+      this.addEventListener('change', (e) => {
+        if (!e.target.matches('[data-month-pick], [data-metal-pick]')) return;
+        if (e.target.matches('[data-month-pick]')) this.own = true;
+        this.choose(this.picked); this.view(0); if (this.float) this.float();
+      });
+      this.addEventListener('click', (e) => {
+        const card = e.target.closest('[data-stone-pick]');
+        if (!card) return;
+        this.tick(card.dataset.stonePick); this.picked = true; this.choose(true); this.view(0); if (this.float) { this.float(); this.near(this.querySelector('.lux__stone')); }
+        /* Even laten zien welke steen het is. Daarna gaat het paneel rustig dicht. */
+        const panel = card.closest('dialog'); setTimeout(() => panel.close(), still() ? 0 : slow(0.35));
+      });
       this.addEventListener('submit', (e) => { e.preventDefault(); if (this.check(true)) this.add(e.target); });
       this.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === this.input && !this.shop) { e.preventDefault(); this.querySelector('[data-go]').click(); } });
-      this.addEventListener('click', (e) => { if (e.target.closest('[data-go]') && this.check(false)) { try { sessionStorage.setItem(KEEP, this.input.value.trim()); } catch (x) {} } });
-      this.onMonth = (e) => { if (e.detail.source !== this) { this.tick(e.detail.month); this.choose(false); } };
+      this.addEventListener('click', (e) => {
+        if (!e.target.closest('[data-go]') || !this.check(false)) return;
+        try {
+          sessionStorage.setItem(KEEP, this.input.value.trim());
+          if (this.own) sessionStorage.setItem(KEEP_STONE, this.querySelector('[data-month-pick]:checked').value); else sessionStorage.removeItem(KEEP_STONE);
+        } catch (x) {}
+      });
+      this.onMonth = (e) => { if (e.detail.source !== this) { this.tick(e.detail.month); if (this.shop) this.picked = true; this.choose(false); } };
       document.addEventListener('month:change', this.onMonth);
       /* Een voorbeeld op de pagina kan de naam, steen en kleur invullen. Een close-up neemt ze juist over. */
       this.onUse = (e) => {
         this.input.value = e.detail.name; this.fault('');
         const metal = this.querySelector(`[data-metal-pick][value="${e.detail.metal}"]`); if (metal) metal.checked = true;
-        this.tick(e.detail.month); this.choose(true); this.draw(); this.view(0);
+        this.tick(e.detail.month); this.picked = true; this.choose(true); this.draw(); this.view(0);
       };
       this.onName = (e) => { this.dataset.example = e.detail.name; this.svg.dataset.metal = e.detail.metal; this.draw(); };
       if (this.shop) document.addEventListener('name:use', this.onUse);
@@ -36,7 +57,11 @@
       if (this.dataset.month) { this.month = this.dataset.month; this.svg.dataset.metal = this.dataset.metal || 'gold'; document.removeEventListener('month:change', this.onMonth); this.stone(this.stones[this.month - 1]); document.fonts.load('100px Sacramento').then(() => this.draw(), () => {}); this.draw(); return; }
       if (this.shop) try { const kept = sessionStorage.getItem(KEEP); if (kept) { this.input.value = kept.slice(0, this.input.maxLength); this.view(0, true); } } catch (x) {}
       if (this.shop) this.gallery();
-      if (!this.hasAttribute('data-explicit')) this.tick(root.dataset.month);
+      if (!this.hasAttribute('data-explicit')) {
+        let stone = null; try { stone = this.shop && sessionStorage.getItem(KEEP_STONE); } catch (x) {}
+        if (stone) this.picked = true;
+        this.tick(stone || root.dataset.month);
+      } else if (this.shop) this.month = (this.variants.find((v) => String(v.id) === this.querySelector('[name="id"]').value) || {}).month;
       this.choose(false);
       document.fonts.load('100px Sacramento').then(() => this.draw(), () => {});
       this.draw();
@@ -79,7 +104,7 @@
     /* Telefoon: wie een naam typt of een steen kiest, ziet de ketting boven in beeld meelopen. Ook als het toetsenbord open is. */
     hover(stage) {
       const frame = stage.parentElement; const phone = matchMedia('(max-width: 999px)'); const eye = window.visualViewport;
-      const top = this.querySelector('.lux__name'); const end = this.querySelector('.metals'); const head = document.querySelector('.header');
+      const first = this.querySelector('.metals'); const field = this.querySelector('.lux__name'); const head = document.querySelector('.header');
       let busy = false; let on = false; let leaving = null;
       const size = () => {
         const high = eye ? eye.height : innerHeight; const keys = innerHeight - high > 120 || (high < 520 && document.activeElement === this.input);
@@ -96,7 +121,7 @@
         busy = false;
         const box = frame.getBoundingClientRect(); const s = size(); const need = s.from + s.tall;
         if (!phone.matches || !this.engaged || box.bottom > s.from + s.tall * 0.7) return land(true);
-        if (end.getBoundingClientRect().bottom < need + 30 || top.getBoundingClientRect().top > s.from - (eye ? eye.offsetTop : 0) + s.high + (eye ? eye.offsetTop : 0)) return land();
+        if (field.getBoundingClientRect().bottom < need + 30 || first.getBoundingClientRect().top > s.high + (eye ? eye.offsetTop : 0)) return land();
         stage.style.setProperty('--tall', `${s.tall}px`); stage.style.setProperty('--from', `${s.from}px`); stage.classList.toggle('is-top', s.keys);
         if (on) return;
         on = true; if (leaving) { leaving.cancel(); leaving = null; }
@@ -105,6 +130,11 @@
       };
       const soon = () => { if (!busy) { busy = true; requestAnimationFrame(place); } };
       this.float = () => { this.engaged = true; soon(); };
+      /* Na het kiezen van een steen staat de ketting boven in beeld en de keuze er net onder */
+      this.near = (el) => {
+        const s = size(); const gap = el.getBoundingClientRect().top - (s.from + s.tall + 14);
+        if (phone.matches && gap < 0 && frame.getBoundingClientRect().bottom <= s.from + s.tall * 0.7) scrollBy({ top: gap, behavior: 'instant' });
+      };
       let later; const again = () => { clearTimeout(later); later = setTimeout(() => settle(), 140); };
       this.unhook = () => { removeEventListener('scroll', soon); removeEventListener('resize', soon); removeEventListener('resize', again); if (eye) { eye.removeEventListener('resize', again); eye.removeEventListener('resize', soon); eye.removeEventListener('scroll', soon); } };
       addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon);
@@ -113,7 +143,7 @@
       const settle = () => {
         if (!phone.matches || document.activeElement !== this.input) return;
         place(); if (!on) return;
-        const s = size(); const gap = top.getBoundingClientRect().top - (s.from + s.tall + 14);
+        const s = size(); const gap = field.getBoundingClientRect().top - (s.from + s.tall + 14);
         if (gap < 0 || this.input.getBoundingClientRect().bottom > (eye ? eye.offsetTop : 0) + s.high - 12) scrollBy({ top: gap, behavior: 'instant' });
       };
       addEventListener('resize', again); if (eye) eye.addEventListener('resize', again);
@@ -126,7 +156,16 @@
       if (box) { box.textContent = text; box.hidden = !text; }
       if (this.input) this.input.toggleAttribute('aria-invalid', !!text);
     }
+    /* Nog geen steen: zeg het erbij en doe het paneel vast open */
+    missing() {
+      const box = this.querySelector('[data-stone-error]'); const button = this.querySelector('[data-stone-button]');
+      box.textContent = this.dataset.chooseFirst; box.hidden = false;
+      const at = button.getBoundingClientRect();
+      if (at.top < 120 || at.bottom > innerHeight - 120) button.scrollIntoView({ block: 'center', behavior: still() ? 'instant' : 'smooth' });
+      document.getElementById(button.dataset.open).showModal();
+    }
     check(must) {
+      if (must && !this.picked) { this.missing(); return false; }
       const name = this.input.value.trim();
       const text = !name ? (must ? this.dataset.empty : '') : /^[\p{L}\p{M}][\p{L}\p{M} '’\-]*$/u.test(name) ? '' : this.dataset.wrong;
       this.fault(text);
@@ -140,7 +179,21 @@
       this.stone(this.stones[month - 1]);
       const v = this.variants.find((x) => x.month === month && x.metal === metal);
       if (v) { this.querySelector('[name="id"]').value = v.id; this.render(v); this.draw(); }
+      this.mark(month);
       if (byUser) document.dispatchEvent(new CustomEvent('month:pick', { detail: { month, source: this } }));
+    }
+    /* Knop, paneel en kleurnaam bijwerken */
+    mark(month) {
+      const button = this.querySelector('[data-stone-button]');
+      if (!button) return;
+      this.toggleAttribute('data-picked', this.picked);
+      const img = button.querySelector('[data-stone-image]'); const src = this.stones[month - 1];
+      if (img.getAttribute('src') !== src) { img.src = src; if (this.picked && !still()) img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: slow(0.8), easing: 'ease' }); }
+      if (this.picked) this.querySelector('[data-stone-error]').hidden = true;
+      this.querySelectorAll('[data-stone-pick]').forEach((b) => b.setAttribute('aria-pressed', this.picked && b.dataset.stonePick === month));
+      const metal = this.querySelector('[data-metal-pick]:checked'); const label = this.querySelector('[data-metal-name]');
+      if (metal && label.textContent !== metal.dataset.label) { label.textContent = metal.dataset.label; if (!still()) label.animate([{ opacity: 0 }, { opacity: 1 }], { duration: slow(0.8), easing: 'ease' }); }
+      wall();
     }
     stone(src) {
       const box = this.svg.querySelector('[data-stone]');
@@ -186,7 +239,6 @@
     const stone = e.target.closest('[data-wall-month]');
     if (stone) document.dispatchEvent(new CustomEvent('month:pick', { detail: { month: stone.dataset.wallMonth, source: null } }));
   });
-  const wall = () => document.querySelectorAll('[data-wall-month]').forEach((el) => el.setAttribute('aria-pressed', el.dataset.wallMonth === root.dataset.month));
   customElements.define('stone-wall', class extends HTMLElement { connectedCallback() { wall(); } });
   document.addEventListener('month:change', wall);
 })();

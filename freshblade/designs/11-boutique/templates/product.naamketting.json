@@ -5,13 +5,34 @@
       "settings": {
         "example": "Mila",
         "max_letters": 12,
-        "bar": "Gratis verzending in de Benelux",
+        "bar": "Gratis verzending in NL & BE",
         "text": "<p>Je eigen naam, die van je kind of van iemand die je mist. In fijne letters, met een druppel in de kleur van een geboortemaand.</p>",
         "preview_note": "Gemaakt op de computer. In het echt kunnen letters en steen iets anders zijn.",
         "max_media": 6,
         "start": "photo"
       },
       "blocks": {
+        "b1": {
+          "type": "badge",
+          "settings": {
+            "text": "Roestvrij staal",
+            "icon": "adjust"
+          }
+        },
+        "b2": {
+          "type": "badge",
+          "settings": {
+            "text": "Met jouw naam",
+            "icon": "pen"
+          }
+        },
+        "b3": {
+          "type": "badge",
+          "settings": {
+            "text": "Gratis verzending",
+            "icon": "truck"
+          }
+        },
         "f1": {
           "type": "fold",
           "settings": {
@@ -35,6 +56,9 @@
         }
       },
       "block_order": [
+        "b1",
+        "b2",
+        "b3",
         "f1",
         "f2",
         "f3"
@@ -91,7 +115,8 @@
         "before": "",
         "after": ", altijd dicht bij je",
         "text": "<p>De naam loopt schuin naar de steen toe, zodat ze samen één geheel vormen. Typ bovenaan een andere naam en kijk hoe hij hier verandert.</p>"
-      }
+      },
+      "disabled": true
     },
     "ideas": {
       "type": "name-ideas",
@@ -142,7 +167,8 @@
       "settings": {
         "heading": "Twaalf maanden, twaalf stenen",
         "text": "<p>Tik op een steen en zie hem meteen aan je ketting hangen.</p>"
-      }
+      },
+      "disabled": true
     },
     "steps": {
       "type": "steps",
@@ -180,7 +206,8 @@
         "s1",
         "s2",
         "s3"
-      ]
+      ],
+      "disabled": true
     },
     "reviews": {
       "type": "reviews",
@@ -206,8 +233,8 @@
     "quality",
     "stones",
     "steps",
-    "pair",
     "reviews",
+    "pair",
     "faq"
   ]
 }

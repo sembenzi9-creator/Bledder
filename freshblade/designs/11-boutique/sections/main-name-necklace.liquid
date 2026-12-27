@@ -18,11 +18,11 @@
   endif
 -%}
 <section class="product lux" id="maak-je-ketting">
-  <name-form class="lux__inner" data-empty="{{ 'name.empty' | t | escape }}" data-wrong="{{ 'name.wrong' | t | escape }}" data-example="{{ section.settings.example | escape }}" {% if product.selected_variant %}data-explicit{% endif %}>
+  <name-form class="lux__inner" data-empty="{{ 'name.empty' | t | escape }}" data-wrong="{{ 'name.wrong' | t | escape }}" data-choose-first="{{ 'name.choose_first' | t | escape }}" data-example="{{ section.settings.example | escape }}" data-picker {% if product.selected_variant %}data-explicit data-picked{% endif %}>
     <script type="application/json" data-variants>[
       {%- for variant in product.variants -%}
         {%- capture m -%}{%- render 'month-number', value: variant.option2 -%}{%- endcapture -%}{%- assign m = m | strip -%}{%- assign key = 'months.m' | append: m -%}
-        {%- capture price -%}{%- render 'price', variant: variant -%}{%- endcapture -%}
+        {%- capture price -%}{%- render 'price-save', variant: variant -%}{%- endcapture -%}
         {"id": {{ variant.id }}, "month": {{ m | json }}, "metal": "{% if variant.option1 contains 'ilver' %}silver{% else %}gold{% endif %}", "title": {% capture full %}{{ key | t }}, {% assign tone = 'name.tones.m' | append: m %}{{ tone | t }}{% endcapture %}{{ full | json }}, "colour": "", "available": {{ variant.available | json }}, "cents": {{ variant.price }}, "price": {{ price | json }}}{% unless forloop.last %},{% endunless %}
       {%- endfor -%}
     ]</script>
@@ -39,10 +39,12 @@
     {%- assign first = 0 -%}{%- if count > 0 and section.settings.start == 'photo' -%}{%- assign first = 1 -%}{%- endif -%}
     <div class="lux__media">
       <div class="lux__frame">
-        <div class="stage lux__stage" data-stage data-view="{{ first }}" style="background-image: url('{{ 'podium.webp' | asset_url }}')">
+        <div class="stage lux__stage" data-stage data-view="{{ first }}" {% if first == 0 %}data-example{% endif %} style="background-image: url('{{ 'podium.webp' | asset_url }}')">
           {%- render 'necklace', uid: section.id, name: section.settings.example, month: month -%}
           {%- render 'stage' -%}
           {{ photos }}
+          {%- capture badges -%}{%- for block in section.blocks -%}{%- if block.type == 'badge' and block.settings.text != blank -%}<li {{ block.shopify_attributes }}>{%- render 'icon', name: block.settings.icon -%}{{ block.settings.text | escape }}</li>{%- endif -%}{%- endfor -%}{%- endcapture -%}
+          {%- if badges != blank -%}<ul class="lux__badges" role="list">{{ badges }}</ul>{%- endif -%}
           {%- if section.settings.preview_note != blank -%}<p class="lux__note">{{ section.settings.preview_note | escape }}</p>{%- endif -%}
         </div>
       </div>
@@ -62,24 +64,35 @@
       {%- form 'product', product, id: 'name-form', novalidate: 'novalidate' -%}
         <div class="lux__title">
           <h1>{{ product.title }}</h1>
-          <p class="price" data-price>{%- render 'price', variant: current -%}</p><p class="small">{{ 'product.tax' | t }}</p>
+          <div class="product__price"><p class="price" data-price>{%- render 'price-save', variant: current -%}</p><p class="small">{{ 'product.tax' | t }}</p></div>
         </div>
-        <div class="rte lux__intro">{%- if section.settings.text != blank -%}{{ section.settings.text }}{%- else -%}{{ product.description }}{%- endif -%}</div>
         <input type="hidden" name="id" value="{{ current.id }}">
-        <div class="lux__name">
-          <label for="Name-{{ section.id }}">{{ 'name.label' | t }}</label>
-          <input type="text" id="Name-{{ section.id }}" name="properties[{{ 'name.line' | t }}]" maxlength="{{ section.settings.max_letters }}" autocomplete="off" autocapitalize="words" spellcheck="false" required placeholder="{{ section.settings.example | escape }}" aria-describedby="NameHint-{{ section.id }}" data-name>
-          <p class="small" id="NameHint-{{ section.id }}">{{ 'name.hint' | t }}</p><p class="small lux__count"><span data-used>0</span> {{ 'name.count' | t: count: section.settings.max_letters }}</p>
-          <p class="form-error" role="alert" data-error hidden></p>
-        </div>
-        <div class="product__picker"><p class="product__month" aria-live="polite">{{ 'name.stone' | t }}: <small data-title>{{ month_key | t }}, {% assign tone = 'name.tones.m' | append: month %}{{ tone | t }}</small></p>{%- render 'drop-picker', uid: section.id, month: month -%}</div>
         <fieldset class="metals">
-          <legend class="visually-hidden">{{ 'name.metal' | t }}</legend>
-          <label><input type="radio" name="kleur" id="Metal-gold" value="gold" data-metal-pick {% unless silver %}checked{% endunless %}><span><i class="metal metal--gold"></i>{{ 'name.gold' | t }}</span></label>
-          <label><input type="radio" name="kleur" id="Metal-silver" value="silver" data-metal-pick {% if silver %}checked{% endif %}><span><i class="metal metal--silver"></i>{{ 'name.silver' | t }}</span></label>
+          <legend>{{ 'name.metal' | t }}: <span data-metal-name>{% if silver %}{{ 'name.silver' | t }}{% else %}{{ 'name.gold' | t }}{% endif %}</span></legend>
+          <label><input type="radio" name="kleur" id="Metal-gold" value="gold" data-metal-pick data-label="{{ 'name.gold' | t | escape }}" {% unless silver %}checked{% endunless %}><i class="metal metal--gold"></i><span class="visually-hidden">{{ 'name.gold' | t }}</span></label>
+          <label><input type="radio" name="kleur" id="Metal-silver" value="silver" data-metal-pick data-label="{{ 'name.silver' | t | escape }}" {% if silver %}checked{% endif %}><i class="metal metal--silver"></i><span class="visually-hidden">{{ 'name.silver' | t }}</span></label>
         </fieldset>
+        <div class="lux__stone">
+          <p class="lux__label" id="StoneLabel-{{ section.id }}">{{ 'name.birthstone' | t }}: <span aria-hidden="true">*</span></p>
+          {%- assign file = month | prepend: '0' | slice: -2, 2 | prepend: 'druppel-' | append: '.webp' -%}
+          <button type="button" class="pickstone" id="StoneButton-{{ section.id }}" data-open="Stenen-{{ section.id }}" data-stone-button aria-haspopup="dialog" aria-labelledby="StoneLabel-{{ section.id }} StoneButton-{{ section.id }}" aria-describedby="StoneError-{{ section.id }}">
+            <span class="pickstone__empty">{{ 'name.choose' | t }}</span>
+            <span class="pickstone__full"><img src="{{ file | asset_url }}" width="360" height="480" alt="" data-stone-image><span data-title>{{ month_key | t }}, {% assign tone = 'name.tones.m' | append: month %}{{ tone | t }}</span><span class="pickstone__edit">{{ 'name.change' | t }}</span></span>
+          </button>
+          <p class="form-error" id="StoneError-{{ section.id }}" role="alert" data-stone-error hidden></p>
+        </div>
+        <div class="lux__name">
+          <label class="lux__label" for="Name-{{ section.id }}">{{ 'name.field' | t }}: <span aria-hidden="true">*</span></label>
+          <div class="lux__line">
+            <input type="text" id="Name-{{ section.id }}" name="properties[{{ 'name.line' | t }}]" maxlength="{{ section.settings.max_letters }}" autocomplete="off" autocapitalize="words" spellcheck="false" required placeholder="{{ 'name.placeholder' | t }}" aria-describedby="NameHint-{{ section.id }}" data-name>
+            <span class="lux__count"><span data-used>0</span>/{{ section.settings.max_letters }}</span>
+          </div>
+          <p class="form-error" role="alert" data-error hidden></p>
+          <p class="small" id="NameHint-{{ section.id }}">{{ 'name.hint' | t }}</p>
+        </div>
         <div class="product__buy">{%- render 'buy-button', variant: current -%}</div>
-        {%- if section.settings.bar != blank -%}<p class="lux__bar">{{ section.settings.bar | escape }}</p>{%- endif -%}
+        {%- if section.settings.bar != blank -%}<p class="product__bar">{%- render 'icon', name: 'truck' -%}{{ section.settings.bar | escape }}</p>{%- endif -%}
+        <div class="rte lux__intro">{%- if section.settings.text != blank -%}{{ section.settings.text }}{%- else -%}{{ product.description }}{%- endif -%}</div>
         {%- for block in section.blocks -%}
           {%- case block.type -%}
             {%- when '@app' -%}{% render block %}
@@ -88,6 +101,8 @@
         {%- endfor -%}
       {%- endform -%}
     </div>
+    {%- assign panel = 'Stenen-' | append: section.id -%}
+    {%- render 'stone-panel', id: panel, month: month, picked: product.selected_variant -%}
   </name-form>
 </section>
 <script type="application/ld+json">{{ product | structured_data }}</script>
@@ -98,5 +113,6 @@
   { "type": "select", "id": "start", "label": "Wat staat er eerst in beeld", "default": "photo", "options": [ { "value": "photo", "label": "De eerste productfoto" }, { "value": "name", "label": "De ketting met een naam" } ], "info": "Zodra een klant een naam typt of een steen kiest, komt de ketting met die naam in beeld." },
   { "type": "range", "id": "max_media", "label": "Hoeveel productfoto's tonen", "min": 0, "max": 12, "step": 1, "default": 6, "info": "Foto's die bij een kleur horen (goud of zilver) worden overgeslagen." } ],
   "blocks": [ { "type": "@app" },
+    { "type": "badge", "name": "Label op de foto", "limit": 3, "settings": [ { "type": "text", "id": "text", "label": "Tekst", "info": "Kort, en alleen wat echt klopt." }, { "type": "select", "id": "icon", "label": "Icoon", "default": "gem", "options": [ { "value": "adjust", "label": "Schakels" }, { "value": "pen", "label": "Pen" }, { "value": "truck", "label": "Bezorgauto" }, { "value": "gem", "label": "Steen" }, { "value": "gift", "label": "Cadeau" }, { "value": "return", "label": "Terugsturen" } ] } ] },
     { "type": "fold", "name": "Uitklapper", "settings": [ { "type": "text", "id": "heading", "label": "Kop" }, { "type": "richtext", "id": "text", "label": "Tekst" } ] } ] }
 {% endschema %}

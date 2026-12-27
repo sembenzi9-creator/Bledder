@@ -1,0 +1,6 @@
+{%- comment -%} Prijs, met een label als er in Shopify een hogere vergelijkingsprijs staat. Gebruik: render 'price-save', variant: variant {%- endcomment -%}
+{%- render 'price', variant: variant -%}
+{%- if variant.compare_at_price > variant.price -%}
+  {%- assign percent = variant.compare_at_price | minus: variant.price | times: 100.0 | divided_by: variant.compare_at_price | round -%}
+  <span class="save">{{ 'product.save' | t: percent: percent }}</span>
+{%- endif -%}

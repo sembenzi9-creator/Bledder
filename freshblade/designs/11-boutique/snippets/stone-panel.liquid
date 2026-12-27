@@ -1,0 +1,16 @@
+{%- comment -%} Paneel van rechts met twaalf stenen. Gebruik: render 'stone-panel', id: 'Stenen', month: '5', picked: true {%- endcomment -%}
+<dialog class="drawer stonepanel" id="{{ id }}" aria-labelledby="{{ id }}-kop">
+  <div class="stonepanel__head">
+    <h2 id="{{ id }}-kop">{{ 'name.choose' | t }}</h2>
+    <button class="iconbtn" type="button" data-close aria-label="{{ 'accessibility.close' | t }}">{%- render 'icon', name: 'close' -%}</button>
+  </div>
+  <ul class="stonepanel__list" role="list">
+    {%- for n in (1..12) -%}
+      {%- assign m = n | append: '' -%}{%- assign long_key = 'months.m' | append: m -%}{%- assign short_key = 'months.short.m' | append: m -%}{%- assign tone_key = 'name.tones.m' | append: m -%}
+      {%- assign file = m | prepend: '0' | slice: -2, 2 | prepend: 'druppel-' | append: '.webp' -%}
+      <li><button type="button" class="stonecard" data-stone-pick="{{ m }}" aria-pressed="{% if picked and m == month %}true{% else %}false{% endif %}">
+        <span class="stonecard__stone"><img src="{{ file | asset_url }}" width="360" height="480" alt="" loading="lazy"></span>
+        <span class="visually-hidden">{{ long_key | t }}, {{ tone_key | t }}</span><span aria-hidden="true">{{ short_key | t | capitalize }} – {{ tone_key | t | capitalize }}</span></button></li>
+    {%- endfor -%}
+  </ul>
+</dialog>

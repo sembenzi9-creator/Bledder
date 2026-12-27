@@ -25,7 +25,7 @@ export function createSite({ Liquid, Tokenizer, files, content, base }) {
   const make = (p) => {
   const product = { id: p.id, title: p.title, handle: p.handle, url: `/products/${p.handle}`, type: '', vendor: content.shop.name, object_type: 'product',
     options: p.options, description: '', template_suffix: p.template_suffix || '', has_only_default_variant: false, price_varies: false, available: true };
-  product.variants = p.variants.map((v) => ({ ...v, featured_image: { ...image(v.image, ''), attached_to_variant: true }, featured_media: { id: v.image, media_type: 'image', preview_image: image(v.image, '') }, compare_at_price: null, url: `${product.url}?variant=${v.id}`, product }));
+  product.variants = p.variants.map((v) => ({ ...v, featured_image: { ...image(v.image, ''), attached_to_variant: true }, featured_media: { id: v.image, media_type: 'image', preview_image: image(v.image, '') }, compare_at_price: v.compare_at_price || null, url: `${product.url}?variant=${v.id}`, product }));
   product.price = product.price_min = product.variants[0].price;
   product.selected_or_first_available_variant = product.variants.find((v) => v.available) || product.variants[0];
   const eigen = [...new Set(p.variants.map((v) => v.image))];  // in Shopify staat elke foto er een keer in
