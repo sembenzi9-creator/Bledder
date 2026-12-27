@@ -1,0 +1,13 @@
+{%- comment -%} Twaalf grote stenen. Tikken kiest de maand voor de hele pagina. {%- endcomment -%}
+<section class="wall">
+  <div class="wall__head"><h2>{{ section.settings.heading | escape }}</h2><div class="rte">{{ section.settings.text }}</div></div>
+  <stone-wall>
+    {%- for n in (1..12) -%}
+      {%- assign m = n | append: '' -%}{%- assign key = 'months.m' | append: m -%}{%- assign tone = 'name.tones.m' | append: m -%}{%- assign file = m | prepend: '0' | slice: -2, 2 | prepend: 'druppel-' | append: '.webp' -%}
+      <button type="button" data-wall-month="{{ m }}" aria-pressed="false"><img src="{{ file | asset_url }}" width="360" height="480" alt="" loading="lazy"><strong>{{ key | t }}</strong><span>{{ tone | t }}</span></button>
+    {%- endfor -%}
+  </stone-wall>
+</section>
+{% schema %}
+{ "name": "Twaalf stenen", "settings": [ { "type": "text", "id": "heading", "label": "Kop", "default": "Twaalf maanden, twaalf stenen" }, { "type": "richtext", "id": "text", "label": "Tekst" } ], "presets": [ { "name": "Twaalf stenen" } ] }
+{% endschema %}

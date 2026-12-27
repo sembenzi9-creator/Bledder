@@ -17,42 +17,46 @@
     assign silver = true
   endif
 -%}
-<section class="product">
-  <name-form class="product__inner" data-empty="{{ 'name.empty' | t | escape }}" data-wrong="{{ 'name.wrong' | t | escape }}" data-example="{{ section.settings.example | escape }}" {% if product.selected_variant %}data-explicit{% endif %}>
+<section class="product lux" id="maak-je-ketting">
+  <name-form class="lux__inner" data-empty="{{ 'name.empty' | t | escape }}" data-wrong="{{ 'name.wrong' | t | escape }}" data-example="{{ section.settings.example | escape }}" {% if product.selected_variant %}data-explicit{% endif %}>
     <script type="application/json" data-variants>[
       {%- for variant in product.variants -%}
         {%- capture m -%}{%- render 'month-number', value: variant.option2 -%}{%- endcapture -%}{%- assign m = m | strip -%}{%- assign key = 'months.m' | append: m -%}
         {%- capture price -%}{%- render 'price', variant: variant -%}{%- endcapture -%}
-        {"id": {{ variant.id }}, "month": {{ m | json }}, "metal": "{% if variant.option1 contains 'ilver' %}silver{% else %}gold{% endif %}", "title": {{ key | t | json }}, "colour": "", "available": {{ variant.available | json }}, "cents": {{ variant.price }}, "price": {{ price | json }}}{% unless forloop.last %},{% endunless %}
+        {"id": {{ variant.id }}, "month": {{ m | json }}, "metal": "{% if variant.option1 contains 'ilver' %}silver{% else %}gold{% endif %}", "title": {% capture full %}{{ key | t }}, {% assign tone = 'name.tones.m' | append: m %}{{ tone | t }}{% endcapture %}{{ full | json }}, "colour": "", "available": {{ variant.available | json }}, "cents": {{ variant.price }}, "price": {{ price | json }}}{% unless forloop.last %},{% endunless %}
       {%- endfor -%}
     ]</script>
-    <div class="mosaic">
-      <div class="necklace-stage">{%- render 'necklace', uid: section.id, name: section.settings.example, month: month -%}</div>
-      {%- if section.settings.preview_note != blank -%}<p class="necklace-note">{{ section.settings.preview_note | escape }}</p>{%- endif -%}
+    <div class="lux__media">
+      <div class="stage lux__stage" style="background-image: url('{{ 'podium.webp' | asset_url }}')">
+        {%- render 'necklace', uid: section.id, name: section.settings.example, month: month -%}
+        {%- render 'stage' -%}
+        {%- if section.settings.preview_note != blank -%}<p class="lux__note">{{ section.settings.preview_note | escape }}</p>{%- endif -%}
+      </div>
       {%- assign loose = 0 -%}{%- capture photos -%}{%- if section.settings.max_media > 0 -%}{%- for media in product.media offset: section.settings.skip_media limit: section.settings.max_media -%}{%- if media.media_type == 'image' -%}{%- assign loose = loose | plus: 1 -%}<div><img src="{{ media | image_url: width: 900 }}" width="{{ media.preview_image.width }}" height="{{ media.preview_image.height }}" alt="{{ media.alt | escape }}" loading="lazy"></div>{%- endif -%}{%- endfor -%}{%- endif -%}{%- endcapture -%}
       {%- if loose > 0 -%}<div class="mosaic__grid" tabindex="0" role="group" aria-label="{{ 'accessibility.gallery' | t }}">{{ photos }}</div>{%- endif -%}
     </div>
-    <div class="product__info">
+    <div class="product__info lux__panel">
       {%- form 'product', product, id: 'name-form', novalidate: 'novalidate' -%}
-        <h1>{{ product.title }}</h1>
-        <div class="product__price"><p class="price" data-price>{%- render 'price', variant: current -%}</p><p class="small">{{ 'product.tax' | t }}</p></div>
+        <div class="lux__title">
+          <h1>{{ product.title }}</h1>
+          <p class="price" data-price>{%- render 'price', variant: current -%}</p><p class="small">{{ 'product.tax' | t }}</p>
+        </div>
+        <div class="rte lux__intro">{%- if section.settings.text != blank -%}{{ section.settings.text }}{%- else -%}{{ product.description }}{%- endif -%}</div>
         <input type="hidden" name="id" value="{{ current.id }}">
-        <div class="namefield">
+        <div class="lux__name">
           <label for="Name-{{ section.id }}">{{ 'name.label' | t }}</label>
           <input type="text" id="Name-{{ section.id }}" name="properties[{{ 'name.line' | t }}]" maxlength="{{ section.settings.max_letters }}" autocomplete="off" autocapitalize="words" spellcheck="false" required placeholder="{{ section.settings.example | escape }}" aria-describedby="NameHint-{{ section.id }}" data-name>
-          <p class="small" id="NameHint-{{ section.id }}">{{ 'name.hint' | t: count: section.settings.max_letters }}</p>
+          <p class="small" id="NameHint-{{ section.id }}">{{ 'name.hint' | t }}</p><p class="small lux__count"><span data-used>0</span> {{ 'name.count' | t: count: section.settings.max_letters }}</p>
           <p class="form-error" role="alert" data-error hidden></p>
         </div>
+        <div class="product__picker"><p class="product__month" aria-live="polite">{{ 'name.stone' | t }}: <small data-title>{{ month_key | t }}, {% assign tone = 'name.tones.m' | append: month %}{{ tone | t }}</small></p>{%- render 'drop-picker', uid: section.id, month: month -%}</div>
         <fieldset class="metals">
-          <legend>{{ 'name.metal' | t }}</legend>
+          <legend class="visually-hidden">{{ 'name.metal' | t }}</legend>
           <label><input type="radio" name="kleur" id="Metal-gold" value="gold" data-metal-pick {% unless silver %}checked{% endunless %}><span><i class="metal metal--gold"></i>{{ 'name.gold' | t }}</span></label>
           <label><input type="radio" name="kleur" id="Metal-silver" value="silver" data-metal-pick {% if silver %}checked{% endif %}><span><i class="metal metal--silver"></i>{{ 'name.silver' | t }}</span></label>
         </fieldset>
-        <div class="product__picker"><p class="product__month" aria-live="polite">{{ 'name.stone' | t }}: <small data-title>{{ month_key | t }}</small></p>{%- render 'drop-picker', uid: section.id, month: month -%}</div>
         <div class="product__buy">{%- render 'buy-button', variant: current -%}</div>
-        {%- if section.settings.bar != blank -%}<p class="product__bar">{%- render 'icon', name: 'truck' -%}{{ section.settings.bar | escape }}</p>{%- endif -%}
-        <ul class="product__points" role="list">{%- for block in section.blocks -%}{%- if block.type == 'point' -%}<li {{ block.shopify_attributes }}>{%- render 'icon', name: block.settings.icon -%}<strong>{{ block.settings.title | escape }}</strong><span>{{ block.settings.text | escape }}</span></li>{%- endif -%}{%- endfor -%}</ul>
-        <div class="rte product__text">{%- if section.settings.text != blank -%}{{ section.settings.text }}{%- else -%}{{ product.description }}{%- endif -%}</div>
+        {%- if section.settings.bar != blank -%}<p class="lux__bar">{{ section.settings.bar | escape }}</p>{%- endif -%}
         {%- for block in section.blocks -%}
           {%- case block.type -%}
             {%- when '@app' -%}{% render block %}
@@ -70,6 +74,5 @@
   { "type": "text", "id": "preview_note", "label": "Tekst onder het voorbeeld" }, { "type": "text", "id": "bar", "label": "Balk onder de knop" }, { "type": "richtext", "id": "text", "label": "Omschrijving", "info": "Leeg laten toont de omschrijving van het product." },
   { "type": "range", "id": "skip_media", "label": "Productfoto's overslaan", "min": 0, "max": 10, "step": 1, "default": 2, "info": "De eerste twee zijn het getekende voorbeeld in goud en zilver." }, { "type": "range", "id": "max_media", "label": "Hoeveel productfoto's tonen", "min": 0, "max": 12, "step": 1, "default": 0, "info": "Zet dit pas aan als er eigen foto's bij het product staan." } ],
   "blocks": [ { "type": "@app" },
-    { "type": "point", "name": "Pluspunt", "settings": [ { "type": "text", "id": "title", "label": "Titel" }, { "type": "text", "id": "text", "label": "Tekst" }, { "type": "select", "id": "icon", "label": "Icoon", "default": "gem", "options": [ { "value": "truck", "label": "Bezorging" }, { "value": "return", "label": "Retour" }, { "value": "adjust", "label": "Verstelbaar" }, { "value": "gem", "label": "Steen" }, { "value": "gift", "label": "Cadeau" } ] } ] },
     { "type": "fold", "name": "Uitklapper", "settings": [ { "type": "text", "id": "heading", "label": "Kop" }, { "type": "richtext", "id": "text", "label": "Tekst" } ] } ] }
 {% endschema %}

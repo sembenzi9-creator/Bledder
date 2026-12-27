@@ -1,0 +1,9 @@
+{%- comment -%} Grote close-up van de ketting, met de naam die de klant bovenaan typt. {%- endcomment -%}
+{%- capture month -%}{%- render 'start-month' -%}{%- endcapture -%}{%- assign month = month | strip -%}
+<section class="closeup">
+  <div class="closeup__text"><h2>{{ section.settings.before | escape }}<span data-name-echo>{{ section.settings.example | escape }}</span>{{ section.settings.after | escape }}</h2><div class="rte">{{ section.settings.text }}</div></div>
+  <name-form class="closeup__view" data-follow data-example="{{ section.settings.example | escape }}">{%- render 'necklace', uid: section.id, name: section.settings.example, month: month, view: '150 300 700 720' -%}</name-form>
+</section>
+{% schema %}
+{ "name": "Naam van dichtbij", "settings": [ { "type": "text", "id": "example", "label": "Voorbeeldnaam", "default": "Mila" }, { "type": "text", "id": "before", "label": "Tekst voor de naam" }, { "type": "text", "id": "after", "label": "Tekst na de naam", "default": ", altijd dicht bij je" }, { "type": "richtext", "id": "text", "label": "Tekst" } ], "presets": [ { "name": "Naam van dichtbij" } ] }
+{% endschema %}

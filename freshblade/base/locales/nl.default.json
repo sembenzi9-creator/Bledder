@@ -152,7 +152,7 @@
   },
   "name": {
     "label": "Welke naam?",
-    "hint": "Maximaal {{ count }} letters. We nemen de naam precies over zoals je hem typt.",
+    "hint": "We nemen de naam precies over zoals je hem typt.",
     "empty": "Vul eerst de naam in.",
     "wrong": "Gebruik alleen letters, spaties en streepjes.",
     "metal": "Kleur",
@@ -161,6 +161,21 @@
     "stone": "Steen",
     "month": "Kies een geboortemaand",
     "example": "Voorbeeld van de ketting met de naam {{ name }}",
-    "line": "Naam"
+    "line": "Naam",
+    "count": "van {{ count }}",
+    "tones": {
+      "m1": "granaatrood",
+      "m2": "diep paars",
+      "m3": "zeeblauw",
+      "m4": "helder wit",
+      "m5": "smaragdgroen",
+      "m6": "violet",
+      "m7": "robijnrood",
+      "m8": "olijfgroen",
+      "m9": "saffierblauw",
+      "m10": "zachtroze",
+      "m11": "honinggeel",
+      "m12": "helderblauw"
+    }
   }
 }

@@ -6,26 +6,10 @@
         "example": "Mila",
         "max_letters": 12,
         "bar": "Gratis verzending in Nederland",
-        "text": "<p>Een naam die je bij je draagt, met een druppel in de kleur van een geboortemaand. Je eigen naam, die van je kind of van iemand die je mist.</p>",
-        "preview_note": "Dit is een getekend voorbeeld. De letters en de steen kunnen er in het echt iets anders uitzien."
+        "text": "<p>Je eigen naam, die van je kind of van iemand die je mist. In fijne letters, met een druppel in de kleur van een geboortemaand.</p>",
+        "preview_note": "Getekend voorbeeld. De letters en de steen kunnen er in het echt iets anders uitzien."
       },
       "blocks": {
-        "p1": {
-          "type": "point",
-          "settings": {
-            "title": "Met jouw naam",
-            "text": "Speciaal voor jou gemaakt",
-            "icon": "gift"
-          }
-        },
-        "p2": {
-          "type": "point",
-          "settings": {
-            "title": "Geboortesteen",
-            "text": "In de kleur van je maand",
-            "icon": "gem"
-          }
-        },
         "f1": {
           "type": "fold",
           "settings": {
@@ -49,8 +33,6 @@
         }
       },
       "block_order": [
-        "p1",
-        "p2",
         "f1",
         "f2",
         "f3"
@@ -99,10 +81,112 @@
         "q2",
         "q3"
       ]
+    },
+    "closeup": {
+      "type": "name-closeup",
+      "settings": {
+        "example": "Mila",
+        "before": "",
+        "after": ", altijd dicht bij je",
+        "text": "<p>De naam loopt schuin naar de steen toe, zodat ze samen één geheel vormen. Typ bovenaan een andere naam en kijk hoe hij hier verandert.</p>"
+      }
+    },
+    "ideas": {
+      "type": "name-ideas",
+      "settings": {
+        "heading": "Voor wie maak je hem?",
+        "button": "Begin met dit voorbeeld"
+      },
+      "blocks": {
+        "i1": {
+          "type": "idea",
+          "settings": {
+            "name": "Noor",
+            "month": 3,
+            "metal": "gold",
+            "title": "Voor een geboorte",
+            "text": "De naam van je kindje, met de steen van de maand waarin het geboren is."
+          }
+        },
+        "i2": {
+          "type": "idea",
+          "settings": {
+            "name": "Oma",
+            "month": 10,
+            "metal": "gold",
+            "title": "Voor oma",
+            "text": "Met de naam die alleen de kleinkinderen haar geven."
+          }
+        },
+        "i3": {
+          "type": "idea",
+          "settings": {
+            "name": "Lotte",
+            "month": 6,
+            "metal": "silver",
+            "title": "Voor je beste vriendin",
+            "text": "Haar naam en haar maand. Meer hoef je niet te weten."
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3"
+      ]
+    },
+    "stones": {
+      "type": "stone-wall",
+      "settings": {
+        "heading": "Twaalf maanden, twaalf stenen",
+        "text": "<p>Tik op een steen en zie hem meteen aan je ketting hangen.</p>"
+      }
+    },
+    "steps": {
+      "type": "steps",
+      "settings": {
+        "heading": "Zo werkt het",
+        "example": "Mila"
+      },
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Typ de naam",
+            "text": "Je ziet meteen hoe hij wordt.",
+            "visual": "letters"
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Kies steen en kleur",
+            "text": "Twaalf stenen, goudkleurig of zilverkleurig.",
+            "visual": "drops"
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Wij maken en versturen hem",
+            "text": "Je krijgt een e-mail zodra hij onderweg is.",
+            "visual": "free"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ]
     }
   },
   "order": [
     "main",
+    "closeup",
+    "ideas",
+    "stones",
+    "steps",
     "pair",
     "faq"
   ]

@@ -24,13 +24,23 @@
       this.addEventListener('click', (e) => { if (e.target.closest('[data-go]') && this.check(false)) { try { sessionStorage.setItem(KEEP, this.input.value.trim()); } catch (x) {} } });
       this.onMonth = (e) => { if (e.detail.source !== this) { this.tick(e.detail.month); this.choose(false); } };
       document.addEventListener('month:change', this.onMonth);
+      /* Een voorbeeld op de pagina kan de naam, steen en kleur invullen. Een close-up neemt ze juist over. */
+      this.onUse = (e) => {
+        this.input.value = e.detail.name; this.fault('');
+        const metal = this.querySelector(`[data-metal-pick][value="${e.detail.metal}"]`); if (metal) metal.checked = true;
+        this.tick(e.detail.month); this.choose(true); this.draw();
+      };
+      this.onName = (e) => { this.dataset.example = e.detail.name; this.svg.dataset.metal = e.detail.metal; this.draw(); };
+      if (this.shop) document.addEventListener('name:use', this.onUse);
+      if (this.hasAttribute('data-follow')) document.addEventListener('name:change', this.onName);
+      if (this.dataset.month) { this.month = this.dataset.month; this.svg.dataset.metal = this.dataset.metal || 'gold'; document.removeEventListener('month:change', this.onMonth); this.stone(this.stones[this.month - 1]); document.fonts.load('100px Sacramento').then(() => this.draw(), () => {}); this.draw(); return; }
       if (this.shop) try { const kept = sessionStorage.getItem(KEEP); if (kept) this.input.value = kept.slice(0, this.input.maxLength); } catch (x) {}
       if (!this.hasAttribute('data-explicit')) this.tick(root.dataset.month);
       this.choose(false);
       document.fonts.load('100px Sacramento').then(() => this.draw(), () => {});
       this.draw();
     }
-    disconnectedCallback() { document.removeEventListener('month:change', this.onMonth); }
+    disconnectedCallback() { document.removeEventListener('month:change', this.onMonth); document.removeEventListener('name:use', this.onUse); document.removeEventListener('name:change', this.onName); }
     tick(month) { const radio = this.querySelector(`[data-month-pick][value="${month}"]`); if (radio) radio.checked = true; else this.month = month; }
     fault(text) {
       const box = this.querySelector('[data-error]');
@@ -47,10 +57,10 @@
     choose(byUser) {
       const month = (this.querySelector('[data-month-pick]:checked') || {}).value || this.month || root.dataset.month;
       const metal = (this.querySelector('[data-metal-pick]:checked') || {}).value || 'gold';
-      this.svg.dataset.metal = metal;
+      if (!this.hasAttribute('data-follow')) this.svg.dataset.metal = metal;
       this.stone(this.stones[month - 1]);
       const v = this.variants.find((x) => x.month === month && x.metal === metal);
-      if (v) { this.querySelector('[name="id"]').value = v.id; this.render(v); }
+      if (v) { this.querySelector('[name="id"]').value = v.id; this.render(v); this.draw(); }
       if (byUser) document.dispatchEvent(new CustomEvent('month:pick', { detail: { month, source: this } }));
     }
     stone(src) {
@@ -67,6 +77,9 @@
     draw() {
       const typed = this.input ? this.input.value.trim() : '';
       const name = typed || this.dataset.example;
+      if (this.shop) document.dispatchEvent(new CustomEvent('name:change', { detail: { name, typed: !!typed, metal: this.svg.dataset.metal } }));
+      const counter = this.querySelector('[data-used]');
+      if (counter) counter.textContent = [...typed].length;
       const text = this.svg.querySelector('[data-letters]');
       const [first, ...rest] = [...name];
       text.replaceChildren(first);
@@ -85,4 +98,16 @@
       this.svg.setAttribute('aria-label', label.replace(was, () => name)); this.shown = name;
     }
   });
+
+  /* Naam op andere plekken van de pagina, bijvoorbeeld in een kop */
+  document.addEventListener('name:change', (e) => document.querySelectorAll('[data-name-echo]').forEach((el) => { if (el.textContent !== e.detail.name) el.textContent = e.detail.name; }));
+  document.addEventListener('click', (e) => {
+    const use = e.target.closest('[data-use]');
+    if (use) document.dispatchEvent(new CustomEvent('name:use', { detail: { name: use.dataset.use, month: use.dataset.useMonth, metal: use.dataset.useMetal } }));
+    const stone = e.target.closest('[data-wall-month]');
+    if (stone) document.dispatchEvent(new CustomEvent('month:pick', { detail: { month: stone.dataset.wallMonth, source: null } }));
+  });
+  const wall = () => document.querySelectorAll('[data-wall-month]').forEach((el) => el.setAttribute('aria-pressed', el.dataset.wallMonth === root.dataset.month));
+  customElements.define('stone-wall', class extends HTMLElement { connectedCallback() { wall(); } });
+  document.addEventListener('month:change', wall);
 })();

@@ -8,6 +8,9 @@
           {%- case block.settings.visual -%}
             {%- when 'stones' -%}
               {%- for n in (1..12) -%}{%- assign month = n | append: '' -%}{%- render 'stone', month: month, lazy: true -%}{%- endfor -%}
+            {%- when 'letters' -%}<p class="steps__name" data-name-echo>{{ section.settings.example | escape }}</p>
+            {%- when 'drops' -%}
+              {%- for n in (1..12) -%}{%- assign file = n | prepend: '0' | slice: -2, 2 | prepend: 'druppel-' | append: '.webp' -%}<img src="{{ file | asset_url }}" width="360" height="480" alt="" loading="lazy">{%- endfor -%}
             {%- when 'free' -%}<p>{{ 0 | money }}</p><span>{{ 'steps.free' | t }}</span>
             {%- when 'clasp' -%}
               {%- if product != blank -%}{%- render 'variant-image', product: product, variant: product.selected_or_first_available_variant, sizes: '(min-width: 900px) 70vw, 200vw', lazy: true -%}{%- endif -%}
@@ -21,8 +24,8 @@
 </section>
 {% schema %}
 { "name": "Zo werkt het", "settings": [
-  { "type": "text", "id": "heading", "label": "Kop", "default": "Zo werkt het" }, { "type": "product", "id": "product", "label": "Product" } ], "max_blocks": 3,
+  { "type": "text", "id": "heading", "label": "Kop", "default": "Zo werkt het" }, { "type": "product", "id": "product", "label": "Product" }, { "type": "text", "id": "example", "label": "Voorbeeldnaam", "default": "Mila" } ], "max_blocks": 3,
   "blocks": [ { "type": "step", "name": "Stap", "settings": [ { "type": "text", "id": "title", "label": "Titel" }, { "type": "text", "id": "text", "label": "Tekst" },
-    { "type": "select", "id": "visual", "label": "Beeld", "default": "stones", "options": [ { "value": "stones", "label": "Twaalf stenen" }, { "value": "free", "label": "Gratis verzending" }, { "value": "clasp", "label": "Sluiting" } ] } ] } ],
+    { "type": "select", "id": "visual", "label": "Beeld", "default": "stones", "options": [ { "value": "stones", "label": "Twaalf stenen" }, { "value": "free", "label": "Gratis verzending" }, { "value": "letters", "label": "Naam in sierletters" }, { "value": "drops", "label": "Twaalf druppels" }, { "value": "clasp", "label": "Sluiting" } ] } ] } ],
   "presets": [ { "name": "Zo werkt het" } ] }
 {% endschema %}

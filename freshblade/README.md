@@ -37,6 +37,7 @@ Dit ontwerp volgt de opbouw van de grote sieradenwinkels: maanden in tabs, hoge 
 - **Kleur**: de vlakken zijn beige voor elke maand, alleen de stenen geven kleur. Achtergrond en tekstkleur staan in de thema-editor bij Header. Het Valentijnsblok houdt de kleur van zijn eigen maand (oktober, roze).
 - **Foto's per maand**: `assets/lach-NN.webp` (homepage), `pols-NN.webp` en `bord-NN.webp` (productpagina) volgen de gekozen maand. Ze zijn gemaakt met `fotos/maak_fotos.py`. Een eigen foto kiezen op de homepage kan in de thema-editor bij Gedeelde hero.
 - **Naamketting**: eigen productpagina (`templates/product.naamketting.json`, sectie `main-name-necklace`). De naam gaat als regeleigenschap `Naam` mee in de bestelling. Ook te proberen op de homepage (`name-teaser`). De ketting is zelf getekend (`snippets/necklace.liquid`, stenen uit `fotos/maak_druppels.py`).
+  - De pagina heeft ook een grote close-up met de getypte naam (`name-closeup`), voorbeelden (`name-ideas`), een muur met twaalf stenen (`stone-wall`) en stappen. De stenen komen uit een programma dat lichtstralen door een geslepen druppel volgt.
   - Gebruik de foto's van de leverancier NIET: het zijn de productfoto's van een concurrent (Olivia Jewelry). Daarom staat het aantal productfoto's op 0 tot er eigen foto's zijn.
   - Nog uitzoeken bij CJ: hoeveel letters mogen, welke tekens en welk lettertype, lengte van de ketting, en hoe de naam bij een bestelling bij CJ terechtkomt.
 - **Valentijnsblok**: verdwijnt vanzelf na 26 januari 2027. De datum staat in de sectie Cadeau.
