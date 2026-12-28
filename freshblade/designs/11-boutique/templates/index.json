@@ -254,6 +254,15 @@
         "example": "Mila",
         "max_letters": 12
       }
+    },
+    "tennis": {
+      "type": "row-teaser",
+      "settings": {
+        "heading": "Nieuw: de tennisarmband",
+        "text": "<p>Eén fijne rij steentjes, helemaal in de kleur van je geboortemaand. Kies een steen en zie hem veranderen.</p>",
+        "button": "Bekijk de armband",
+        "photo_side": "right"
+      }
     }
   },
   "order": [
@@ -262,6 +271,7 @@
     "trust",
     "tabs",
     "banners",
+    "tennis",
     "naam",
     "duo",
     "anatomy",

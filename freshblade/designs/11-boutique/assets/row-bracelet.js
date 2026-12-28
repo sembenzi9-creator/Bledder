@@ -1,9 +1,31 @@
-/* Tennisarmband: kies een maand en een kleur, de grote foto verandert langzaam mee. De foto's en het vegen komen van de naamketting. */
+/* Tennisarmband op de productpagina en op de homepage */
 (() => {
-  const Base = customElements.get('name-form');
-  if (!Base || customElements.get('row-form')) return;
   const root = document.documentElement;
 
+  /* Homepage: kies een steen, dan volgt de rest van de pagina. De foto wisselt langzaam via month-image. */
+  if (!customElements.get('row-teaser')) customElements.define('row-teaser', class extends HTMLElement {
+    connectedCallback() {
+      if (!this.variants) {
+        this.variants = JSON.parse(this.querySelector('[data-variants]').textContent);
+        this.addEventListener('change', (e) => { if (e.target.matches('[data-month-pick]')) document.dispatchEvent(new CustomEvent('month:pick', { detail: { month: e.target.value, source: null } })); });
+        this.follow = () => {
+          const v = this.variants.find((x) => x.month === root.dataset.month);
+          if (!v) return;
+          this.querySelector(`[data-month-pick][value="${v.month}"]`).checked = true;
+          const title = this.querySelector('[data-title]');
+          if (title.textContent !== v.title) title.textContent = v.title;
+          this.querySelectorAll('[data-row-go]').forEach((a) => { a.href = v.url; });
+        };
+      }
+      document.addEventListener('month:change', this.follow);
+      this.follow();
+    }
+    disconnectedCallback() { document.removeEventListener('month:change', this.follow); }
+  });
+
+  /* Productpagina: kies een maand en een kleur, de grote foto verandert langzaam mee. De foto's en het vegen komen van de naamketting. */
+  const Base = customElements.get('name-form');
+  if (!Base || customElements.get('row-form')) return;
   customElements.define('row-form', class extends Base {
     connectedCallback() {
       if (this.ready) return;

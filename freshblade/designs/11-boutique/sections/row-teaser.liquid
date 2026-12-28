@@ -1,0 +1,49 @@
+{%- comment -%} De tennisarmband op de homepage: kies een steen en de armband krijgt langzaam die kleur. {%- endcomment -%}
+{%- assign product = section.settings.product | default: settings.row_product -%}
+{%- if product != blank -%}
+  {%- capture month -%}{%- render 'start-month' -%}{%- endcapture -%}{%- assign month = month | strip -%}
+  {%- assign current = product.selected_or_first_available_variant -%}{%- assign comma = '' -%}
+  {%- capture list -%}
+    {%- for variant in product.variants -%}
+      {%- assign last = variant.option1 | downcase | split: ' ' | last -%}
+      {%- if last == 'gold' -%}
+        {%- capture m -%}{%- render 'month-number', value: variant.option1 -%}{%- endcapture -%}{%- assign m = m | strip -%}{%- assign key = 'months.m' | append: m -%}{%- assign tone = 'row.tones.m' | append: m -%}
+        {%- if m == month -%}{%- assign current = variant -%}{%- endif -%}
+        {%- capture full -%}{{ key | t }}, {{ tone | t }}{%- endcapture -%}{%- assign pic = variant.featured_media | default: product.featured_media -%}
+        {{ comma }}{"id": {{ variant.id }}, "month": {{ m | json }}, "title": {{ full | json }}, "url": {{ variant.url | json }}, "image": {{ pic | image_url: width: 1400 | json }}, "alt": {{ product.title | append: ', ' | append: full | json }}}
+        {%- assign comma = ',' -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- assign month_key = 'months.m' | append: month -%}{%- assign tone_key = 'row.tones.m' | append: month -%}{%- assign photo = current.featured_media | default: product.featured_media -%}
+  {%- capture gems -%}{%- if section.settings.stones != blank -%}{{ section.settings.stones | image_url: width: 1536 }}{%- else -%}{{ 'tennis-stenen.webp' | asset_url }}{%- endif -%}{%- endcapture -%}
+  <section id="tennisarmband" class="rowteaser">
+    <row-teaser class="pair rowteaser__inner{% if section.settings.photo_side == 'right' %} rowteaser__inner--right{% endif %}">
+      <a class="pair__view rowteaser__view" href="{{ current.url }}" data-row-go>
+        <month-image><img class="full" src="{{ photo | image_url: width: 1400 }}" width="{{ photo.preview_image.width }}" height="{{ photo.preview_image.height }}" alt="{{ product.title | escape }}, {{ month_key | t }}, {{ tone_key | t }}" loading="lazy"><script type="application/json" data-variants>[{{ list }}]</script></month-image>
+      </a>
+      <div class="pair__text rowteaser__text">
+        <h2>{{ section.settings.heading | escape }}</h2>
+        <div class="rte">{{ section.settings.text }}</div>
+        <fieldset class="rowstones" style="--gems: url('{{ gems }}')">
+          <legend>{{ 'name.birthstone' | t }}: <span data-title aria-live="polite">{{ month_key | t }}, {{ tone_key | t }}</span></legend>
+          {%- for n in (1..12) -%}
+            {%- assign m = n | append: '' -%}{%- assign long_key = 'months.m' | append: m -%}{%- assign short_key = 'months.short.m' | append: m -%}{%- assign tone = 'row.tones.m' | append: m -%}
+            <label class="rowstone"><input type="radio" name="Row-{{ section.id }}" id="Row-{{ section.id }}-{{ m }}" value="{{ m }}" data-month-pick {% if m == month %}checked{% endif %}><i class="rowstone__gem" style="--n: {{ forloop.index0 }}" aria-hidden="true"></i><span class="visually-hidden">{{ long_key | t }}, {{ tone | t }}</span><span aria-hidden="true">{{ short_key | t }}</span></label>
+          {%- endfor -%}
+        </fieldset>
+        <p class="price">{%- render 'price', variant: current -%}</p>
+        <a class="button" href="{{ current.url }}" data-row-go>{{ section.settings.button | escape }}</a>
+      </div>
+    </row-teaser>
+  </section>
+  <script src="{{ 'row-bracelet.js' | asset_url }}" defer></script>
+{%- endif -%}
+{% schema %}
+{ "name": "Tennisarmband uitgelicht", "settings": [
+  { "type": "product", "id": "product", "label": "Product", "info": "Leeg laten gebruikt de tennisarmband uit de thema-instellingen." },
+  { "type": "text", "id": "heading", "label": "Kop", "default": "Nieuw: de tennisarmband" }, { "type": "richtext", "id": "text", "label": "Tekst", "default": "<p>Eén fijne rij steentjes, helemaal in de kleur van je geboortemaand. Kies een steen en zie hem veranderen.</p>" }, { "type": "text", "id": "button", "label": "Knop", "default": "Bekijk de armband" },
+  { "type": "select", "id": "photo_side", "label": "Foto op een laptop", "default": "right", "options": [ { "value": "left", "label": "Links" }, { "value": "right", "label": "Rechts" } ] },
+  { "type": "image_picker", "id": "stones", "label": "Plaatje met de twaalf stenen", "info": "Twaalf ronde stenen naast elkaar, van januari tot december. Laat dit plaatje staan, anders zie je de stenen niet." } ],
+  "presets": [ { "name": "Tennisarmband uitgelicht" } ] }
+{% endschema %}
