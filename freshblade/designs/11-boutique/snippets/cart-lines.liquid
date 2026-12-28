@@ -1,30 +1,47 @@
-{%- comment -%} Regels van de winkelwagen, voor de zijkant en voor de pagina. {%- endcomment -%}
+{%- comment -%} Regels van de winkelwagen als kaarten, voor de zijkant en voor de pagina. Een naamketting krijgt een tekening met de naam van de klant. Gebruik: render 'cart-lines', place: 'zijkant' {%- endcomment -%}
 <ul class="lines" role="list">
   {%- for item in cart.items -%}
     {%- capture month -%}{%- render 'month-number', value: item.variant.option1 -%}{%- endcapture -%}
     {%- assign month = month | strip -%}
-    {%- assign second = false -%}
+    {%- assign second = false -%}{%- assign row = false -%}{%- assign name = '' -%}
+    {%- if settings.row_product != blank and settings.row_product.id == item.product.id -%}{%- assign row = true -%}{%- endif -%}
     {%- capture own -%}{%- render 'own-photo', product: item.product, variant: item.variant -%}{%- endcapture -%}{%- assign own = own | strip -%}
     {%- if month == blank and item.variant.option2 != blank -%}
       {%- capture month -%}{%- render 'month-number', value: item.variant.option2 -%}{%- endcapture -%}
       {%- assign month = month | strip -%}{%- if month != blank -%}{%- assign second = true -%}{%- endif -%}
     {%- endif -%}
+    {%- assign drop = month | prepend: '0' | slice: -2, 2 | prepend: 'druppel-' | append: '.webp' -%}
+    {%- assign low = item.variant.title | downcase -%}{%- assign metal = 'gold' -%}
+    {%- if low contains 'silver' or low contains 'zilver' or low contains 'steel' -%}{%- assign metal = 'silver' -%}{%- endif -%}
+    {%- for property in item.properties -%}
+      {%- assign mark = property.first | slice: 0 -%}{%- if second and name == blank and property.last != blank and mark != '_' -%}{%- assign name = property.last -%}{%- endif -%}
+    {%- endfor -%}
+    {%- assign was = item.original_line_price -%}
+    {%- if settings.cart_was and item.variant.compare_at_price > item.variant.price -%}{%- assign was = item.variant.compare_at_price | times: item.quantity -%}{%- endif -%}
     <li class="line" {% if month != blank %}data-month="{{ month }}"{% endif %}>
       <a class="line__image" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
-        {%- if second -%}
-          {%- assign drop = month | prepend: '0' | slice: -2, 2 | prepend: 'druppel-' | append: '.webp' -%}
+        {%- if second and name != blank -%}
+          {%- assign uid = place | default: 'pagina' | append: '-' | append: item.index -%}{%- assign view = '130 60 740 1010' -%}{%- if name.size > 7 -%}{%- assign view = '60 60 840 1010' -%}{%- endif -%}
+          <name-form class="line__necklace" data-example="{{ name | escape }}" data-month="{{ month }}" data-metal="{{ metal }}">{%- assign safe = name | escape -%}{%- render 'necklace', uid: uid, name: safe, month: month, view: view -%}</name-form>
+        {%- elsif second -%}
           <img class="drop-img" src="{{ drop | asset_url }}" width="360" height="480" alt="" loading="lazy">
         {%- elsif own != blank -%}
           <img src="{{ own | asset_url }}" width="1200" height="1380" alt="" loading="lazy">
         {%- elsif item.image -%}
-          <img {% if settings.row_product != blank and settings.row_product.id == item.product.id %}class="full"{% endif %} src="{{ item.image | image_url: width: 240 }}" width="{{ item.image.width }}" height="{{ item.image.height }}" alt="" loading="lazy">
+          <img {% if row %}class="full"{% endif %} src="{{ item.image | image_url: width: 480 }}" width="{{ item.image.width }}" height="{{ item.image.height }}" alt="" loading="lazy">
         {%- endif -%}
       </a>
       <div class="line__text">
         <a class="line__title" href="{{ item.url }}">{{ item.product.title }}</a>
-        {%- if second -%}
+        {%- if second or row -%}<p>{{ 'name.metal' | t }}: {% if metal == 'silver' %}{{ 'name.silver' | t }}{% else %}{{ 'name.gold' | t }}{% endif %}</p>{%- endif -%}
+        {%- if month != blank -%}
           {%- assign key = 'months.m' | append: month -%}
-          <p>{{ key | t }}, {% if item.variant.option1 contains 'ilver' %}{{ 'name.silver' | t | downcase }}{% else %}{{ 'name.gold' | t | downcase }}{% endif %}</p>
+          <p class="line__stone">
+            {%- if second -%}<img src="{{ drop | asset_url }}" width="360" height="480" alt="" loading="lazy">
+            {%- elsif row -%}{%- capture gems -%}{%- if settings.row_stones != blank -%}{{ settings.row_stones | image_url: width: 1536 }}{%- else -%}{{ 'tennis-stenen.webp' | asset_url }}{%- endif -%}{%- endcapture -%}<i style="--gems: url('{{ gems }}'); --n: {{ month | minus: 1 }}" aria-hidden="true"></i>
+            {%- else -%}{%- render 'stone', month: month, lazy: true -%}{%- endif -%}
+            <span>{{ 'name.birthstone' | t }}: {{ key | t }}</span>
+          </p>
         {%- elsif item.product.has_only_default_variant != true -%}
           <p>{%- render 'variant-name', variant: item.variant -%}</p>
         {%- endif -%}
@@ -33,7 +50,7 @@
           {%- if property.last != blank and mark != '_' -%}<p>{{ property.first }}: <strong>{{ property.last | escape }}</strong></p>{%- endif -%}
         {%- endfor -%}
         {%- for discount in item.line_level_discount_allocations -%}
-          <p class="line__off">{{ discount.discount_application.title | escape }} <span>(−{{ discount.amount | money }})</span></p>
+          <p class="line__off">{%- render 'icon', name: 'tag' -%}{{ discount.discount_application.title | escape }} <span>−{{ discount.amount | money }}</span></p>
         {%- endfor -%}
         <div class="line__row">
           <div class="qty">
@@ -45,8 +62,8 @@
         </div>
       </div>
       <p class="line__price">
-        {%- if item.original_line_price != item.final_line_price -%}<s>{{ item.original_line_price | money }}</s>{%- endif -%}
-        {{ item.final_line_price | money }}
+        {%- if was > item.final_line_price -%}<span class="visually-hidden">{{ 'product.regular_price' | t }}</span><s>{{ was | money }}</s><span class="visually-hidden">{{ 'product.sale_price' | t }}</span>{%- endif -%}
+        <span>{{ item.final_line_price | money }}</span>
       </p>
     </li>
   {%- endfor -%}

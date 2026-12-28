@@ -33,6 +33,12 @@
         "info": "Dit product komt in het menu en in de zoekbalk."
       },
       {
+        "type": "image_picker",
+        "id": "row_stones",
+        "label": "Plaatje met de twaalf ronde stenen",
+        "info": "Voor het steentje in de winkelwagen. Van januari tot december naast elkaar."
+      },
+      {
         "type": "select",
         "id": "start_month",
         "label": "Maand bij het eerste bezoek",
@@ -571,6 +577,46 @@
         "type": "text",
         "id": "cart_note",
         "label": "Regel onder het totaal"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_was",
+        "label": "Doorgestreepte prijs tonen",
+        "default": true,
+        "info": "Toont de vergelijkingsprijs die je in Shopify bij het product hebt ingevuld."
+      },
+      {
+        "type": "text",
+        "id": "cart_tip",
+        "label": "Kop boven het tweede sieraad",
+        "default": "Maak het af",
+        "info": "Een ander sieraad uit je winkel, in dezelfde maand. Leeg laten toont dit deel niet."
+      },
+      {
+        "type": "text",
+        "id": "cart_more",
+        "label": "Kop boven de andere producten",
+        "default": "Dit vind je ook mooi",
+        "info": "Leeg laten toont dit deel niet."
+      },
+      {
+        "type": "text",
+        "id": "cart_trust_1",
+        "label": "Zekerheid 1, met een busje",
+        "default": "Gratis verzending",
+        "info": "Zet bij deze drie alleen wat echt klopt. Leeg is niet tonen."
+      },
+      {
+        "type": "text",
+        "id": "cart_trust_2",
+        "label": "Zekerheid 2, met een slot",
+        "default": "Veilig betalen"
+      },
+      {
+        "type": "text",
+        "id": "cart_trust_3",
+        "label": "Zekerheid 3, met een doos",
+        "default": "14 dagen bedenktijd op armbanden"
       }
     ]
   }

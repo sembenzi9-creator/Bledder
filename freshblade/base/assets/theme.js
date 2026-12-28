@@ -231,7 +231,12 @@
       const keys = (box) => new Set([...box.querySelectorAll('.line__title')].map((a) => a.getAttribute('href')));
       const total = (box) => box.querySelector('.summary__total')?.textContent;
       const had = keys(el); const was = total(el);
+      /* Na het verversen blijven de plek in de lijst en de knop onder je vinger hetzelfde */
+      const at = el.querySelector('[data-cart-scroll]')?.scrollTop || 0; const on = el.contains(document.activeElement) && document.activeElement;
+      const spot = on && on.dataset.line ? `[data-line="${on.dataset.line}"][aria-label="${CSS.escape(on.getAttribute('aria-label'))}"]` : '';
       el.innerHTML = next.innerHTML;
+      const list = el.querySelector('[data-cart-scroll]'); if (list) list.scrollTop = at;
+      if (on) (spot && el.querySelector(spot) || el.querySelector('[data-close]') || el).focus({ preventScroll: true });
       if (calm()) {
         el.querySelectorAll('.line').forEach((line) => { if (!had.has(line.querySelector('.line__title').getAttribute('href'))) fold(line, false); });
         if (was && total(el) && was !== total(el)) fadeIn(el.querySelector('.summary__total span:last-child'));
@@ -243,8 +248,9 @@
   };
   /* Regel in de winkelwagen langzaam open- of dichtvouwen */
   const fold = (line, away) => {
-    const open = { height: `${line.offsetHeight}px`, opacity: 1, paddingBlock: getComputedStyle(line).paddingTop };
-    const shut = { height: '0px', opacity: 0, paddingBlock: '0px' };
+    const look = getComputedStyle(line);
+    const open = { height: `${line.offsetHeight}px`, minHeight: look.minHeight, opacity: 1, paddingBlock: look.paddingTop, marginBottom: look.marginBottom };
+    const shut = { height: '0px', minHeight: '0px', opacity: 0, paddingBlock: '0px', marginBottom: '0px' };
     line.style.overflow = 'clip';
     const a = line.animate(away ? [open, shut] : [shut, open], { duration: slow(0.8), easing: 'cubic-bezier(.45, 0, .3, 1)', fill: away ? 'forwards' : 'none' });
     return a.finished.then(() => { if (!away) line.style.overflow = ''; }, () => {});
@@ -267,11 +273,38 @@
     }
   };
 
+  /* Een tweede sieraad erbij, zonder de winkelwagen te verlaten */
+  const quickAdd = async (button) => {
+    const t = T(); const text = button.textContent;
+    const body = new FormData();
+    body.append('id', button.dataset.quickAdd); body.append('quantity', '1');
+    body.append('sections', sectionIds().join(',')); body.append('sections_url', location.pathname);
+    button.disabled = true; button.textContent = t.adding;
+    try {
+      const res = await fetch(`${t.cartAdd}.js`, { method: 'POST', headers: { Accept: 'application/json' }, body });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.description || data.message || t.error);
+      updateCart(data.sections);
+      document.querySelectorAll('[data-cart-scroll]').forEach((el) => el.scrollTo({ top: 0, behavior: calm() ? 'smooth' : 'instant' }));
+    } catch (e) { button.disabled = false; button.textContent = text; button.insertAdjacentHTML('afterend', '<p class="form-error" role="alert"></p>'); button.nextElementSibling.textContent = e.message || t.error; }
+  };
+  /* Tip weggeklikt? Dan blijft hij weg tot de klant terugkomt. */
+  const noTip = () => { try { return sessionStorage.getItem('fb-geen-tip'); } catch (e) { return null; } };
+  if (noTip()) root.dataset.noTip = '';
+  const closeTip = (tip) => {
+    try { sessionStorage.setItem('fb-geen-tip', '1'); } catch (e) {}
+    (calm() ? fold(tip, true) : Promise.resolve()).then(() => { root.dataset.noTip = ''; });
+  };
+
   /* Vensters: menu en winkelwagen */
   const openDialog = (id) => { const d = document.getElementById(id); if (d && !d.open) d.showModal(); };
   document.addEventListener('click', (e) => {
     const qty = e.target.closest('[data-qty]');
     if (qty) { e.preventDefault(); changeLine(qty.dataset.line, qty.dataset.qty); return; }
+    const quick = e.target.closest('[data-quick-add]');
+    if (quick) { quickAdd(quick); return; }
+    const shut = e.target.closest('[data-tip-close]');
+    if (shut) { closeTip(shut.closest('[data-tip]')); return; }
     const open = e.target.closest('[data-open]');
     if (open) { e.preventDefault(); openDialog(open.dataset.open); return; }
     const cart = e.target.closest('[data-cart-open]');

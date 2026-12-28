@@ -1,0 +1,103 @@
+{%- comment -%}
+  Onder de regels van de winkelwagen: een tweede sieraad in dezelfde maand, en daarna de andere producten.
+  Alles komt uit de eigen winkel: de producten staan bij Thema-instellingen > Maanden, de koppen bij Thema-instellingen > Winkelwagen.
+{%- endcomment -%}
+{%- liquid
+  assign pairs = 0
+  assign has_row = false
+  assign has_name = false
+  assign month = ''
+  assign metal = 'gold'
+  for item in cart.items
+    capture m
+      render 'month-number', value: item.variant.option1
+    endcapture
+    assign m = m | strip
+    if m == blank and item.variant.option2 != blank
+      capture m
+        render 'month-number', value: item.variant.option2
+      endcapture
+      assign m = m | strip
+    endif
+    if month == blank and m != blank
+      assign month = m
+      assign low = item.variant.title | downcase
+      if low contains 'silver' or low contains 'zilver' or low contains 'steel'
+        assign metal = 'steel'
+      endif
+    endif
+    if settings.month_product != blank and item.product.id == settings.month_product.id
+      assign pairs = pairs | plus: item.quantity
+    elsif settings.row_product != blank and item.product.id == settings.row_product.id
+      assign has_row = true
+    elsif settings.name_product != blank and item.product.id == settings.name_product.id
+      assign has_name = true
+    endif
+  endfor
+  if month == blank
+    capture month
+      render 'start-month'
+    endcapture
+    assign month = month | strip
+  endif
+  assign tip = nil
+  assign tip_product = nil
+  assign pair_variant = nil
+  if settings.month_product != blank
+    for variant in settings.month_product.variants
+      capture m
+        render 'month-number', value: variant.option1
+      endcapture
+      assign m = m | strip
+      if m == month and variant.available
+        assign pair_variant = variant
+        break
+      endif
+    endfor
+  endif
+  if settings.cart_tip != blank
+    if has_row == false and settings.row_product != blank
+      for variant in settings.row_product.variants
+        capture m
+          render 'month-number', value: variant.option1
+        endcapture
+        assign m = m | strip
+        assign last = variant.option1 | downcase | split: ' ' | last
+        if m == month and last == metal and variant.available
+          assign tip = variant
+          assign tip_product = settings.row_product
+          break
+        endif
+      endfor
+    elsif pairs == 0 and pair_variant != nil
+      assign tip = pair_variant
+      assign tip_product = settings.month_product
+    endif
+  endif
+-%}
+{%- if tip != nil -%}
+  <div class="cartbox__part cartbox__tip" data-tip>
+    <h3>{{ settings.cart_tip | escape }}</h3>
+    <div class="tip">
+      <a class="line__image" href="{{ tip.url }}" tabindex="-1" aria-hidden="true">{%- render 'variant-image', product: tip_product, variant: tip, sizes: '128px', lazy: true -%}</a>
+      <div class="tip__text"><a class="line__title" href="{{ tip.url }}">{{ tip_product.title }}</a><p>{%- render 'variant-name', variant: tip -%}</p><button class="tip__add" type="button" data-quick-add="{{ tip.id }}">{{ 'product.add' | t }}</button></div>
+      <p class="tip__price">{%- render 'price', variant: tip -%}</p>
+      <button class="tip__close" type="button" data-tip-close aria-label="{{ 'cart.tip_close' | t }}">{%- render 'icon', name: 'close' -%}</button>
+    </div>
+  </div>
+{%- endif -%}
+{%- if settings.cart_more != blank -%}
+  {%- capture cards -%}
+    {%- if has_name == false and settings.name_product != blank -%}
+      {%- assign p = settings.name_product -%}<li><a href="{{ p.url }}"><span class="more__photo more__photo--full">{%- render 'variant-image', product: p, variant: p.selected_or_first_available_variant, sizes: '200px', lazy: true -%}</span><strong>{{ p.title }}</strong><span class="more__price">{%- render 'price', variant: p.selected_or_first_available_variant -%}</span></a></li>
+    {%- endif -%}
+    {%- if pairs == 0 and pair_variant != nil and tip_product.id != settings.month_product.id -%}
+      {%- assign p = settings.month_product -%}<li><a href="{{ pair_variant.url }}"><span class="more__photo">{%- render 'variant-image', product: p, variant: pair_variant, sizes: '200px', lazy: true -%}</span><strong>{{ p.title }}</strong><span class="more__price">{%- render 'price', variant: pair_variant -%}</span></a></li>
+    {%- endif -%}
+    {%- if pairs < 2 and settings.month_product != blank and settings.set_off > 0 -%}
+      {%- assign off = settings.set_off | times: 100 | money_without_trailing_zeros -%}
+      <li><a href="{{ routes.root_url }}#set-van-twee"><span class="more__photo"><img class="full" src="{{ 'foto-set-van-twee.webp' | asset_url }}" width="900" height="1125" alt="" loading="lazy"></span><strong>{{ 'product.two' | t }}</strong><span class="more__price more__off">{{ 'product.set_off' | t: amount: off }}</span></a></li>
+    {%- endif -%}
+  {%- endcapture -%}
+  {%- if cards contains '<li' -%}<div class="cartbox__part"><h3>{{ settings.cart_more | escape }}</h3><ul class="more" role="list">{{ cards }}</ul></div>{%- endif -%}
+{%- endif -%}

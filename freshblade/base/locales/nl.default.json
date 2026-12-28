@@ -54,7 +54,9 @@
     "update": "Bijwerken",
     "discount": "Korting",
     "note_tax": "Inclusief btw.",
-    "continue": "Verder winkelen"
+    "continue": "Verder winkelen",
+    "tax_short": "incl. btw",
+    "tip_close": "Sluit deze tip"
   },
   "collection": {
     "empty": "Deze collectie is nog leeg.",

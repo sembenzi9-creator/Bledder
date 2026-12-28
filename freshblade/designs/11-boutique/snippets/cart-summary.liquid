@@ -1,0 +1,20 @@
+{%- comment -%} Totaal, afrekenen en drie zekerheden. Zet bij de zekerheden alleen wat echt klopt. {%- endcomment -%}
+{%- assign was = 0 -%}
+{%- for item in cart.items -%}
+  {%- if settings.cart_was and item.variant.compare_at_price > item.variant.price -%}{%- assign one = item.variant.compare_at_price | times: item.quantity -%}{%- else -%}{%- assign one = item.original_line_price -%}{%- endif -%}
+  {%- assign was = was | plus: one -%}
+{%- endfor -%}
+<div class="summary">
+  {%- for discount in cart.cart_level_discount_applications -%}
+    <p class="summary__row"><span>{{ discount.title | escape }}</span><span>−{{ discount.total_allocated_amount | money }}</span></p>
+  {%- endfor -%}
+  <p class="summary__row summary__total"><span>{{ 'cart.subtotal' | t }} <small>{{ 'cart.tax_short' | t }}</small></span><span>{{ cart.total_price | money }}{% if was > cart.total_price %} <s><span class="visually-hidden">{{ 'product.regular_price' | t }} </span>{{ was | money }}</s>{% endif %}</span></p>
+  {%- if settings.cart_note != blank -%}<p class="summary__note">{{ settings.cart_note | escape }}</p>{%- endif -%}
+  <button class="button button--wide" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
+  {%- capture trust -%}
+    {%- if settings.cart_trust_1 != blank -%}<li>{%- render 'icon', name: 'truck' -%}<span>{{ settings.cart_trust_1 | escape }}</span></li>{%- endif -%}
+    {%- if settings.cart_trust_2 != blank -%}<li>{%- render 'icon', name: 'shield' -%}<span>{{ settings.cart_trust_2 | escape }}</span></li>{%- endif -%}
+    {%- if settings.cart_trust_3 != blank -%}<li>{%- render 'icon', name: 'box' -%}<span>{{ settings.cart_trust_3 | escape }}</span></li>{%- endif -%}
+  {%- endcapture -%}
+  {%- if trust != blank -%}<ul class="summary__trust" role="list">{{ trust }}</ul>{%- endif -%}
+</div>
