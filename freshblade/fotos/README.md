@@ -60,6 +60,6 @@ In de winkel staan ze bij Bestanden in Shopify (`film-ketting-emma.mp4` enzovoor
     python ketting3d/ketting3d.py ketting3d/tennis/steentje.json rond          (12 losse stenen met doorzichtige achtergrond)
     python ketting3d/ketting3d.py ketting3d/tennis/film-pols.json film-pols    (36 beelden, daarna `ketting3d/film/maakfilm.sh`)
 
-De 24 foto's zijn vierkant. `ketting3d/tennis/zet.py` plakt ze in de brede foto, zodat de armband ook op een laptop helemaal in beeld blijft. De kleuren van de stenen (`r1` tot en met `r12`) zijn op het oog gelijk gemaakt aan de foto's van de leverancier.
+De 24 foto's zijn vierkant. `ketting3d/tennis/zet.py` plakt ze in de brede foto, zodat de armband ook op een laptop helemaal in beeld blijft. De kleuren van de stenen (`r1` tot en met `r12`) zijn op het oog gelijk gemaakt aan de foto's van de leverancier. In `tennis-twaalf-maanden` is één te felle glinstering met de hand weggehaald.
 
 Twee foto's zijn van de leverancier zelf, zonder merknaam erop: `tennis-goud-en-zilver.jpg` en `tennis-gedragen.jpg`. De andere foto's van de leverancier hebben de naam eManco in beeld en gebruiken we niet.
