@@ -58,7 +58,7 @@ In de winkel staan ze bij Bestanden in Shopify (`film-ketting-emma.mp4` enzovoor
     python ketting3d/ketting3d.py ketting3d/tennis/hoofd.json hoofd            (24 foto's: 12 maanden in goud en zilver, ongeveer 80 seconden per foto)
     python ketting3d/ketting3d.py ketting3d/tennis/breed.json breed.png        (dezelfde foto, maar breder)
     python ketting3d/ketting3d.py ketting3d/tennis/steentje.json rond          (12 losse stenen met doorzichtige achtergrond)
-    python ketting3d/ketting3d.py ketting3d/tennis/film-pols.json film-pols    (36 beelden, daarna `ketting3d/film/maakfilm.sh`)
+    python ketting3d/ketting3d.py ketting3d/tennis/film-pols.json film-pols    (36 beelden, daarna `ketting3d/film/maakfilm.sh film-pols <uitvoer> .88`)
 
 De 24 foto's zijn vierkant. `ketting3d/tennis/zet.py` plakt ze in de brede foto, zodat de armband ook op een laptop helemaal in beeld blijft. De kleuren van de stenen (`r1` tot en met `r12`) zijn op het oog gelijk gemaakt aan de foto's van de leverancier. In `tennis-twaalf-maanden` is één te felle glinstering met de hand weggehaald.
 
