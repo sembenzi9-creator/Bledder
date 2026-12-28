@@ -109,7 +109,8 @@
             "metal": "gold",
             "title": "Voor een geboorte",
             "text": "De naam van je kindje, met de steen van de maand waarin het geboren is."
-          }
+          },
+          "disabled": true
         },
         "i2": {
           "type": "idea",
@@ -129,7 +130,8 @@
             "metal": "silver",
             "title": "Voor je beste vriendin",
             "text": "Haar naam en haar maand. Meer hoef je niet te weten."
-          }
+          },
+          "disabled": true
         }
       },
       "block_order": [
@@ -194,16 +196,94 @@
     "quality": {
       "type": "quality",
       "settings": {
-        "asset": "belofte-ketting.webp",
-        "photo_alt": "Voorbeeld: naamketting met de naam Emma en een roze steen in de avondzon",
+        "asset": "belofte-zomer.webp",
+        "photo_alt": "",
         "heading": "Gemaakt om vaak te dragen",
         "text": "<p>Een ketting met jouw naam hoort niet in een doosje te blijven liggen. Daarom is hij van <strong>roestvrij staal</strong>, goudkleurig of zilverkleurig. Dat is sterk en roest niet snel.</p><p>We maken hem <strong>speciaal voor jou</strong>, met de naam en de steen die jij kiest. En is er iets mis? <strong>Mail ons, dan lossen we het op.</strong></p>",
         "tip": "Tip: doe hem af als je gaat douchen of zwemmen. Zo blijft hij langer mooi."
       }
+    },
+    "films": {
+      "type": "video-slider",
+      "settings": {
+        "heading": "Zie ze schitteren",
+        "show": 5,
+        "play_at": "corner",
+        "note": "Deze filmpjes zijn op de computer gemaakt. In het echt kunnen letters en stenen iets anders zijn."
+      },
+      "blocks": {
+        "v1": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/film-ketting-emma.mp4",
+            "title": "Naamketting met de naam Emma en een roze steen, in de avondzon"
+          }
+        },
+        "v2": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/film-ketting-noor.mp4",
+            "title": "Naamketting met de naam Noor en een zeeblauwe steen"
+          }
+        },
+        "v3": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/film-ketting-lotte.mp4",
+            "title": "Zilverkleurige naamketting met de naam Lotte en een violette steen"
+          }
+        },
+        "v4": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/film-ketting-samen.mp4",
+            "title": "Twee naamkettingen boven elkaar, met de namen Oma en Noor"
+          }
+        },
+        "v5": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/film-ketting-mama.mp4",
+            "title": "Naamketting met de naam Mama en een robijnrode steen, van opzij"
+          }
+        },
+        "v6": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/film-armband-december.mp4",
+            "title": "Toi et Moi armband van december met een blauwe en een roze steen, in de avondzon"
+          }
+        },
+        "v7": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/film-armband-set.mp4",
+            "title": "Twee Toi et Moi armbanden om een pols: mei en december"
+          }
+        },
+        "v8": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/film-armband-januari.mp4",
+            "title": "Toi et Moi armband van januari met een rode en een groene steen"
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8"
+      ]
     }
   },
   "order": [
     "main",
+    "films",
     "closeup",
     "ideas",
     "quality",
