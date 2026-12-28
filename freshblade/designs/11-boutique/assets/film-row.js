@@ -27,6 +27,8 @@
       /* Op een telefoon veeg je naar het volgende filmpje */
       this.box.addEventListener('touchstart', (e) => { this.from = e.changedTouches[0].clientX; }, { passive: true });
       this.box.addEventListener('touchend', (e) => { const way = e.changedTouches[0].clientX - this.from; if (Math.abs(way) > 50) this.turn(way < 0 ? 1 : -1); }, { passive: true });
+      /* De pagina erachter blijft stilstaan */
+      this.box.addEventListener('wheel', (e) => { if (!e.ctrlKey) e.preventDefault(); }, { passive: false });
       this.box.addEventListener('close', () => { this.film.pause(); this.clean = setTimeout(() => { this.film.removeAttribute('src'); this.film.load(); }, still() ? 0 : slow(0.8)); });
       ['play', 'pause'].forEach((type) => this.film.addEventListener(type, () => this.state()));
       this.film.addEventListener('timeupdate', () => { this.querySelector('[data-line]').style.scale = `${this.film.duration ? this.film.currentTime / this.film.duration : 0} 1`; });
