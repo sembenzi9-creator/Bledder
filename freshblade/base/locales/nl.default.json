@@ -219,5 +219,12 @@
       "one": "Toon {{ count }} beoordeling",
       "other": "Toon alle {{ count }} beoordelingen"
     }
+  },
+  "films": {
+    "play": "Speel het filmpje af: {{ title }}",
+    "pause": "Pauze",
+    "resume": "Afspelen",
+    "previous": "Vorige filmpje",
+    "next": "Volgende filmpje"
   }
 }

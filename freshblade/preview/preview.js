@@ -43,6 +43,7 @@ const show = (path, push) => {
     if (v && /\d/.test(v.image)) document.documentElement.dataset.month = monthOf(v);
   }
   main.innerHTML = html;
+  main.querySelectorAll('script[src]').forEach((old) => { if (!document.head.querySelector(`script[src="${old.getAttribute('src')}"]`)) { const s = document.createElement('script'); s.src = old.getAttribute('src'); document.head.append(s); } });
   document.body.className = `template-${route.type}`;
   document.querySelectorAll('.header__nav a').forEach((a) => (a.getAttribute('href') === path ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   const anchor = path.split('#')[1];

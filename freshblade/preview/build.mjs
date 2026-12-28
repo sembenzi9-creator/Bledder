@@ -67,6 +67,8 @@ for (const slug of fs.readdirSync(`${root}/designs`).sort()) {
   if (/href="assets\/(theme|design)|src="assets\/theme/.test(html)) throw new Error('niet alles ingevoegd');
   fs.writeFileSync(`${web}/index.html`, html);
   for (const f of walk(`${theme}/assets`)) if (f.endsWith('.woff2') || /^(lach-|pols-|bord-|druppel-|podium|zonlicht|foto-|groot-|sluiting|belofte-|zandgolven)/.test(f) || (f.endsWith('.js') && f !== 'theme.js')) cp(`${theme}/assets/${f}`, `${web}/assets/${f}`);
+  // filmpjes staan in Shopify bij Bestanden, niet in het thema
+  if (fs.existsSync(`${root}/fotos/films`)) for (const f of walk(`${root}/fotos/films`)) if (/\.(mp4|webp)$/.test(f) && slug.startsWith('11')) cp(`${root}/fotos/films/${f}`, `${web}/assets/${f}`);
   // elke pagina één keer renderen zodat fouten nu opvallen
   for (const p of ['/products/x', `/products/x?variant=${content.product.variants[0].id}`, '/collections/x', '/cart', '/search', `/products/${content.extra[0].handle}`, '/404', '/policies/privacy-policy', ...Object.keys(content.pages).map((x) => `/pages/${x}`)]) site.mainHtml(p, [{ id: content.product.variants[0].id, quantity: 2 }]);
   site.sectionById('cart-drawer', [{ id: content.product.variants[1].id, quantity: 1 }]);

@@ -39,3 +39,14 @@ De foto's van de leverancier zijn niet gebruikt: alle zeven zijn van Olivia Jewe
 In de winkel staan ze bij Bestanden in Shopify (`belofte-ketting.jpg`, `belofte-armband.jpg`, `zandgolven.jpg`).
 
 De tekst belooft alleen wat bekend is: roestvrij staal, verstelbaar, op naam gemaakt. Waterdicht, 18 karaat verguld, nikkelvrij en garantie staan er bewust niet in: dat heeft de leverancier nog niet bevestigd.
+
+## Filmpjes voor de videoslider
+
+Met een blok `film` in het json-bestand maakt `ketting3d.py` een reeks beelden waarin de camera langzaam beweegt. De acht scenes staan in `ketting3d/film/`.
+
+    python ketting3d/ketting3d.py ketting3d/film/ketting-emma.json beelden/ketting-emma        (36 beelden, ongeveer 15 seconden per beeld)
+    bash ketting3d/film/maakfilm.sh beelden/ketting-emma films/film-ketting-emma                (geeft .mp4 en .webp)
+
+Het filmpje loopt heen en terug, dus het kan zonder sprong blijven draaien. `van` en `naar` zijn de camera aan het begin en aan het eind, `zon` is de stand van de zon. Tussenbeelden berekenen kan niet voor alle beelden: dan verdwijnt de schittering in de steen.
+
+In de winkel staan ze bij Bestanden in Shopify (`film-ketting-emma.mp4` enzovoort). Het blijven voorbeelden van de computer: dat staat ook onder de slider. Vervang ze door eigen filmpjes zodra die er zijn. Gebruik nooit filmpjes van een andere winkel.

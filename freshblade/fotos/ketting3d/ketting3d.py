@@ -1,8 +1,9 @@
 """Bouwt de naamketting in 3D (Blender) en maakt er een foto van. Maten in millimeters.
-python ketting3d.py <opdracht.json> <uitvoer.png>"""
+python ketting3d.py <opdracht.json> <uitvoer.png>
+Met "film" in de opdracht komt er een map vol beelden: python ketting3d.py <opdracht.json> <map> [van tot]"""
 import bpy, json, math, random, sys, os
 from mathutils import Vector, Matrix
-M = os.path.dirname(os.path.abspath(__file__)); O = json.load(open(sys.argv[-2])); UIT = sys.argv[-1]; random.seed(O.get('seed', 4))
+M = os.path.dirname(os.path.abspath(__file__)); AR = sys.argv[1:]; O = json.load(open(AR[0])); UIT = AR[1]; random.seed(O.get('seed', 4))
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; col = sc.collection
 def obj(naam, data, mat=None, plek=None):
     o = bpy.data.objects.new(naam, data); col.objects.link(o)
@@ -173,7 +174,7 @@ def lamp(soort, plek, doel, kracht, maat, kleur=(1, .96, .9)):
     else: l.angle = math.radians(maat)
     o = obj('l', l); o.location = plek; o.rotation_euler = (Vector(doel) - Vector(plek)).to_track_quat('-Z', 'Y').to_euler(); return o
 C = Vector((*O.get('midden', (0, 0)), O.get('voor', 0))); zon = Vector(O.get('zonplek', (-150, 130, 190)))
-lamp('SUN', C + zon, C, O.get('zon', 3.3), O.get('zonzacht', 1.3), O.get('zonkleur', (1, .93, .83))); lamp('AREA', C + Vector((-120, 60, 150)), C, 90000 * O.get('zacht', 1), (60, 160)); lamp('AREA', C + Vector((130, -30, 120)), C, 26000 * O.get('zacht', 1), (22, 150), (.95, .97, 1))
+zonlamp = lamp('SUN', C + zon, C, O.get('zon', 3.3), O.get('zonzacht', 1.3), O.get('zonkleur', (1, .93, .83))); lamp('AREA', C + Vector((-120, 60, 150)), C, 90000 * O.get('zacht', 1), (60, 160)); lamp('AREA', C + Vector((130, -30, 120)), C, 26000 * O.get('zacht', 1), (22, 150), (.95, .97, 1))
 for i, (x, y, z, m_) in enumerate([(-60, 20, 150, 9), (30, 70, 160, 7), (70, -60, 130, 8), (-20, -90, 140, 10), (10, 10, 190, 6), (-95, -40, 110, 9), (95, 45, 100, 8)]): lo = lamp('AREA', C + Vector((x, y, z)), C, 9000 * O.get('vonk', 1), (m_, m_), (1, .98, .95)); lo.visible_diffuse = False
 zw = principled('zwart', Base_Color=(.02, .017, .014, 1), Roughness=1.)[0]
 # raam: latten die de zon breken, buiten beeld
@@ -187,6 +188,21 @@ if O.get('blad'):
             t = i / 25; k = 1 if i % 2 else -1; mid = Vector((bx, by)) + Vector((math.cos(math.radians(hoek)), math.sin(math.radians(hoek)))) * lang * t; ha = math.radians(hoek + k * (62 - 26 * t) + rb.uniform(-4, 4)); lb = lang * (.62 - .38 * t) * rb.uniform(.85, 1.1); br = lang * .030; ri = Vector((math.cos(ha), math.sin(ha))); dw = Vector((-ri.y, ri.x)); pu = [mid, mid + ri * lb * .35 + dw * br, mid + ri * lb, mid + ri * lb * .35 - dw * br]
             me = bpy.data.meshes.new('blad'); me.from_pydata([C + u * 260 + e1 * p.x + e2 * p.y for p in pu], [], [(0, 1, 2, 3)]); o = obj('blad', me, zw); o.visible_camera = o.visible_glossy = o.visible_diffuse = o.visible_transmission = False
 me = bpy.data.meshes.new('kaart'); me.from_pydata([C + Vector(p) for p in ((-40, -170, 60), (90, -170, 60), (90, -150, 150), (-40, -150, 150))], [], [(0, 1, 2, 3)]); o = obj('kaart', me, zw); o.visible_diffuse = o.visible_shadow = False
-cam = bpy.data.cameras.new('c'); cam.lens = 90; cam.sensor_width = 36; o = obj('c', cam); af = O.get('afstand', 170); ki = math.radians(O.get('kijk', 12)); zi = math.radians(O.get('opzij', 0)); o.location = C + Vector((math.sin(zi) * math.cos(ki) * af, -math.sin(ki) * af, math.cos(zi) * math.cos(ki) * af)); zr = (o.location - C).normalized(); xr = Vector((0, 1, 0)).cross(zr).normalized(); o.rotation_euler = Matrix((xr, zr.cross(xr), zr)).transposed().to_euler(); sc.camera = o; cam.dof.use_dof = O.get('scherpte', 0) > 0; cam.dof.focus_distance = af - 3; cam.dof.aperture_fstop = O.get('scherpte', 0) or 8
+cam = bpy.data.cameras.new('c'); cam.lens = 90; cam.sensor_width = 36; camo = obj('c', cam); sc.camera = camo
+def camera(k):
+    """Zet de camera: afstand, kijk (van onderen), opzij en midden. Een film schuift langzaam van de ene naar de andere stand."""
+    c = Vector((*k.get('midden', O.get('midden', (0, 0))), O.get('voor', 0))); af = k.get('afstand', O.get('afstand', 170)); ki = math.radians(k.get('kijk', O.get('kijk', 12))); zi = math.radians(k.get('opzij', O.get('opzij', 0)))
+    camo.location = c + Vector((math.sin(zi) * math.cos(ki) * af, -math.sin(ki) * af, math.cos(zi) * math.cos(ki) * af)); zr = (camo.location - c).normalized(); xr = Vector((0, 1, 0)).cross(zr).normalized(); rol = Matrix.Rotation(math.radians(k.get('rol', 0)), 3, zr)
+    camo.rotation_euler = (rol @ Matrix((xr, zr.cross(xr), zr)).transposed()).to_euler(); cam.dof.use_dof = O.get('scherpte', 0) > 0; cam.dof.focus_distance = af - 3; cam.dof.aperture_fstop = O.get('scherpte', 0) or 8
+camera(O)
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.samples = O.get('stralen', 64); cy.use_adaptive_sampling = True; cy.adaptive_threshold = O.get('drempel', .03); cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.max_bounces = 24; cy.transmission_bounces = 24; cy.glossy_bounces = 8; cy.diffuse_bounces = 3; cy.caustics_reflective = False; cy.caustics_refractive = False; cy.sample_clamp_indirect = 8
-r = sc.render; r.resolution_x, r.resolution_y = O.get('beeld', [900, 900]); r.threads_mode = 'FIXED'; r.threads = 4; r.image_settings.file_format = 'PNG'; sc.view_settings.view_transform = O.get('kleur', 'AgX'); sc.view_settings.look = O.get('look', 'AgX - Medium High Contrast') if O.get('kleur', 'AgX') == 'AgX' else 'None'; sc.view_settings.exposure = O.get('belichting', 0); r.filepath = UIT; bpy.ops.render.render(write_still=True)
+r = sc.render; r.resolution_x, r.resolution_y = O.get('beeld', [900, 900]); r.threads_mode = 'FIXED'; r.threads = 4; r.image_settings.file_format = 'PNG'; sc.view_settings.view_transform = O.get('kleur', 'AgX'); sc.view_settings.look = O.get('look', 'AgX - Medium High Contrast') if O.get('kleur', 'AgX') == 'AgX' else 'None'; sc.view_settings.exposure = O.get('belichting', 0); r.filepath = UIT
+if O.get('film'):
+    # langzaam op gang komen en langzaam stoppen: heen en terug afgespeeld loopt de film vanzelf rond
+    F = O['film']; n = F['beelden']; van, tot = (int(a) for a in AR[2:4]) if len(AR) > 3 else (0, n); os.makedirs(UIT, exist_ok=True); r.use_persistent_data = True; r.image_settings.color_mode = 'RGB'; cy.seed = 7
+    mix = lambda a, b, t: [x + (y - x) * t for x, y in zip(a, b)] if isinstance(a, list) else a + (b - a) * t
+    for i in range(van, tot):
+        t = i / (n - 1); t = .5 - .5 * math.cos(math.pi * t); camera({k: mix(F['van'][k], F['naar'][k], t) for k in F['van']})
+        if F.get('zon'): zonlamp.rotation_euler = (-Vector(mix(F['zon'][0], F['zon'][1], t))).to_track_quat('-Z', 'Y').to_euler()
+        r.filepath = f'{UIT}/{i:03d}.png'; bpy.ops.render.render(write_still=True)
+else: bpy.ops.render.render(write_still=True)

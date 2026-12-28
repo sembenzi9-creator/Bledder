@@ -17,6 +17,7 @@ export function createSite({ Liquid, Tokenizer, files, content, base }) {
     aspect_ratio: /^armband/.test(name) ? 0.87 : 1,
   });
   const imgUrl = (v) => {
+    if (v?.__url) return v.__url;
     const i = v?.__img || v?.preview_image?.__img || v?.featured_image?.__img || (typeof v === 'string' ? v : '');
     return i ? `${base}img/${i.replace(/\.(png|jpg)$/, '.webp')}` : '';
   };
@@ -95,6 +96,7 @@ export function createSite({ Liquid, Tokenizer, files, content, base }) {
       let v = values[d.id] ?? d.default ?? null;
       if (v != null && v !== '') {
         if (d.type === 'image_picker') v = image(v.replace('shopify://shop_images/', ''));
+        else if (d.type === 'video') { const n = v.replace('shopify://files/videos/', ''); v = { alt: '', preview_image: { __url: `assets/${n.replace('.mp4', '.webp')}`, width: 720, height: 1280 }, sources: [{ format: 'm3u8', mime_type: 'application/x-mpegURL', url: 'leeg', width: 720, height: 1280 }, { format: 'mp4', mime_type: 'video/mp4', url: 'te-klein', width: 270, height: 480 }, { format: 'mp4', mime_type: 'video/mp4', url: `assets/${n}`, width: 720, height: 1280 }] }; }
         else if (d.type === 'product') v = products.find((q) => q.handle === v) || null;
         else if (d.type === 'collection') v = collection;
         else if (d.type === 'link_list') v = linklists[v] || { links: [] };
@@ -107,7 +109,7 @@ export function createSite({ Liquid, Tokenizer, files, content, base }) {
   const tpl = {};
   const sectionHtml = (type, id, conf, globals) => {
     const schema = schemaOf(type);
-    const blocks = (conf.block_order || []).map((bid) => { const b = conf.blocks[bid]; return { id: bid, type: b.type, shopify_attributes: '', settings: resolve(schema.blocks?.find((x) => x.type === b.type)?.settings, b.settings) }; });
+    const blocks = (conf.block_order || []).filter((bid) => !conf.blocks[bid].disabled).map((bid) => { const b = conf.blocks[bid]; return { id: bid, type: b.type, shopify_attributes: '', settings: resolve(schema.blocks?.find((x) => x.type === b.type)?.settings, b.settings) }; });
     const section = { id, settings: resolve(schema.settings, conf.settings), blocks };
     const parsed = tpl[type] ??= engine.parse(files[`sections/${type}.liquid`], undefined);
     const html = engine.renderSync(parsed, { ...globals, section }, { globals });

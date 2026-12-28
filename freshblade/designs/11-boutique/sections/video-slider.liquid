@@ -1,0 +1,61 @@
+{%- comment -%}
+  Rij met staande filmpjes. De pijlen schuiven langzaam een filmpje op, een tik opent het filmpje groot.
+  Zonder video's blijft het blok onzichtbaar. Gebruik alleen filmpjes die van jou zijn of waarvoor je toestemming hebt.
+{%- endcomment -%}
+{%- assign count = 0 -%}{%- for block in section.blocks -%}{%- if block.settings.video.sources.size > 0 -%}{%- assign count = count | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- if count > 0 -%}
+  <section class="films{% if section.settings.play_at == 'corner' %} films--corner{% endif %}" aria-labelledby="Films-{{ section.id }}" style="--show: {{ section.settings.show }}">
+    <h2 id="Films-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+    <film-row data-play="{{ 'films.resume' | t | escape }}" data-pause="{{ 'films.pause' | t | escape }}">
+      <ul class="films__row" role="list" data-row>
+        {%- for block in section.blocks -%}
+          {%- assign video = block.settings.video -%}{%- unless video.sources.size > 0 -%}{%- continue -%}{%- endunless -%}
+          {%- comment -%} De scherpste mp4 tot 1080 breed. Een telefoon hoeft geen groter bestand te laden. {%- endcomment -%}
+          {%- assign file = '' -%}{%- assign best = 0 -%}
+          {%- for source in video.sources -%}{%- if source.mime_type == 'video/mp4' and source.width > best and source.width <= 1080 -%}{%- assign best = source.width -%}{%- assign file = source.url -%}{%- endif -%}{%- endfor -%}
+          {%- if file == '' -%}{%- for source in video.sources -%}{%- if source.mime_type == 'video/mp4' -%}{%- assign file = source.url -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+          {%- assign cover = block.settings.cover | default: video.preview_image -%}{%- assign title = block.settings.title | default: section.settings.heading -%}
+          <li {{ block.shopify_attributes }}>
+            <button type="button" class="film" data-film="{{ file }}" data-cover="{{ cover | image_url: width: 1080 }}" aria-haspopup="dialog" aria-label="{{ 'films.play' | t: title: title | escape }}">
+              <img src="{{ cover | image_url: width: 480 }}" srcset="{{ cover | image_url: width: 300 }} 300w, {{ cover | image_url: width: 480 }} 480w, {{ cover | image_url: width: 720 }} 720w" sizes="(min-width: 900px) 240px, (min-width: 520px) 20vw, 38vw" width="720" height="1280" alt="" loading="lazy">
+              <span class="film__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path d="M8.2 5.3v13.4c0 .9 1 1.4 1.7.9l9.6-6.7c.6-.4.6-1.4 0-1.8L9.9 4.4c-.7-.5-1.7 0-1.7.9Z" fill="currentColor"/></svg></span>
+            </button>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div class="films__nav" data-nav hidden>
+        <button type="button" class="films__arrow" data-dir="-1" aria-label="{{ 'films.previous' | t }}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
+        <button type="button" class="films__arrow" data-dir="1" aria-label="{{ 'films.next' | t }}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
+      </div>
+      {%- if section.settings.note != blank -%}<p class="films__note small">{{ section.settings.note | escape }}</p>{%- endif -%}
+      <dialog class="filmbox" aria-label="{{ section.settings.heading | escape }}">
+        <div class="filmbox__frame" data-frame>
+          <video playsinline loop preload="none" data-video></video><canvas class="filmbox__old" data-old aria-hidden="true"></canvas>
+          <button type="button" class="filmbox__toggle" data-toggle aria-label="{{ 'films.pause' | t }}"><span class="film__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path d="M8.2 5.3v13.4c0 .9 1 1.4 1.7.9l9.6-6.7c.6-.4.6-1.4 0-1.8L9.9 4.4c-.7-.5-1.7 0-1.7.9Z" fill="currentColor"/></svg></span></button>
+          <span class="filmbox__line" aria-hidden="true"><i data-line></i></span>
+        </div>
+        {%- if count > 1 -%}
+          <button type="button" class="films__arrow filmbox__turn" data-turn="-1" aria-label="{{ 'films.previous' | t }}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
+          <button type="button" class="films__arrow filmbox__turn filmbox__turn--next" data-turn="1" aria-label="{{ 'films.next' | t }}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
+        {%- endif -%}
+        <button type="button" class="films__arrow filmbox__close" data-close aria-label="{{ 'accessibility.close' | t }}">{%- render 'icon', name: 'close' -%}</button>
+      </dialog>
+    </film-row>
+  </section>
+  <script src="{{ 'film-row.js' | asset_url }}" defer></script>
+{%- elsif request.design_mode -%}
+  <p class="empty">{{ section.settings.heading | escape }}: voeg een blok Video toe en kies een filmpje. Een nieuw filmpje verschijnt pas als Shopify het heeft verwerkt, meestal binnen een paar minuten.</p>
+{%- endif -%}
+{% schema %}
+{ "name": "Videoslider", "settings": [
+    { "type": "text", "id": "heading", "label": "Kop", "default": "Zie ze schitteren" },
+    { "type": "range", "id": "show", "label": "Filmpjes naast elkaar op een laptop", "min": 3, "max": 6, "step": 1, "default": 5 },
+    { "type": "select", "id": "play_at", "label": "Plek van de afspeelknop", "default": "center", "options": [ { "value": "center", "label": "In het midden" }, { "value": "corner", "label": "Linksonder" } ], "info": "Linksonder is handig als er in het midden iets belangrijks te zien is." },
+    { "type": "text", "id": "note", "label": "Kleine tekst eronder", "info": "Zijn de filmpjes op de computer gemaakt? Zeg dat er dan bij." } ],
+  "max_blocks": 16,
+  "blocks": [ { "type": "video", "name": "Video", "settings": [
+      { "type": "video", "id": "video", "label": "Filmpje", "info": "Staand gefilmd (9:16) staat het mooist. Gebruik alleen filmpjes die van jou zijn, of waarvoor je toestemming hebt." },
+      { "type": "text", "id": "title", "label": "Wat zie je?", "info": "Voor klanten die het filmpje niet kunnen zien. Bijvoorbeeld: naamketting met de naam Emma." },
+      { "type": "image_picker", "id": "cover", "label": "Eigen omslagfoto", "info": "Leeg laten toont het begin van het filmpje." } ] } ],
+  "presets": [ { "name": "Videoslider", "blocks": [ { "type": "video" }, { "type": "video" }, { "type": "video" } ] } ] }
+{% endschema %}
