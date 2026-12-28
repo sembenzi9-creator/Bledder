@@ -13,7 +13,7 @@
 {%- else -%}
 {%- assign img = variant.featured_image | default: product.featured_image -%}
 {%- if img -%}
-  <img
+  <img {% if settings.row_product != blank and settings.row_product.id == product.id %}class="full"{% endif %}
     src="{{ img | image_url: width: 900 }}"
     srcset="{{ img | image_url: width: 480 }} 480w, {{ img | image_url: width: 900 }} 900w, {{ img | image_url: width: 1200 }} 1200w"
     sizes="{{ sizes | default: '(min-width: 900px) 30vw, 60vw' }}"

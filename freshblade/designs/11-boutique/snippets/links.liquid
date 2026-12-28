@@ -4,7 +4,8 @@
 {%- endcomment -%}
 {%- case kind -%}
   {%- when 'shop' -%}
-    {%- if product != blank -%}<li><a href="{{ product.url }}">{{ 'nav.bracelets' | t }}</a></li>{%- endif -%}
+    {%- if product != blank -%}<li><a href="{{ product.url }}">{%- if settings.row_product != blank -%}{{ 'nav.pair' | t }}{%- else -%}{{ 'nav.bracelets' | t }}{%- endif -%}</a></li>{%- endif -%}
+    {%- if settings.row_product != blank -%}<li><a href="{{ settings.row_product.url }}">{{ 'nav.row' | t }}</a></li>{%- endif -%}
     {%- if extra != blank -%}<li><a href="{{ extra.url }}">{{ 'nav.necklace' | t }}</a></li>{%- endif -%}
     <li><a href="{{ routes.root_url }}#kies-je-maand">{{ 'nav.months' | t }}</a></li>
     {%- if pages['contact'].url != blank -%}<li><a href="{{ pages['contact'].url }}">{{ pages['contact'].title }}</a></li>{%- endif -%}

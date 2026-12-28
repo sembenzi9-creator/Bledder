@@ -1,0 +1,237 @@
+{
+  "id": 11019177787739,
+  "handle": "tennisarmband-met-geboortesteen",
+  "live_handle": "minimalist-stylish-single-row-diamond-bracelet",
+  "title": "Tennisarmband met geboortesteen",
+  "live_title": "Minimalist Stylish Single Row Diamond Bracelet",
+  "template_suffix": "tennisarmband",
+  "options": [
+    "color"
+  ],
+  "note": "Prijs 39,95 voor elke variant, gelijk aan de winkel op 28-12-2026. Feiten van de leverancier (CJ, CJSL2725464): roestvrij staal 304, goudkleur met PVD in vacuum, ronde zirkonia, 2 mm breed, 15 cm plus 3 cm verlenging, 3 gram.",
+  "variants": [
+    {
+      "id": 55759182037339,
+      "option1": "Apr white gold",
+      "title": "Apr white gold",
+      "price": 3995,
+      "available": true,
+      "sku": "CJSL272546407GT",
+      "image": "tennis-04-goud.jpg"
+    },
+    {
+      "id": 55759182070107,
+      "option1": "Apr white steel",
+      "title": "Apr white steel",
+      "price": 3995,
+      "available": true,
+      "sku": "CJSL272546408HS",
+      "image": "tennis-04-zilver.jpg"
+    },
+    {
+      "id": 55759182102875,
+      "option1": "Aug light green gold",
+      "title": "Aug light green gold",
+      "price": 3995,
+      "available": true,
+      "sku": "CJSL272546415OL",
+      "image": "tennis-08-goud.jpg"
+    },
+    {
+      "id": 55759182135643,
+      "option1": "Aug light green steel",
+      "title": "Aug light green steel",
+      "price": 3995,
+      "available": true,
+      "sku": "CJSL272546416PK",
+      "image": "tennis-08-zilver.jpg"
+    },
+    {
+      "id": 55759182168411,
+      "option1": "Dec aqua blue gold",
+      "title": "Dec aqua blue gold",
+      "price": 3995,
+      "available": true,
+      "sku": "CJSL272546423WD",
+      "image": "tennis-12-goud.jpg"
+    },
+    {
+      "id": 55759182201179,
+      "option1": "Dec aqua blue steel",
+      "title": "Dec aqua blue steel",
+      "price": 3995,
+      "available": true,
+      "sku": "CJSL272546424XC",
+      "image": "tennis-12-zilver.jpg"
+    },
+    {
+      "id": 55759182233947,
+      "option1": "Feb violet gold",
+      "title": "Feb violet gold",
+      "price": 3995,
+      "available": true,
+      "sku": "CJSL272546403CX",
+      "image": "tennis-02-goud.jpg"
+    },
+    {
+      "id": 55759182266715,
+      "option1": "Feb violet steel",
+      "title": "Feb violet steel",
+      "price": 3995,
+      "available": true,
+      "sku": "CJSL272546404DW",
+      "image": "tennis-02-zilver.jpg"
+    },
+    {
+      "id": 55759182299483,
+      "option1": "Jan red gold",
+      "title": "Jan red gold",
+      "price": 3995,
+      "available": true,
+      "sku": "CJSL272546401AZ",
+      "image": "tennis-01-goud.jpg"
+    },
+    {
+      "id": 55759182332251,
+      "option1": "Jan red steel",
+      "title": "Jan red steel",
+      "price": 3995,
+      "available": true,
+      "sku": "CJSL272546402BY",
+      "image": "tennis-01-zilver.jpg"
+    },
+    {
+      "id": 55759182365019,
+      "option1": "Jul rose red gold",
+      "title": "Jul rose red gold",
+      "price": 3995,
+      "available": true,
+      "sku": "CJSL272546413MN",
+      "image": "tennis-07-goud.jpg"
+    },
+    {
+      "id": 55759182397787,
+      "option1": "Jul rose red steel",
+      "title": "Jul rose red steel",
+      "price": 3995,
+      "available": true,
+      "sku": "CJSL272546414NM",
+      "image": "tennis-07-zilver.jpg"
+    },
+    {
+      "id": 55759182430555,
+      "option1": "Jun purple gold",
+      "title": "Jun purple gold",
+      "price": 3995,
+      "available": true,
+      "sku": "CJSL272546411KP",
+      "image": "tennis-06-goud.jpg"
+    },
+    {
+      "id": 55759182463323,
+      "option1": "Jun purple steel",
+      "title": "Jun purple steel",
+      "price": 3995,
+      "available": true,
+      "sku": "CJSL272546412LO",
+      "image": "tennis-06-zilver.jpg"
+    },
+    {
+      "id": 55759182496091,
+      "option1": "Mar light blue gold",
+      "title": "Mar light blue gold",
+      "price": 3995,
+      "available": true,
+      "sku": "CJSL272546405EV",
+      "image": "tennis-03-goud.jpg"
+    },
+    {
+      "id": 55759182528859,
+      "option1": "Mar light blue steel",
+      "title": "Mar light blue steel",
+      "price": 3995,
+      "available": true,
+      "sku": "CJSL272546406FU",
+      "image": "tennis-03-zilver.jpg"
+    },
+    {
+      "id": 55759182561627,
+      "option1": "May green gold",
+      "title": "May green gold",
+      "price": 3995,
+      "available": true,
+      "sku": "CJSL272546409IR",
+      "image": "tennis-05-goud.jpg"
+    },
+    {
+      "id": 55759182594395,
+      "option1": "May green steel",
+      "title": "May green steel",
+      "price": 3995,
+      "available": true,
+      "sku": "CJSL272546410JQ",
+      "image": "tennis-05-zilver.jpg"
+    },
+    {
+      "id": 55759182627163,
+      "option1": "Nov light yellow gold",
+      "title": "Nov light yellow gold",
+      "price": 3995,
+      "available": true,
+      "sku": "CJSL272546421UF",
+      "image": "tennis-11-goud.jpg"
+    },
+    {
+      "id": 55759182659931,
+      "option1": "Nov light yellow steel",
+      "title": "Nov light yellow steel",
+      "price": 3995,
+      "available": true,
+      "sku": "CJSL272546422VE",
+      "image": "tennis-11-zilver.jpg"
+    },
+    {
+      "id": 55759182692699,
+      "option1": "Oct pink gold",
+      "title": "Oct pink gold",
+      "price": 3995,
+      "available": true,
+      "sku": "CJSL272546419SH",
+      "image": "tennis-10-goud.jpg"
+    },
+    {
+      "id": 55759182725467,
+      "option1": "Oct pink steel",
+      "title": "Oct pink steel",
+      "price": 3995,
+      "available": true,
+      "sku": "CJSL272546420TG",
+      "image": "tennis-10-zilver.jpg"
+    },
+    {
+      "id": 55759182758235,
+      "option1": "Sep sapphire blue gold",
+      "title": "Sep sapphire blue gold",
+      "price": 3995,
+      "available": true,
+      "sku": "CJSL272546417QJ",
+      "image": "tennis-09-goud.jpg"
+    },
+    {
+      "id": 55759182791003,
+      "option1": "Sep sapphire blue steel",
+      "title": "Sep sapphire blue steel",
+      "price": 3995,
+      "available": true,
+      "sku": "CJSL272546418RI",
+      "image": "tennis-09-zilver.jpg"
+    }
+  ],
+  "extra_images": [
+    "tennis-pols.jpg",
+    "tennis-dichtbij.jpg",
+    "tennis-goud-en-zilver.jpg",
+    "tennis-gedragen.jpg",
+    "tennis-twaalf-maanden.jpg"
+  ]
+}

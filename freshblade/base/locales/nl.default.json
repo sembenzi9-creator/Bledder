@@ -193,7 +193,9 @@
   "nav": {
     "bracelets": "Armband",
     "necklace": "Naamketting",
-    "months": "Kies je maand"
+    "months": "Kies je maand",
+    "pair": "Toi et Moi",
+    "row": "Tennisarmband"
   },
   "reviews": {
     "score": "{{ score }} van 5 sterren",
@@ -228,5 +230,22 @@
     "resume": "Afspelen",
     "previous": "Vorige filmpje",
     "next": "Volgende filmpje"
+  },
+  "row": {
+    "view_chosen": "Foto van jouw keuze",
+    "tones": {
+      "m1": "granaatrood",
+      "m2": "lila",
+      "m3": "lichtblauw",
+      "m4": "helder wit",
+      "m5": "smaragdgroen",
+      "m6": "donkerpaars",
+      "m7": "rozerood",
+      "m8": "olijfgroen",
+      "m9": "saffierblauw",
+      "m10": "zachtroze",
+      "m11": "zachtgeel",
+      "m12": "zeeblauw"
+    }
   }
 }

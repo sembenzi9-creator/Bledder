@@ -7,7 +7,7 @@ const { createSite } = await import(pathToFileURL(path.join(here, 'engine.mjs'))
 const walk = (d, b = d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name), b) : [path.relative(b, path.join(d, e.name))]));
 const cp = (a, b) => { fs.mkdirSync(path.dirname(b), { recursive: true }); fs.copyFileSync(a, b); };
 const J = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
-const content = { product: J(`${root}/content/product.json`), menus: J(`${root}/content/menus.json`), pages: J(`${root}/content/pages.json`), shop: J(`${root}/content/shop.json`), extra: [J(`${root}/content/ketting.json`)] };
+const content = { product: J(`${root}/content/product.json`), menus: J(`${root}/content/menus.json`), pages: J(`${root}/content/pages.json`), shop: J(`${root}/content/shop.json`), extra: [J(`${root}/content/ketting.json`), J(`${root}/content/tennis.json`)] };
 // "live": hetzelfde thema, maar met de producten zoals ze nu in de winkel staan en zonder menu's en pagina's die er nog niet zijn
 const live = process.argv[4] === 'live';
 const names = new Map([content.product, ...content.extra].map((q) => [q.handle, q.live_handle]));
@@ -66,11 +66,11 @@ for (const slug of fs.readdirSync(`${root}/designs`).sort()) {
     .replace('<script src="assets/theme.js" defer></script>', '').replace('</body>', () => `<script type="application/json" id="bundle">${JSON.stringify(files).replace(/</g, '\\u003c')}</script><script>${asset('theme.js').replace("'fb-month'", `'${key}'`)}</script></body>`);
   if (/href="assets\/(theme|design)|src="assets\/theme/.test(html)) throw new Error('niet alles ingevoegd');
   fs.writeFileSync(`${web}/index.html`, html);
-  for (const f of walk(`${theme}/assets`)) if (f.endsWith('.woff2') || /^(lach-|pols-|bord-|druppel-|podium|zonlicht|foto-|groot-|sluiting|belofte-|zandgolven)/.test(f) || (f.endsWith('.js') && f !== 'theme.js')) cp(`${theme}/assets/${f}`, `${web}/assets/${f}`);
+  for (const f of walk(`${theme}/assets`)) if (f.endsWith('.woff2') || /^(lach-|pols-|bord-|druppel-|podium|zonlicht|foto-|groot-|sluiting|belofte-|zandgolven|tennis-)/.test(f) || (f.endsWith('.js') && f !== 'theme.js')) cp(`${theme}/assets/${f}`, `${web}/assets/${f}`);
   // filmpjes staan in Shopify bij Bestanden, niet in het thema
   if (fs.existsSync(`${root}/fotos/films`)) for (const f of walk(`${root}/fotos/films`)) if (/\.(mp4|webp)$/.test(f) && slug.startsWith('11')) cp(`${root}/fotos/films/${f}`, `${web}/assets/${f}`);
   // elke pagina één keer renderen zodat fouten nu opvallen
-  for (const p of ['/products/x', `/products/x?variant=${content.product.variants[0].id}`, '/collections/x', '/cart', '/search', `/products/${content.extra[0].handle}`, '/404', '/policies/privacy-policy', ...Object.keys(content.pages).map((x) => `/pages/${x}`)]) site.mainHtml(p, [{ id: content.product.variants[0].id, quantity: 2 }]);
+  for (const p of ['/products/x', `/products/x?variant=${content.product.variants[0].id}`, '/collections/x', '/cart', '/search', `/products/${content.extra[0].handle}`, `/products/${content.extra[1].handle}`, `/products/${content.extra[1].handle}?variant=${content.extra[1].variants[5].id}`, '/404', '/policies/privacy-policy', ...Object.keys(content.pages).map((x) => `/pages/${x}`)]) site.mainHtml(p, [{ id: content.product.variants[0].id, quantity: 2 }]);
   site.sectionById('cart-drawer', [{ id: content.product.variants[1].id, quantity: 1 }]);
   console.log('ok', slug);
 }

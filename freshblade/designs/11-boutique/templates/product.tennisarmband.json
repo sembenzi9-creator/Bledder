@@ -1,0 +1,201 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-row-bracelet",
+      "settings": {
+        "max_media": 5,
+        "photo_note": "De meeste foto's zijn op de computer gemaakt. In het echt kunnen kleur en glans iets anders zijn.",
+        "badge_1": "Roestvrij staal",
+        "badge_2": "15 tot 18 cm",
+        "badge_3": "Gratis verzending",
+        "bar": "Gratis verzending in de Benelux",
+        "text": "<p>Eén fijne rij steentjes, allemaal in de kleur van jouw geboortemaand. Fijn genoeg voor elke dag, en mooi om er een paar van naast elkaar te dragen.</p>"
+      },
+      "blocks": {
+        "f1": {
+          "type": "fold",
+          "settings": {
+            "heading": "Maat",
+            "text": "<p>De armband is 15 cm lang en 2 mm breed. Bij de sluiting zit een verlengkettinkje van 3 cm. Zo draag je hem van 15 tot 18 cm.</p><p>Twijfel je? Leg een touwtje om je pols, precies zoals je de armband wilt dragen. Meet daarna het touwtje op.</p>"
+          }
+        },
+        "f2": {
+          "type": "fold",
+          "settings": {
+            "heading": "Materiaal en stenen",
+            "text": "<p>Roestvrij staal, goudkleurig of zilverkleurig. Hij is niet van goud of zilver.</p><p>De stenen zijn zirkonia: geslepen stenen die in een fabriek worden gemaakt. Je krijgt de kleur van je geboortemaand, niet de edelsteen zelf.</p>"
+          }
+        },
+        "f3": {
+          "type": "fold",
+          "settings": {
+            "heading": "Verzenden en retourneren",
+            "text": "<p>Verzending is gratis in Nederland, België en Luxemburg. Je hebt 14 dagen bedenktijd nadat je de armband hebt ontvangen. Lees meer bij <a href=\"/pages/verzending\">Verzending</a> en <a href=\"/pages/retourneren\">Retourneren</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3"
+      ]
+    },
+    "films": {
+      "type": "video-slider",
+      "settings": {
+        "heading": "Zie ze schitteren",
+        "show": 5,
+        "play_at": "corner",
+        "note": "Deze filmpjes zijn op de computer gemaakt. In het echt kunnen kleur en glans iets anders zijn."
+      },
+      "blocks": {
+        "v1": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/film-tennis-pols.mp4",
+            "title": "Drie tennisarmbanden om een pols, met witte, roze en groene steentjes"
+          }
+        },
+        "v2": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/film-tennis-dichtbij.mp4",
+            "title": "Tennisarmbanden van dichtbij, met blauwe, witte en rozerode steentjes"
+          }
+        },
+        "v3": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/film-armband-december.mp4",
+            "title": "Toi et Moi armband van december met een blauwe en een roze steen, in de avondzon"
+          }
+        },
+        "v4": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/film-armband-set.mp4",
+            "title": "Twee Toi et Moi armbanden om een pols: mei en december"
+          }
+        },
+        "v5": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/film-armband-januari.mp4",
+            "title": "Toi et Moi armband van januari met een rode en een groene steen"
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5"
+      ]
+    },
+    "samen": {
+      "type": "quality",
+      "settings": {
+        "image": "tennis-pols.jpg",
+        "photo_alt": "Drie tennisarmbanden om een pols, met witte, roze en groene steentjes",
+        "heading": "Een steen voor iedereen van wie je houdt",
+        "text": "<p>Jouw maand, en die van je kinderen, je zus of je moeder ernaast. Elke armband is maar <strong>2 mm breed</strong>, dus je draagt er makkelijk een paar tegelijk.</p><p>Goudkleurig en zilverkleurig door elkaar staat ook mooi.</p>",
+        "tip": ""
+      }
+    },
+    "twaalf": {
+      "type": "promise",
+      "settings": {
+        "image": "tennis-twaalf-maanden.jpg",
+        "heading": "Twaalf maanden, twaalf kleuren",
+        "text": "<p>Van granaatrood voor januari tot zeeblauw voor december. Draag je eigen maand, of verras iemand met de hare.</p>"
+      }
+    },
+    "quality": {
+      "type": "quality",
+      "settings": {
+        "asset": "belofte-zomer.webp",
+        "photo_alt": "",
+        "heading": "Gemaakt om vaak te dragen",
+        "text": "<p>Een mooie armband hoort niet in een doosje te blijven liggen. Daarom is deze van <strong>roestvrij staal</strong>. Dat is sterk en roest niet snel.</p><p>Met het verlengkettinkje maak je hem <strong>precies passend</strong>. En is er iets mis? <strong>Mail ons, dan lossen we het op.</strong></p>",
+        "tip": "Tip: doe hem af als je gaat douchen of zwemmen. Zo blijft hij langer mooi."
+      }
+    },
+    "pair": {
+      "type": "pair",
+      "settings": {
+        "product": "toi-et-moi-armband",
+        "heading": "Mooi samen met de Toi et Moi",
+        "text": "<p>Twee stenen naast elkaar, in dezelfde maand.</p>",
+        "button": "Bekijk de armband",
+        "example": "Mila"
+      }
+    },
+    "reviews": {
+      "type": "reviews",
+      "settings": {
+        "heading": "Beoordelingen"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "heading": "Veelgestelde vragen"
+      },
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Zijn het echte edelstenen?",
+            "answer": "<p>Nee. De stenen zijn zirkonia: geslepen stenen die in een fabriek worden gemaakt. Je krijgt de kleur van je geboortemaand, niet de edelsteen zelf.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Past hij om mijn pols?",
+            "answer": "<p>Je draagt hem van 15 tot 18 cm. Leg een touwtje om je pols, precies zoals je de armband wilt dragen, en meet het op.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Waar is hij van gemaakt?",
+            "answer": "<p>Van roestvrij staal, goudkleurig of zilverkleurig. Hij is niet van goud of zilver.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Mag hij nat worden?",
+            "answer": "<p>Doe hem liever af als je gaat douchen of zwemmen. Zo blijft hij langer mooi.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Kan ik hem terugsturen?",
+            "answer": "<p>Ja. Je hebt 14 dagen bedenktijd nadat je de armband hebt ontvangen. Hoe het werkt lees je bij <a href=\"/pages/retourneren\">Retourneren</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "films",
+    "samen",
+    "twaalf",
+    "quality",
+    "pair",
+    "reviews",
+    "faq"
+  ]
+}

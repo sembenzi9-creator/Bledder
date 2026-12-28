@@ -1,9 +1,11 @@
-{%- comment -%} Nette naam van een variant: de maand in het Nederlands, of anders de variantnaam zelf. {%- endcomment -%}
+{%- comment -%} Nette naam van een variant: de maand in het Nederlands, of anders de variantnaam zelf. Eindigt de naam op gold of steel, dan komt de kleur erbij. {%- endcomment -%}
 {%- capture month -%}{%- render 'month-number', value: variant.option1 -%}{%- endcapture -%}
 {%- assign month = month | strip -%}
 {%- if month != blank -%}
   {%- assign key = 'months.m' | append: month -%}
   {{- key | t -}}
+  {%- assign tail = variant.option1 | downcase | split: ' ' | last -%}
+  {%- if tail == 'steel' -%}, {{ 'name.silver' | t | downcase }}{%- elsif tail == 'gold' -%}, {{ 'name.gold' | t | downcase }}{%- endif -%}
 {%- else -%}
   {{- variant.title -}}
 {%- endif -%}

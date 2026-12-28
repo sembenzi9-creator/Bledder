@@ -1,6 +1,6 @@
 {%- comment -%}
   Haalt de geboortemaand uit een variantnaam, als nummer 1 t/m 12. Leeg als er geen maand in staat.
-  Werkt met Nederlandse en Engelse namen, zoals "Februari" of "February Dark Purple".
+  Werkt met Nederlandse en Engelse namen, zoals "Februari" of "February Dark Purple", en met korte namen zoals "Feb violet gold".
   Gebruik: capture + render 'month-number', value: variant.option1
 {%- endcomment -%}
 {%- liquid
@@ -29,5 +29,31 @@
     echo '12'
   elsif v == 'mei' or v == 'may' or v contains 'mei ' or v contains 'may '
     echo '5'
+  else
+    assign short = v | slice: 0, 4
+    case short
+      when 'jan '
+        echo '1'
+      when 'feb '
+        echo '2'
+      when 'mar '
+        echo '3'
+      when 'apr '
+        echo '4'
+      when 'jun '
+        echo '6'
+      when 'jul '
+        echo '7'
+      when 'aug '
+        echo '8'
+      when 'sep '
+        echo '9'
+      when 'oct '
+        echo '10'
+      when 'nov '
+        echo '11'
+      when 'dec '
+        echo '12'
+    endcase
   endif
 -%}

@@ -17,7 +17,7 @@
         {%- elsif own != blank -%}
           <img src="{{ own | asset_url }}" width="1200" height="1380" alt="" loading="lazy">
         {%- elsif item.image -%}
-          <img src="{{ item.image | image_url: width: 240 }}" width="{{ item.image.width }}" height="{{ item.image.height }}" alt="" loading="lazy">
+          <img {% if settings.row_product != blank and settings.row_product.id == item.product.id %}class="full"{% endif %} src="{{ item.image | image_url: width: 240 }}" width="{{ item.image.width }}" height="{{ item.image.height }}" alt="" loading="lazy">
         {%- endif -%}
       </a>
       <div class="line__text">

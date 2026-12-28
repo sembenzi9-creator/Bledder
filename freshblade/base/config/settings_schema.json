@@ -27,6 +27,12 @@
         "info": "Voor dit product gebruikt het thema de getekende ketting."
       },
       {
+        "type": "product",
+        "id": "row_product",
+        "label": "Tennisarmband",
+        "info": "Dit product komt in het menu en in de zoekbalk."
+      },
+      {
         "type": "select",
         "id": "start_month",
         "label": "Maand bij het eerste bezoek",
