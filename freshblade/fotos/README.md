@@ -50,3 +50,16 @@ Met een blok `film` in het json-bestand maakt `ketting3d.py` een reeks beelden w
 Het filmpje loopt heen en terug, dus het kan zonder sprong blijven draaien. `van` en `naar` zijn de camera aan het begin en aan het eind, `zon` is de stand van de zon. Tussenbeelden berekenen kan niet voor alle beelden: dan verdwijnt de schittering in de steen.
 
 In de winkel staan ze bij Bestanden in Shopify (`film-ketting-emma.mp4` enzovoort). Het blijven voorbeelden van de computer: dat staat ook onder de slider. Vervang ze door eigen filmpjes zodra die er zijn. Gebruik nooit filmpjes van een andere winkel.
+
+## Tennisarmband
+
+`ketting3d.py` kan ook een armband met een rij ronde stenen maken: 57 vlakken per steen, vierkante bakjes met vier klauwen, een karabijnsluiting en een verlengkettinkje. De opdrachten staan in `ketting3d/tennis/`.
+
+    python ketting3d/ketting3d.py ketting3d/tennis/hoofd.json hoofd            (24 foto's: 12 maanden in goud en zilver, ongeveer 80 seconden per foto)
+    python ketting3d/ketting3d.py ketting3d/tennis/breed.json breed.png        (dezelfde foto, maar breder)
+    python ketting3d/ketting3d.py ketting3d/tennis/steentje.json rond          (12 losse stenen met doorzichtige achtergrond)
+    python ketting3d/ketting3d.py ketting3d/tennis/film-pols.json film-pols    (36 beelden, daarna `ketting3d/film/maakfilm.sh`)
+
+De 24 foto's zijn vierkant. `ketting3d/tennis/zet.py` plakt ze in de brede foto, zodat de armband ook op een laptop helemaal in beeld blijft. De kleuren van de stenen (`r1` tot en met `r12`) zijn op het oog gelijk gemaakt aan de foto's van de leverancier.
+
+Twee foto's zijn van de leverancier zelf, zonder merknaam erop: `tennis-goud-en-zilver.jpg` en `tennis-gedragen.jpg`. De andere foto's van de leverancier hebben de naam eManco in beeld en gebruiken we niet.
