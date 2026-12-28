@@ -59,3 +59,7 @@ Dit ontwerp volgt de opbouw van de grote sieradenwinkels: maanden in tabs, hoge 
 - **Setkorting**: vanaf twee Toi et Moi armbanden gaat er per armband € 5 af (set € 69,90 in plaats van € 79,90). De korting zelf is de automatische korting "Setkorting" in Shopify, sinds 28-12-2026, zonder einddatum. Het thema laat hem alleen zien: Thema-instellingen > Set van twee > `set_off` (in euro per set). Verander altijd allebei. `snippets/set-price.liquid` toont de prijs, op de productpagina en in het blok Set van twee op de homepage.
 - **Beoordelingen**: `sections/reviews.liquid`, op beide productpagina's. Aantal en gemiddelde worden geteld uit de blokken. Het formulier komt per e-mail binnen; pas na controle van het bestelnummer voegt de winkelier de beoordeling toe als blok. Alleen echte beoordelingen.
 - **Valentijnsblok**: verdwijnt vanzelf na 26 januari 2027. De datum staat in de sectie Cadeau.
+
+## Logo
+
+In `logo/` staan de logo's, bijvoorbeeld voor de Meta-pagina: een ronde armband met de naam erin (licht en donker), de twee stenen met de naam, en alleen de naam. Elk logo is er als SVG en als PNG van 2048 x 2048, met genoeg ruimte om er een rondje van te maken. `python3 logo.py` tekent ze opnieuw, `node png.cjs` maakt de PNG's. De letter is Marcellus (Open Font License, ook voor een winkel vrij te gebruiken).
