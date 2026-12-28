@@ -29,11 +29,13 @@
     "sale_price": "Aanbiedingsprijs",
     "regular_price": "Normale prijs",
     "save": "Bespaar {{ percent }}%",
+    "save_amount": "Bespaar {{ amount }}",
     "view": "Bekijk de armband",
     "empty": "Kies een product in de thema-editor.",
     "set_label": "Hoeveel armbanden wil je?",
     "one": "Eén armband",
     "two": "Set van twee",
+    "set_off": "{{ amount }} korting",
     "first": "Armband 1",
     "second": "Armband 2",
     "set_hint": "Kies een tweede maand. Bijvoorbeeld die van je moeder, je zus of je beste vriendin."

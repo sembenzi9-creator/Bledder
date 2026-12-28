@@ -1,0 +1,5 @@
+{%- comment -%} Prijs van een set van twee met de setkorting eraf. Gebruik: render 'set-price', total: total, off: set_off (allebei in centen) {%- endcomment -%}
+{%- assign now = total | minus: off -%}{%- assign amount = off | money_without_trailing_zeros -%}
+<span class="visually-hidden">{{ 'product.sale_price' | t }}</span><span data-now>{{ now | money }}</span>
+<span class="visually-hidden">{{ 'product.regular_price' | t }}</span><s data-was>{{ total | money }}</s>
+<span class="save">{{ 'product.save_amount' | t: amount: amount }}</span>

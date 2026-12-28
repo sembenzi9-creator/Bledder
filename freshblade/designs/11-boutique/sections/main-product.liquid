@@ -10,7 +10,8 @@
   assign colour_key = 'month_' | append: month | append: '_name'
 -%}
 <section class="product">
-  <month-form class="product__inner" data-update-url="{{ product.url }}" {% if product.selected_variant %}data-explicit{% endif %}>
+  {%- assign set_off = 0 -%}{%- if settings.set_off > 0 and settings.month_product != blank and settings.month_product.id == product.id -%}{%- assign set_off = settings.set_off | times: 100 -%}{%- endif -%}
+  <month-form class="product__inner" data-set-off="{{ set_off }}" data-update-url="{{ product.url }}" {% if product.selected_variant %}data-explicit{% endif %}>
     {%- render 'variant-data', product: product -%}
     <div class="mosaic">
       <div class="mosaic__main stage" data-hang>{%- render 'variant-image', product: product, variant: current, sizes: '(min-width: 900px) 50vw, 100vw' -%}{%- render 'stage' -%}</div>
@@ -58,8 +59,9 @@
           <fieldset class="setpick">
             <legend class="visually-hidden">{{ 'product.set_label' | t }}</legend>
             <label><input type="radio" name="set" value="1" id="Set-1" data-set checked><span>{{ 'product.one' | t }}</span></label>
-            <label><input type="radio" name="set" value="2" id="Set-2" data-set><span>{{ 'product.two' | t }}</span></label>
+            <label><input type="radio" name="set" value="2" id="Set-2" data-set><span>{{ 'product.two' | t }}</span>{%- if set_off > 0 -%}{%- assign amount = set_off | money_without_trailing_zeros -%}<small class="setpick__off">{{ 'product.set_off' | t: amount: amount }}</small>{%- endif -%}</label>
           </fieldset>
+          {%- if set_off > 0 -%}{%- assign total = current.price | times: 2 -%}<template data-set-price>{%- render 'set-price', total: total, off: set_off -%}</template>{%- endif -%}
         {%- endif -%}
         <div class="product__picker">
           {%- unless product.has_only_default_variant -%}

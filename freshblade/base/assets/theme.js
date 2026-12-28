@@ -131,7 +131,7 @@
       const available = v.available && (!two || two.available);
       set('[data-title]', (el) => write(el, v.title));
       set('[data-colour]', (el) => write(el, v.colour));
-      set('[data-price]', (el) => { const was = el.textContent.trim(); if (two) el.textContent = money(v.cents + two.cents); else el.innerHTML = v.price; if (el.textContent.trim() !== was) fadeIn(el); });
+      set('[data-price]', (el) => { const was = el.textContent.trim(); if (two) this.setPrice(el, v.cents + two.cents); else el.innerHTML = v.price; if (el.textContent.trim() !== was) fadeIn(el); });
       set('[data-second-title]', (el) => write(el, two ? two.title : ''));
       set('[data-second-colour]', (el) => write(el, two ? two.colour : ''));
       set('[data-hang-second]', (el) => { if (two) showImage(el, two); });
@@ -151,6 +151,15 @@
         const a = chosen.getBoundingClientRect(); const b = strip.getBoundingClientRect();
         strip.scrollBy({ left: a.left + a.width / 2 - b.left - b.width / 2, behavior: 'smooth' });
       }
+    }
+    /* Prijs van de set. Is er een setkorting, dan staat de prijs zonder korting er doorgestreept bij. */
+    setPrice(el, total) {
+      const off = Number(this.dataset.setOff) || 0;
+      const look = this.querySelector('[data-set-price]');
+      if (!off || !look) { el.textContent = money(total); return; }
+      el.replaceChildren(look.content.cloneNode(true));
+      el.querySelector('[data-now]').textContent = money(total - off);
+      el.querySelector('[data-was]').textContent = money(total);
     }
     thumb(button) {
       const stage = this.querySelector('[data-hang]');

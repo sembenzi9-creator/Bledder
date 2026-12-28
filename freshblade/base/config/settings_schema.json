@@ -497,6 +497,22 @@
     ]
   },
   {
+    "name": "Set van twee",
+    "settings": [
+      {
+        "type": "range",
+        "id": "set_off",
+        "label": "Korting op een set van twee armbanden",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "€",
+        "default": 0,
+        "info": "Laat de korting zien bij de armband van de maanden en op de homepage. 0 verbergt hem. De korting zelf staat in Shopify bij Kortingen en heet Setkorting. Verander ze altijd allebei, anders klopt de prijs niet."
+      }
+    ]
+  },
+  {
     "name": "Letters",
     "settings": [
       {

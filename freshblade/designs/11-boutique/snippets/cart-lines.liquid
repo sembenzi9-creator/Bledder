@@ -33,7 +33,7 @@
           {%- if property.last != blank and mark != '_' -%}<p>{{ property.first }}: <strong>{{ property.last | escape }}</strong></p>{%- endif -%}
         {%- endfor -%}
         {%- for discount in item.line_level_discount_allocations -%}
-          <p>{{ discount.discount_application.title }} (−{{ discount.amount | money }})</p>
+          <p class="line__off">{{ discount.discount_application.title | escape }} <span>(−{{ discount.amount | money }})</span></p>
         {%- endfor -%}
         <div class="line__row">
           <div class="qty">

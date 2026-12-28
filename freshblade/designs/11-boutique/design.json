@@ -28,6 +28,7 @@
   "body": "\"Cabin\", \"Gill Sans\", \"Gill Sans Nova\", Calibri, sans-serif",
   "settings": {
     "start_month": "12",
+    "set_off": 10,
     "cart_note": "Gratis verzending in de Benelux.",
     "month_product": "toi-et-moi-armband",
     "name_product": "naamketting-met-geboortesteen"

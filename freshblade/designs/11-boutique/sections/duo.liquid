@@ -24,7 +24,8 @@
 {%- if product != blank and months.first != 'geen' -%}
   <section class="duo" id="set-van-twee">
     <div class="duo__head"><h2>{{ section.settings.heading | escape }}</h2><div class="rte">{{ section.settings.text }}</div></div>
-    <month-form>
+    {%- assign set_off = 0 -%}{%- if settings.set_off > 0 and settings.month_product != blank and settings.month_product.id == product.id -%}{%- assign set_off = settings.set_off | times: 100 -%}{%- endif -%}
+    <month-form data-set-off="{{ set_off }}">
       {%- form 'product', product, id: 'duo-form', novalidate: 'novalidate' -%}
         <div class="duo__pair">
           <div class="duo__rings">
@@ -45,7 +46,8 @@
           </div>
         </div>
         <div class="duo__buy">
-          <p class="duo__price"><span>{{ 'product.two' | t }}</span> <strong class="price" data-price>{%- assign both = first.price | plus: second.price -%}{{ both | money }}</strong></p>
+          <p class="duo__price"><span>{{ 'product.two' | t }}</span> <strong class="price" data-price>{%- assign both = first.price | plus: second.price -%}{%- if set_off > 0 -%}{%- render 'set-price', total: both, off: set_off -%}{%- else -%}{{ both | money }}{%- endif -%}</strong></p>
+          {%- if set_off > 0 -%}<template data-set-price>{%- render 'set-price', total: both, off: set_off -%}</template>{%- endif -%}
           {%- render 'buy-button', variant: first -%}
         </div>
         <p class="form-error center" role="alert" data-error hidden></p>

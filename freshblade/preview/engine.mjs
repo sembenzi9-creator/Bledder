@@ -115,8 +115,14 @@ export function createSite({ Liquid, Tokenizer, files, content, base }) {
     const html = engine.renderSync(parsed, { ...globals, section }, { globals });
     return `<div id="shopify-section-${id}" class="shopify-section section-${type}">${html}</div>`;
   };
+  /* Doet de automatische Setkorting van Shopify na: vanaf twee armbanden de helft van de setkorting per armband */
+  const setkorting = (items) => {
+    const mee = items.filter((i) => settings.month_product && i.product.handle === settings.month_product.handle); const off = (settings.set_off || 0) * 50;
+    if (off && mee.reduce((a, i) => a + i.quantity, 0) >= 2) mee.forEach((i) => { i.final_line_price -= off * i.quantity; i.line_level_discount_allocations = [{ amount: off * i.quantity, discount_application: { title: 'Setkorting' } }]; });
+  };
   const cartObject = (lines) => {
     const items = lines.map((l, index) => { const v = variantById(l.id); return { index, quantity: l.quantity, product: v.product, variant: v, properties: Object.entries(l.properties || {}), title: v.title, url: v.url, image: v.featured_image, original_line_price: v.price * l.quantity, final_line_price: v.price * l.quantity, line_level_discount_allocations: [], url_to_remove: '#' }; });
+    setkorting(items);
     return { items, item_count: items.reduce((a, b) => a + b.quantity, 0), total_price: items.reduce((a, b) => a + b.final_line_price, 0), cart_level_discount_applications: [], currency: { iso_code: 'EUR' } };
   };
   const searchFor = (q) => { const hits = q ? products.filter((x) => `${x.title} ${x.variants.map((v) => v.title)}`.toLowerCase().includes(q.toLowerCase())) : []; return { performed: !!q, terms: q || '', results: hits, results_count: hits.length }; };
