@@ -1,0 +1,35 @@
+{%- if section.settings.notice != blank -%}<p class="notice">{{ section.settings.notice }}</p>{%- endif -%}
+<header class="top">
+  <a class="brand" href="{{ routes.root_url }}">
+    {%- if settings.logo -%}
+      {{ settings.logo | image_url: width: 480 | image_tag: alt: shop.name, width: settings.logo_width, height: nil, style: 'height:auto' }}
+    {%- else -%}
+      {{ shop.name }}
+    {%- endif -%}
+  </a>
+  {%- assign links = section.settings.menu.links -%}
+  {%- if links.size > 0 -%}
+    <nav class="top-nav" aria-label="{{ 'general.menu' | t }}">
+      {%- for link in links -%}<a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>{%- endfor -%}
+    </nav>
+  {%- endif -%}
+  <div class="top-act">
+    <a class="top-search" href="{{ routes.search_url }}">{{ 'search.title' | t }}</a>
+    <a href="{{ routes.cart_url }}" data-cart-open>{{ 'cart.title' | t }} <span data-cart-count>{{ cart.item_count }}</span></a>
+    {%- if links.size > 0 -%}
+      <details class="top-menu">
+        <summary>{{ 'general.menu' | t }}</summary>
+        <nav aria-label="{{ 'general.menu' | t }}">
+          {%- for link in links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+          <a href="{{ routes.search_url }}">{{ 'search.title' | t }}</a>
+        </nav>
+      </details>
+    {%- endif -%}
+  </div>
+</header>
+{% schema %}
+{"name":"Header","settings":[
+  {"type":"link_list","id":"menu","label":"Menu","default":"main-menu"},
+  {"type":"inline_richtext","id":"notice","label":"Notice above the header","info":"Leave empty to hide."}
+]}
+{% endschema %}

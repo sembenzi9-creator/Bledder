@@ -1,0 +1,42 @@
+<footer class="foot">
+  <div class="foot-in">
+    <p class="foot-brand">{{ shop.name }}</p>
+    {%- if section.settings.menu.links.size > 0 -%}
+      <nav aria-label="{{ 'general.footer' | t }}">
+        {%- for link in section.settings.menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+      </nav>
+    {%- endif -%}
+    {%- if shop.policies.size > 0 -%}
+      <nav aria-label="{{ 'general.policies' | t }}">
+        {%- for policy in shop.policies -%}<a href="{{ policy.url }}">{{ policy.title }}</a>{%- endfor -%}
+      </nav>
+    {%- endif -%}
+    {%- if section.settings.show_newsletter -%}
+      {% form 'customer', class: 'news' %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <label for="news-{{ section.id }}">{{ 'newsletter.label' | t }}</label>
+        <div class="join">
+          <input id="news-{{ section.id }}" type="email" name="contact[email]" autocomplete="email" required placeholder="{{ 'newsletter.placeholder' | t }}">
+          <button class="btn">{{ 'newsletter.button' | t }}</button>
+        </div>
+        {%- if form.posted_successfully? -%}<p role="status">{{ 'newsletter.done' | t }}</p>{%- endif -%}
+        {%- if form.errors -%}<p role="alert">{{ form.errors.messages.email | default: form.errors.messages.form }}</p>{%- endif -%}
+      {% endform %}
+    {%- endif -%}
+  </div>
+  <div class="foot-end">
+    <span>© {{ 'now' | date: '%Y' }} {{ shop.name }}</span>
+    <span class="social">
+      {%- if settings.social_instagram != blank -%}<a href="{{ settings.social_instagram }}">Instagram</a>{%- endif -%}
+      {%- if settings.social_tiktok != blank -%}<a href="{{ settings.social_tiktok }}">TikTok</a>{%- endif -%}
+      {%- if settings.social_facebook != blank -%}<a href="{{ settings.social_facebook }}">Facebook</a>{%- endif -%}
+    </span>
+    <span class="pay">{%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag }}{%- endfor -%}</span>
+  </div>
+</footer>
+{% schema %}
+{"name":"Footer","settings":[
+  {"type":"link_list","id":"menu","label":"Menu","default":"footer"},
+  {"type":"checkbox","id":"show_newsletter","label":"Show email sign-up","default":true}
+]}
+{% endschema %}

@@ -1,0 +1,30 @@
+<section class="feature f-{{ section.settings.color }}{% if section.settings.flip %} flip{% endif %}">
+  <div class="feature-pic">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 2000 | image_tag: loading: 'lazy', widths: '480,800,1200,1600,2000', sizes: '(min-width: 800px) 58vw, 100vw' }}
+    {%- elsif section.settings.sample != 'none' -%}
+      {%- assign file = section.settings.sample | append: '.jpg' -%}
+      <img src="{{ file | asset_url }}" width="1600" height="1600" alt="{{ section.settings.sample_alt | escape }}" loading="lazy">
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag }}
+    {%- endif -%}
+  </div>
+  <div class="feature-txt">
+    {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}
+    {{ section.settings.text }}
+    {%- if section.settings.button != blank and section.settings.link != blank -%}<a class="btn" href="{{ section.settings.link }}">{{ section.settings.button }}</a>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{"name":"Photo with text","settings":[
+  {"type":"image_picker","id":"image","label":"Photo"},
+  {"type":"select","id":"sample","label":"Photo when none is chosen","options":[{"value":"none","label":"None"},{"value":"serum-comb","label":"Serum comb close-up"},{"value":"serum-use","label":"Serum in use"}],"default":"none"},
+  {"type":"text","id":"sample_alt","label":"Photo description","info":"Read out to visitors who can't see the photo."},
+  {"type":"text","id":"heading","label":"Heading","default":"Say one thing well"},
+  {"type":"richtext","id":"text","label":"Text"},
+  {"type":"text","id":"button","label":"Button text"},
+  {"type":"url","id":"link","label":"Button link"},
+  {"type":"select","id":"color","label":"Color","options":[{"value":"support","label":"Second color"},{"value":"field","label":"Main color"},{"value":"ink","label":"Dark"},{"value":"paper","label":"Page background"}],"default":"support"},
+  {"type":"checkbox","id":"flip","label":"Photo on the right","default":false}
+],"presets":[{"name":"Photo with text"}]}
+{% endschema %}

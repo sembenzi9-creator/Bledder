@@ -1,0 +1,18 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+    <title>{{ 'gift.title' | t: shop: shop.name }}</title>
+    {% style %}:root{--field:{{ settings.color_field }};--ink:{{ settings.color_ink }};--paper:{{ settings.color_paper }};--support:{{ settings.color_support }};--foil:{{ settings.color_foil }}}{% endstyle %}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+  <body><main class="wrap band text">
+    <h1>{{ 'gift.title' | t: shop: shop.name }}</h1>
+    <p class="lead">{{ gift_card.balance | money }}</p>
+    <p><strong>{{ gift_card.code | format_code }}</strong></p>
+    {%- if gift_card.expires_on -%}{%- assign until = gift_card.expires_on | date: '%d-%m-%Y' -%}<p class="note">{{ 'gift.expires' | t: date: until }}</p>{%- endif -%}
+    <a class="btn" href="{{ shop.url }}">{{ 'cart.shop' | t }}</a>
+  </main></body>
+</html>

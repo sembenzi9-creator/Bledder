@@ -1,0 +1,107 @@
+{%- liquid
+  assign pick = product.selected_or_first_available_variant
+  assign benefits = product.metafields.custom.benefits.value
+-%}
+<section class="pdp wrap" data-product>
+  <div class="gal">
+    <div class="gal-main" data-gallery tabindex="0" aria-label="{{ 'product.photos' | t }}">
+      {%- for media in product.media -%}
+        <div class="gal-item" id="m-{{ media.id }}">
+          {%- case media.media_type -%}
+            {%- when 'image' -%}
+              {%- liquid
+                assign how = 'lazy'
+                if forloop.first
+                  assign how = 'eager'
+                endif
+              -%}
+              {{ media | image_url: width: 1800 | image_tag: loading: how, widths: '480,800,1200,1800', sizes: '(min-width: 990px) 55vw, 100vw' }}
+            {%- when 'video' -%}{{ media | video_tag: controls: true, playsinline: true }}
+            {%- when 'external_video' -%}{{ media | external_video_tag }}
+            {%- else -%}{{ media | media_tag }}
+          {%- endcase -%}
+        </div>
+      {%- else -%}
+        <div class="gal-item">{{ 'product-1' | placeholder_svg_tag }}</div>
+      {%- endfor -%}
+    </div>
+    {%- if product.media.size > 1 -%}
+      <div class="gal-nav">
+        {%- for media in product.media -%}
+          <button type="button" data-go="m-{{ media.id }}"{% if forloop.first %} aria-current="true"{% endif %} aria-label="{{ 'product.photo' | t: number: forloop.index }}">
+            {{ media.preview_image | image_url: width: 200, height: 200, crop: 'center' | image_tag: loading: 'lazy', alt: '' }}
+          </button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="buy">
+    <h1>{{ product.title }}</h1>
+    {%- if product.metafields.custom.tagline.value != blank -%}<p class="lead">{{ product.metafields.custom.tagline.value }}</p>{%- endif -%}
+    <div data-price>{% render 'price', item: pick %}</div>
+    {%- if cart.taxes_included -%}<p class="note">{{ 'product.tax_included' | t }}</p>{%- endif -%}
+
+    {% form 'product', product, data-add: '', id: 'buy-form' %}
+      {{ form | payment_terms }}
+      <input type="hidden" name="id" value="{{ pick.id }}" data-variant-id>
+      {%- unless product.has_only_default_variant -%}
+        {%- for option in product.options_with_values -%}
+          <fieldset class="opts">
+            <legend>{{ option.name }}</legend>
+            {%- for value in option.values -%}
+              <label><input type="radio" name="option-{{ option.position }}" form="none" data-option="{{ option.position }}" value="{{ value | escape }}"{% if option.selected_value == value %} checked{% endif %}><span>{{ value }}</span></label>
+            {%- endfor -%}
+          </fieldset>
+        {%- endfor -%}
+        <script type="application/json" data-variants>
+          [{%- for v in product.variants -%}{"id":{{ v.id }},"options":{{ v.options | json }},"available":{{ v.available }},"media":{{ v.featured_media.id | json }},"price":{{ v.price | money | json }},"was":{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | json }}{% else %}null{% endif %}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]
+        </script>
+      {%- endunless -%}
+      <div class="buy-row">
+        <label class="qty-in"><span class="vh">{{ 'product.quantity' | t }}</span><input type="number" name="quantity" value="1" min="1" inputmode="numeric" id="qty"></label>
+        <button class="btn" data-add-btn data-on="{{ 'product.add' | t | escape }}" data-off="{{ 'product.sold_out' | t | escape }}"{% unless pick.available %} disabled{% endunless %}>
+          {%- if pick.available -%}{{ 'product.add' | t }}{%- else -%}{{ 'product.sold_out' | t }}{%- endif -%}
+        </button>
+      </div>
+      <p class="note" role="alert" data-error hidden></p>
+      {%- if section.settings.show_express -%}{{ form | payment_button }}{%- endif -%}
+    {% endform %}
+
+    {%- if benefits.size > 0 -%}
+      <ul class="ticks">{%- for line in benefits -%}<li>{{ line }}</li>{%- endfor -%}</ul>
+    {%- endif -%}
+
+    <div class="info">
+      {%- if product.description != blank -%}
+        <details{% if benefits.size == 0 or benefits == blank %} open{% endif %}><summary>{{ 'product.details' | t }}</summary><div class="rte">{{ product.description }}</div></details>
+      {%- endif -%}
+      {%- for block in section.blocks -%}
+        <details {{ block.shopify_attributes }}><summary>{{ block.settings.title }}</summary><div class="rte">{{ block.settings.text }}</div></details>
+      {%- endfor -%}
+      {%- if shop.shipping_policy.body != blank -%}
+        <details><summary>{{ shop.shipping_policy.title }}</summary><div class="rte">{{ shop.shipping_policy.body }}</div></details>
+      {%- endif -%}
+      {%- if shop.refund_policy.body != blank -%}
+        <details><summary>{{ shop.refund_policy.title }}</summary><div class="rte">{{ shop.refund_policy.body }}</div></details>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{%- if pick.available -%}
+  <div class="stick" data-stick hidden>
+    <span>{{ product.title }}</span>
+    <button class="btn" form="buy-form">{{ 'product.add' | t }} <span data-stick-price>{{ pick.price | money }}</span></button>
+  </div>
+{%- endif -%}
+<script type="application/ld+json">{{ product | structured_data }}</script>
+{% schema %}
+{"name":"Product","settings":[
+  {"type":"checkbox","id":"show_express","label":"Show express checkout button","default":true}
+],"blocks":[
+  {"type":"tab","name":"Extra info","settings":[
+    {"type":"text","id":"title","label":"Title","default":"Good to know"},
+    {"type":"richtext","id":"text","label":"Text","default":"<p>Shown on every product.</p>"}
+  ]}
+]}
+{% endschema %}

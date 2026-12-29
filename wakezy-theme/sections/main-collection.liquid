@@ -1,0 +1,26 @@
+<section class="wrap band">
+  <div class="band-head">
+    <h1>{{ collection.title }}</h1>
+    {%- if collection.products_count > 1 -%}
+      <form class="sort" method="get">
+        <label for="sort">{{ 'collection.sort' | t }}</label>
+        <select id="sort" name="sort_by" data-autosubmit>
+          {%- for option in collection.sort_options -%}
+            <option value="{{ option.value }}"{% if option.value == collection.sort_by or collection.sort_by == blank and option.value == collection.default_sort_by %} selected{% endif %}>{{ option.name }}</option>
+          {%- endfor -%}
+        </select>
+        <noscript><button class="btn">{{ 'collection.sort' | t }}</button></noscript>
+      </form>
+    {%- endif -%}
+  </div>
+  {%- if collection.description != blank -%}<div class="rte lead">{{ collection.description }}</div>{%- endif -%}
+  {% paginate collection.products by section.settings.per_page %}
+    <div class="grid">
+      {%- for item in collection.products -%}{% render 'product-card', item: item %}{%- else -%}<p>{{ 'collection.empty' | t }}</p>{%- endfor -%}
+    </div>
+    {%- if paginate.pages > 1 -%}<nav class="pages" aria-label="{{ 'general.pages' | t }}">{{ paginate | default_pagination }}</nav>{%- endif -%}
+  {% endpaginate %}
+</section>
+{% schema %}
+{"name":"Collection","settings":[{"type":"range","id":"per_page","label":"Products per page","min":6,"max":48,"step":6,"default":24}]}
+{% endschema %}

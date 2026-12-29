@@ -1,0 +1,9 @@
+<section class="wrap band">
+  <h1>{{ 'collection.all_title' | t }}</h1>
+  <ul class="index">
+    {%- for c in collections -%}<li><a href="{{ c.url }}">{{ c.title }} <span class="note">{{ c.products_count }}</span></a></li>{%- endfor -%}
+  </ul>
+</section>
+{% schema %}
+{"name":"Collection list","settings":[]}
+{% endschema %}

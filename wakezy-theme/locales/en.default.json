@@ -1,0 +1,12 @@
+{
+  "general":{"skip":"Skip to content","menu":"Menu","footer":"Footer","policies":"Policies","close":"Close","page":"Page {{ page }}","pages":"Pages"},
+  "product":{"add":"Add to cart","choose":"Choose options","view":"See the full details","sold_out":"Sold out","from":"From","was":"Was","quantity":"Quantity","photos":"Product photos","photo":"Show photo {{ number }}","tax_included":"Tax included.","details":"Product details"},
+  "cart":{"title":"Cart","subtotal":"Subtotal","shipping_note":"Shipping is calculated at checkout.","checkout":"Check out","empty":"Your cart is empty.","shop":"Shop all products","less":"One less {{ title }}","more":"One more {{ title }}"},
+  "collection":{"view_all":"View all","sort":"Sort by","empty":"No products here yet.","all_title":"Collections"},
+  "search":{"title":"Search","button":"Search","count":{"one":"{{ count }} result for “{{ terms }}”","other":"{{ count }} results for “{{ terms }}”"}},
+  "newsletter":{"label":"Get an email when something new arrives","placeholder":"Email address","button":"Sign up","done":"You're signed up."},
+  "contact":{"name":"Name","email":"Email","message":"Message","send":"Send message","done":"Thanks, your message was sent. We'll reply by email."},
+  "not_found":{"title":"This page doesn't exist","text":"The link may be old, or the product may have been removed."},
+  "password":{"label":"Password","enter":"Enter"},
+  "gift":{"title":"Your {{ shop }} gift card","expires":"Valid until {{ date }}"}
+}

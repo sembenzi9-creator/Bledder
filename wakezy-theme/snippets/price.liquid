@@ -1,0 +1,18 @@
+{% doc %}
+  @param {object} item - a product or a variant
+  @param {boolean} [from] - show "from" when prices differ
+{% enddoc %}
+{%- liquid
+  assign now = item.price
+  assign was = item.compare_at_price
+  if from and item.price_varies
+    assign now = item.price_min
+    assign was = item.compare_at_price_min
+  endif
+-%}
+<span class="price">
+  {%- if was > now -%}
+    <s><span class="vh">{{ 'product.was' | t }}</span> {{ was | money }}</s>
+  {%- endif -%}
+  <strong>{% if from and item.price_varies %}{{ 'product.from' | t }} {% endif %}{{ now | money }}</strong>
+</span>
