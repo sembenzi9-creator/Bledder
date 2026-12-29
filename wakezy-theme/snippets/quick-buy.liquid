@@ -1,0 +1,17 @@
+{% doc %}
+  Price with an add-to-cart button, or a link when the product has options.
+  @param {product} item - the product to buy
+{% enddoc %}
+{%- assign pick = item.selected_or_first_available_variant -%}
+<div class="quick">
+  {% render 'price', item: item, from: true %}
+  {%- if pick.available and item.has_only_default_variant -%}
+    {% form 'product', item, data-add: '' %}
+      <input type="hidden" name="id" value="{{ pick.id }}">
+      <button class="btn">{{ 'product.add' | t }}</button>
+      <p class="note" role="alert" data-error hidden></p>
+    {% endform %}
+  {%- else -%}
+    <a class="btn" href="{{ item.url }}">{% if item.available %}{{ 'product.choose' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}</a>
+  {%- endif -%}
+</div>

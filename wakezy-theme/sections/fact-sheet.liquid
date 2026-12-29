@@ -1,0 +1,38 @@
+{%- liquid
+  assign item = section.settings.product
+  if item == blank
+    assign item = collections.all.products.first
+  endif
+-%}
+<section class="sheet">
+  <div class="sheet-a">
+    <h1>{{ section.settings.heading | default: item.title }}</h1>
+    <div class="lead">{{ section.settings.text }}</div>
+    {% render 'quick-buy', item: item %}
+  </div>
+  <div class="sheet-b">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480,800,1200', sizes: '(min-width: 800px) 34vw, 100vw' }}
+    {%- elsif section.settings.use_sample -%}
+      <img src="{{ 'hero-tube.webp' | asset_url }}" width="1034" height="1870" alt="{{ item.title | escape }}" fetchpriority="high">
+    {%- elsif item.featured_image -%}
+      {{ item.featured_image | image_url: width: 1200 | image_tag: loading: 'eager' }}
+    {%- endif -%}
+  </div>
+  <div class="sheet-c">
+    <h2>{{ section.settings.facts_heading }}</h2>
+    <dl>{%- for block in section.blocks -%}<div {{ block.shopify_attributes }}><dt>{{ block.settings.label }}</dt><dd>{{ block.settings.value }}</dd></div>{%- endfor -%}</dl>
+    <a class="more" href="{{ item.url }}">{{ 'product.view' | t }}</a>
+  </div>
+</section>
+{% schema %}
+{"name":"Fact sheet","settings":[
+  {"type":"product","id":"product","label":"Product","info":"Empty: the first product in the store."},
+  {"type":"text","id":"heading","label":"Heading","info":"Empty: the product title."},
+  {"type":"richtext","id":"text","label":"Text"},
+  {"type":"text","id":"facts_heading","label":"Facts heading","default":"The facts"},
+  {"type":"image_picker","id":"image","label":"Product cut-out"},
+  {"type":"checkbox","id":"use_sample","label":"Use the serum cut-out when no image is chosen","default":true}
+],"blocks":[{"type":"fact","name":"Fact","settings":[{"type":"text","id":"label","label":"Label"},{"type":"text","id":"value","label":"Value"}]}],
+"presets":[{"name":"Fact sheet"}]}
+{% endschema %}

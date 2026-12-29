@@ -1,0 +1,45 @@
+/* Pop tiles: one bright board of rounded tiles */
+:root{--round:36px}
+h1,h2,h3,.brand,.foot-brand{letter-spacing:-.04em;line-height:.98}
+.brand{font-weight:900;font-size:32px}
+.btn{border-radius:40px;font-weight:700}
+.t-index .top{background:#fff}
+.tiles{grid-auto-rows:minmax(300px,37vh)}
+.tile-title{grid-column:1/3;background:#ff5fa2;justify-content:space-between}
+.tile-title h1{font-size:clamp(50px,7.6vw,124px);line-height:.88}
+.tile-product{grid-column:3/5;grid-row:1/3;background:#ffd23f}
+.tile-product img{inset:-7% 0 auto 0;height:auto;max-height:106%;width:min(76%,470px);margin:auto;object-fit:contain;rotate:-7deg;transition:rotate .35s}
+.tile-product:hover img{rotate:4deg}
+.tile-buy{background:#ff9a3d;justify-content:space-between;font-weight:500;font-size:22px}
+.quick{display:grid;gap:12px}.quick .price{font-size:44px;letter-spacing:-.04em}.quick .price strong{font-weight:800}.quick .btn{width:100%}.quick form{display:grid}
+.tile-comb{order:0}.tile-step{background:#e3d3ff;font-weight:600;font-size:22px;order:1}.tile-step:nth-of-type(5){background:#c4f2ec}.tile-step:nth-of-type(6){background:#ffd1e3}
+.tile-title,.tile-product,.tile-buy{order:-2}.tile-comb{order:-1}
+.tile-has>img{height:auto;bottom:112px;height:calc(100% - 112px)}
+.tile-step b{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:#2b0a3d;color:#fff;font-size:.86em;margin-right:6px}
+.tile-note{background:#7b3ff2;color:#fff;order:2}.tile-note h2{font-size:clamp(34px,3.7vw,58px)}
+.tile-photo{grid-column:1/-1;grid-row:span 2;order:3}.tile-photo img{object-position:50% 22%}
+.card{background:#efe6ff;border-radius:36px;padding:14px 14px 24px}.card:nth-child(2n){background:#c4f2ec}.card:nth-child(3n){background:#ffe39a}
+.card-media{background:#fff;border-radius:26px}.card h3,.card p,.card .price{padding-inline:10px}.card .price strong{font-weight:800}
+.gal-main,.gal-nav button,.line-img img{border-radius:28px}.gal-nav button{border-radius:14px}
+.buy{background:#ffd1e3;border-radius:36px;padding:clamp(22px,3vw,44px)}
+.buy .price{font-size:40px}.buy .price strong{font-weight:800}
+.ticks{border:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ticks li{border:0;border-radius:20px;background:#fff;padding:16px;font-size:17px;font-weight:500}
+.steps{margin:14px;padding:36px 0 14px;background:#ffd23f;border-radius:36px}.steps ol{padding:0 14px;gap:14px}.step-pic{border-radius:26px}
+.steps li p,.steps li:first-child p{padding:16px 10px 10px;font-weight:600}
+.qty,.qty-in input,.opts span,input:not([type=radio]):not([type=hidden]),textarea,select{border-radius:30px}
+.foot{margin:14px;border-radius:36px;background:#7b3ff2;color:#fff}.foot .btn{background:#ffd23f;color:#2b0a3d;border-color:#ffd23f}.foot-brand{font-weight:900;font-size:clamp(60px,6.6vw,104px)}
+.foot input{border-color:#fff!important;color:#2b0a3d}
+.stick{background:#ffd23f}
+@media(max-width:799px){
+  :root{--round:26px}
+  .tiles{grid-auto-rows:minmax(180px,auto)}
+  .tile-title,.tile-photo{grid-column:1/-1}.tile-title{min-height:0}.tile-title h1{font-size:15.5vw}
+  .tile-product{grid-column:1/2;grid-row:auto;min-height:300px}.tile-product img{width:88%;inset:-3% 0 auto 0}
+  .tile-buy{grid-column:2/3;font-size:17px;padding:16px}.quick .price{font-size:30px}.quick .btn{padding-inline:8px;min-height:50px;font-size:16px}
+  .tile-step{min-height:250px;font-size:17px;padding:14px}.tile-has>img{height:calc(100% - 98px)}
+  .tile-photo{min-height:300px}.tile-note{grid-column:1/-1;min-height:0}
+  .tile-comb{grid-column:auto}
+  .buy{margin:0 10px;padding:22px 16px}.gal-main{border-radius:0 0 26px 26px}
+  .steps{margin:10px}.steps li{border-top:0;margin-bottom:12px}.steps li p,.steps li:first-child p{padding:0 14px}
+  .foot{margin:10px}
+}

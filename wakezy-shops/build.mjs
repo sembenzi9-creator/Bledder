@@ -1,0 +1,29 @@
+// Builds every shop into a complete Shopify theme: node build.mjs <output folder>
+import fs from 'fs'; import path from 'path'; import { execFileSync } from 'child_process'; import { fileURLToPath } from 'url';
+import designs from './designs.mjs';
+const here = path.dirname(fileURLToPath(import.meta.url)), core = path.join(here, '../wakezy-theme');
+const out = path.resolve(process.argv[2] || path.join(here, 'dist')), only = process.argv[3];
+const dirs = ['layout', 'config', 'locales', 'assets', 'sections', 'snippets', 'templates'];
+for (const d of designs) {
+  if (only && !d.slug.includes(only)) continue;
+  const t = path.join(out, d.slug); fs.rmSync(t, { recursive: true, force: true });
+  for (const x of dirs) fs.cpSync(path.join(core, x), path.join(t, x), { recursive: true });
+  const write = (f, s) => fs.writeFileSync(path.join(t, f), typeof s === 'string' ? s : JSON.stringify(s, null, 2));
+  const schema = JSON.parse(fs.readFileSync(path.join(t, 'config/settings_schema.json'), 'utf8')); schema[0].theme_name = `Wakezy ${d.name}`;
+  if (!d.core) {
+    for (const s of schema[1].settings) s.default = d.colors[s.id.replace('color_', '')];
+    write('config/settings_data.json', { current: { ...Object.fromEntries(Object.entries(d.colors).map(([k, c]) => ['color_' + k, c])), logo_width: 120 } });
+    fs.readdirSync(path.join(t, 'assets')).filter((f) => f.startsWith('barlow')).forEach((f) => fs.rmSync(path.join(t, 'assets', f)));
+    const face = d.fonts.map((f) => { fs.copyFileSync(path.join(here, 'fonts', `${f.file}-normal.woff2`), path.join(t, 'assets', `${f.file}.woff2`)); return `@font-face{font-family:"${f.family}";font-weight:${f.weight};${f.stretch ? `font-stretch:${f.stretch};` : ''}font-display:swap;src:url({{ '${f.file}.woff2' | asset_url }}) format("woff2")}`; });
+    write('snippets/fonts.liquid', `{% style %}\n${face.join('\n')}\n:root{--head:${d.head};--body:${d.body};--head-w:${d.headWeight}}\n{% endstyle %}\n`);
+    fs.copyFileSync(path.join(here, 'styles', d.slug + '.css'), path.join(t, 'assets/design.css'));
+    if (d.tube === 'dark') fs.copyFileSync(path.join(here, 'assets/hero-tube-dark.webp'), path.join(t, 'assets/hero-tube.webp'));
+    const sections = {};
+    for (const [k, { blocks, block_type, ...s }] of Object.entries(d.home)) sections[k] = blocks ? { ...s, blocks: Object.fromEntries(Object.entries(blocks).map(([b, [label, value]]) => [b, { type: block_type, settings: { label, value } }])), block_order: Object.keys(blocks) } : s;
+    write('templates/index.json', { sections, order: Object.keys(sections) });
+  }
+  write('config/settings_schema.json', schema);
+  const zip = path.join(here, 'zips', `wakezy-${d.slug}.zip`); fs.rmSync(zip, { force: true });
+  execFileSync('zip', ['-qr', zip, ...dirs], { cwd: t });
+}
+console.log('built into', out);

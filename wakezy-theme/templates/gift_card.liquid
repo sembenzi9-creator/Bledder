@@ -5,7 +5,7 @@
     <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
     <title>{{ 'gift.title' | t: shop: shop.name }}</title>
     {% style %}:root{--field:{{ settings.color_field }};--ink:{{ settings.color_ink }};--paper:{{ settings.color_paper }};--support:{{ settings.color_support }};--foil:{{ settings.color_foil }}}{% endstyle %}
-    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {% render 'fonts' %}{{ 'base.css' | asset_url | stylesheet_tag }}{{ 'design.css' | asset_url | stylesheet_tag }}
     {{ content_for_header }}
   </head>
   <body><main class="wrap band text">

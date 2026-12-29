@@ -1,0 +1,41 @@
+/* Cover: a fashion magazine in black, white and one photo */
+h1,h2,h3,.brand,.foot-brand{letter-spacing:-.025em;font-optical-sizing:auto}
+h1{font-size:clamp(40px,5.2vw,84px)}h2{font-size:clamp(40px,5.6vw,92px);line-height:.96}h3{font-size:26px}
+.btn{border-radius:0;font-size:17px}
+.t-index .top{flex-wrap:wrap;justify-content:center;padding-bottom:0}
+.t-index .brand{order:3;flex:1 0 100%;margin:0;text-align:center;font-size:clamp(96px,19vw,330px);font-weight:500;line-height:.74;letter-spacing:-.06em;padding-bottom:.13em;overflow:hidden}
+.t-index .top-nav{margin-right:auto}
+.hero{min-height:max(500px,calc(100svh - 92px - 15.6vw));grid-template-columns:340px minmax(0,1fr);align-items:end;margin:0;padding-top:34px;padding-bottom:0}
+.hero::after,.hero-pic{display:none}
+.hero-bg{left:33%}.hero-bg img{object-position:50% 6%}
+.hero h1{grid-column:1/-1;max-width:7.2em;font-size:clamp(46px,5.4vw,92px);line-height:.96;align-self:start}
+.hero-buy{background:#fff;padding:22px 26px 30px 0}
+.steps{border-top:1px solid;margin:0 clamp(18px,4vw,60px);padding-top:34px}
+.steps h2{padding:0}
+.steps ol{gap:28px;align-items:end}
+.steps li:nth-child(1) .step-pic{aspect-ratio:3/4}.steps li:nth-child(3) .step-pic{aspect-ratio:4/5}
+.steps li p,.steps li:first-child p{padding:18px 0 0}
+.steps b{font-size:3.2em;line-height:.7}
+.feature{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+.feature-txt{align-content:end}
+.band-head{border-top:1px solid;padding-top:28px}
+.card-media,.gal-main,.gal-nav button,.line-img img,.rte img{border-radius:0}
+.card h3{font-weight:500}
+.ticks,.ticks li{border-width:1px;border-color:#111}
+.foot{background:#111;color:#fff}.foot .btn{background:#fff;color:#111;border-color:#fff}.foot-brand{font-weight:500;letter-spacing:-.05em}.foot input{border-color:#fff!important}
+.stick{background:#fff;border-top:1px solid}
+.qty,.qty-in input,.opts span,input:not([type=radio]):not([type=hidden]),textarea,select{border-radius:0;border-width:1px}
+@media(min-width:990px){
+  .pdp{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+  .gal{position:static}.gal-main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;overflow:visible;background:none}.gal-item:first-child{grid-column:1/-1;background:var(--foil)}.gal-nav{display:none}
+  .buy{position:sticky;top:20px}
+}
+@media(max-width:799px){
+  .t-index .top{padding-inline:18px}.t-index .top-act{margin-left:auto}.t-index .brand{font-size:27.5vw}
+  .hero{grid-template-columns:minmax(0,1fr);padding:22px 0 0;min-height:0;align-items:start}
+  .hero>.hero-bg{position:relative;left:auto;grid-row:1;height:104vw;margin-top:-22px}.hero-bg img{object-position:60% 0}
+  .hero h1{padding:0 18px;max-width:none;font-size:13vw}
+  .hero-buy{padding:0 18px 34px}
+  .steps li:nth-child(n) .step-pic{aspect-ratio:1}.steps li p,.steps li:first-child p{padding:0 0 0 18px}
+  .feature,.flip{grid-template-columns:minmax(0,1fr)}
+}
