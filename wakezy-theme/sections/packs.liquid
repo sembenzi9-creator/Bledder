@@ -1,0 +1,47 @@
+{%- liquid
+  assign item = section.settings.product
+  if item == blank
+    assign item = collections.all.products.first
+  endif
+  assign pick = item.selected_or_first_available_variant
+-%}
+<section class="packs">
+  <div class="packs-pic">{% render 'lead-product', item: item, image: section.settings.image, sample: section.settings.sample %}</div>
+  <div class="packs-txt">
+    <h1>{{ section.settings.heading | default: item.title }}</h1>
+    <div class="lead">{{ section.settings.text }}</div>
+    {% form 'product', item, data-add: '' %}
+      <input type="hidden" name="id" value="{{ pick.id }}">
+      <fieldset>
+        <legend>{{ section.settings.question }}</legend>
+        {%- for block in section.blocks -%}
+          {%- assign total = pick.price | times: block.settings.quantity -%}
+          <label class="pack" {{ block.shopify_attributes }}>
+            <input type="radio" name="quantity" value="{{ block.settings.quantity }}"{% if block.settings.selected %} checked{% endif %}>
+            <span><b>{{ block.settings.title }}</b>{%- if block.settings.note != blank -%}<small>{{ block.settings.note }}</small>{%- endif -%}</span>
+            <strong>{{ total | money }}</strong>
+          </label>
+        {%- endfor -%}
+      </fieldset>
+      <button class="btn wide"{% unless pick.available %} disabled{% endunless %}>{% if pick.available %}{{ 'product.add' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}</button>
+      <p class="note" role="alert" data-error hidden></p>
+    {% endform %}
+    <a class="more" href="{{ item.url }}">{{ 'product.view' | t }}</a>
+  </div>
+</section>
+{% schema %}
+{"name":"Pack chooser","settings":[
+  {"type":"paragraph","content":"Prices are the normal price times the number. To give a pack discount, set up an automatic discount in Shopify and name it in the note of that pack."},
+  {"type":"product","id":"product","label":"Product","info":"Empty: the first product in the store."},
+  {"type":"text","id":"heading","label":"Heading","info":"Empty: the product title."},
+  {"type":"richtext","id":"text","label":"Text"},
+  {"type":"text","id":"question","label":"Question above the packs","default":"How many would you like?"},
+  {"type":"image_picker","id":"image","label":"Photo"},
+  {"type":"text","id":"sample","label":"Built-in photo","info":"File in the theme, used until you choose a photo."}
+],"blocks":[{"type":"pack","name":"Pack","settings":[
+  {"type":"range","id":"quantity","label":"Number","min":1,"max":10,"step":1,"default":1},
+  {"type":"text","id":"title","label":"Title","default":"1 tube"},
+  {"type":"text","id":"note","label":"Note"},
+  {"type":"checkbox","id":"selected","label":"Selected at the start","default":false}
+]}],"presets":[{"name":"Pack chooser","blocks":[{"type":"pack","settings":{"quantity":1,"title":"1 tube","selected":true}},{"type":"pack","settings":{"quantity":2,"title":"2 tubes"}}]}]}
+{% endschema %}

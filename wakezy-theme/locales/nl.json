@@ -1,12 +1,84 @@
 {
-  "general":{"skip":"Naar de inhoud","menu":"Menu","footer":"Voettekst","policies":"Voorwaarden","close":"Sluiten","page":"Pagina {{ page }}","pages":"Pagina's"},
-  "product":{"add":"In winkelwagen","choose":"Kies een optie","view":"Bekijk alle details","sold_out":"Uitverkocht","from":"Vanaf","was":"Was","quantity":"Aantal","photos":"Productfoto's","photo":"Toon foto {{ number }}","tax_included":"Inclusief btw.","details":"Productinformatie"},
-  "cart":{"title":"Winkelwagen","subtotal":"Subtotaal","shipping_note":"Verzendkosten worden bij het afrekenen berekend.","checkout":"Afrekenen","empty":"Je winkelwagen is leeg.","shop":"Bekijk alle producten","less":"Eén minder: {{ title }}","more":"Eén meer: {{ title }}"},
-  "collection":{"view_all":"Bekijk alles","sort":"Sorteer op","empty":"Hier staan nog geen producten.","all_title":"Collecties"},
-  "search":{"title":"Zoeken","button":"Zoek","count":{"one":"{{ count }} resultaat voor “{{ terms }}”","other":"{{ count }} resultaten voor “{{ terms }}”"}},
-  "newsletter":{"label":"Krijg een mail als er iets nieuws is","placeholder":"E-mailadres","button":"Aanmelden","done":"Je bent aangemeld."},
-  "contact":{"name":"Naam","email":"E-mail","message":"Bericht","send":"Verstuur bericht","done":"Bedankt, je bericht is verstuurd. We antwoorden per e-mail."},
-  "not_found":{"title":"Deze pagina bestaat niet","text":"De link is misschien oud, of het product is verwijderd."},
-  "password":{"label":"Wachtwoord","enter":"Openen"},
-  "gift":{"title":"Je cadeaubon van {{ shop }}","expires":"Geldig tot {{ date }}"}
+  "general": {
+    "skip": "Naar de inhoud",
+    "menu": "Menu",
+    "footer": "Voettekst",
+    "policies": "Voorwaarden",
+    "close": "Sluiten",
+    "page": "Pagina {{ page }}",
+    "pages": "Pagina's"
+  },
+  "product": {
+    "add": "In winkelwagen",
+    "choose": "Kies een optie",
+    "view": "Bekijk alle details",
+    "sold_out": "Uitverkocht",
+    "from": "Vanaf",
+    "was": "Was",
+    "quantity": "Aantal",
+    "photos": "Productfoto's",
+    "photo": "Toon foto {{ number }}",
+    "tax_included": "Inclusief btw.",
+    "details": "Productinformatie"
+  },
+  "cart": {
+    "title": "Winkelwagen",
+    "subtotal": "Subtotaal",
+    "shipping_note": "Verzendkosten worden bij het afrekenen berekend.",
+    "checkout": "Afrekenen",
+    "empty": "Je winkelwagen is leeg.",
+    "shop": "Bekijk alle producten",
+    "less": "Eén minder: {{ title }}",
+    "more": "Eén meer: {{ title }}"
+  },
+  "collection": {
+    "view_all": "Bekijk alles",
+    "sort": "Sorteer op",
+    "empty": "Hier staan nog geen producten.",
+    "all_title": "Collecties"
+  },
+  "search": {
+    "title": "Zoeken",
+    "button": "Zoek",
+    "count": {
+      "one": "{{ count }} resultaat voor “{{ terms }}”",
+      "other": "{{ count }} resultaten voor “{{ terms }}”"
+    }
+  },
+  "newsletter": {
+    "label": "Krijg een mail als er iets nieuws is",
+    "placeholder": "E-mailadres",
+    "button": "Aanmelden",
+    "done": "Je bent aangemeld."
+  },
+  "contact": {
+    "name": "Naam",
+    "email": "E-mail",
+    "message": "Bericht",
+    "send": "Verstuur bericht",
+    "done": "Bedankt, je bericht is verstuurd. We antwoorden per e-mail."
+  },
+  "not_found": {
+    "title": "Deze pagina bestaat niet",
+    "text": "De link is misschien oud, of het product is verwijderd."
+  },
+  "password": {
+    "label": "Wachtwoord",
+    "enter": "Openen"
+  },
+  "gift": {
+    "title": "Je cadeaubon van {{ shop }}",
+    "expires": "Geldig tot {{ date }}"
+  },
+  "quiz": {
+    "step": "Vraag {{ now }} van {{ all }}",
+    "again": "Opnieuw beginnen",
+    "next": "Volgende"
+  },
+  "reviews": {
+    "stars": {
+      "one": "{{ count }} van de 5 sterren",
+      "other": "{{ count }} van de 5 sterren"
+    }
+  }
 }

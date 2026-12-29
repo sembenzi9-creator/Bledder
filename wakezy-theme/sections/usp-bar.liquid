@@ -1,0 +1,6 @@
+{%- if section.blocks.size > 0 -%}
+  <ul class="usp">{%- for block in section.blocks -%}<li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>{%- endfor -%}</ul>
+{%- endif -%}
+{% schema %}
+{"name":"Short facts","max_blocks":5,"settings":[],"blocks":[{"type":"fact","name":"Fact","settings":[{"type":"text","id":"text","label":"Text","info":"Only write what you can deliver."}]}],"presets":[{"name":"Short facts"}]}
+{% endschema %}

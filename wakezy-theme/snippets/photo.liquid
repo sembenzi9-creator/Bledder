@@ -1,0 +1,21 @@
+{% doc %}
+  A chosen photo, or a photo that ships with the theme until one is chosen.
+  @param {image} [image] - photo picked in the editor
+  @param {string} [sample] - file name in the theme's assets
+  @param {string} [alt] - description for visitors who can't see it
+  @param {string} [sizes] - sizes attribute
+  @param {boolean} [first] - true when it is on the first screen
+{% enddoc %}
+{%- liquid
+  assign how = 'lazy'
+  if first
+    assign how = 'eager'
+  endif
+  assign fit = sizes | default: '(min-width: 800px) 50vw, 100vw'
+-%}
+{%- if image != blank -%}
+  {%- assign text = alt | default: image.alt -%}
+  {{ image | image_url: width: 2000 | image_tag: loading: how, widths: '400,700,1100,1500,2000', sizes: fit, alt: text }}
+{%- elsif sample != blank -%}
+  <img src="{{ sample | asset_url }}" alt="{{ alt | escape }}" loading="{{ how }}" width="1200" height="1200">
+{%- endif -%}

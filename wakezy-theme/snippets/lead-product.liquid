@@ -1,0 +1,11 @@
+{% doc %}
+  Cut-out of the main product: chosen image, built-in cut-out, or the product's first photo.
+  @param {product} [item] - the product
+  @param {image} [image] - cut-out picked in the editor
+  @param {string} [sample] - file name in the theme's assets
+{% enddoc %}
+{%- if image != blank or sample != blank -%}
+  {% render 'photo', image: image, sample: sample, alt: item.title, first: true %}
+{%- elsif item.featured_image -%}
+  {{ item.featured_image | image_url: width: 1200 | image_tag: loading: 'eager', widths: '480,800,1200', sizes: '(min-width: 800px) 45vw, 90vw' }}
+{%- endif -%}

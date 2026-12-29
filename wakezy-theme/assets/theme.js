@@ -80,6 +80,28 @@
       });
     }
 
+    // hair test: one question at a time, then the advice that goes with the answers
+    $$('[data-quiz]').forEach((quiz) => {
+      if (quiz.dataset.on) return;
+      quiz.dataset.on = 1;
+      const steps = $$('[data-step]', quiz), end = $('[data-result]', quiz), buy = quiz.parentElement.querySelector('[data-quiz-buy]');
+      const go = (n) => {
+        steps.forEach((s, i) => (s.hidden = i !== n));
+        end.hidden = buy.querySelector('[data-again]').hidden = n < steps.length;
+        if (n === steps.length) {
+          $('[data-tips]', quiz).replaceChildren(...$$('input:checked', quiz).map((i) => i.dataset.tip).filter(Boolean).map((t) => Object.assign(document.createElement('li'), { textContent: t })));
+          end.focus({ preventScroll: true });
+        }
+      };
+      // a tap moves on by itself; with the keyboard you confirm with the Next button
+      quiz.addEventListener('click', (e) => { const f = e.target.closest('[data-step]'); if (f && e.target.matches('input') && quiz.dataset.tap) setTimeout(() => go(steps.indexOf(f) + 1), 180); });
+      quiz.addEventListener('pointerdown', () => (quiz.dataset.tap = 1));
+      quiz.addEventListener('keydown', () => delete quiz.dataset.tap);
+      quiz.addEventListener('submit', (e) => { e.preventDefault(); const n = steps.findIndex((s) => !s.hidden); if (n >= 0 && $('input:checked', steps[n])) go(n + 1); });
+      buy.querySelector('[data-again]').addEventListener('click', () => { quiz.reset(); go(0); });
+      go(0);
+    });
+
     // options
     const data = $('[data-variants]');
     if (data && !data.dataset.on) {

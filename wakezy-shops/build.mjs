@@ -1,6 +1,7 @@
 // Builds every shop into a complete Shopify theme: node build.mjs <output folder>
 import fs from 'fs'; import path from 'path'; import { execFileSync } from 'child_process'; import { fileURLToPath } from 'url';
-import designs from './designs.mjs';
+import english from './designs.mjs'; import dutch from './designs-nl.mjs';
+const designs = [...english, ...dutch.map((d) => ({ ...d, nl: true }))];
 const here = path.dirname(fileURLToPath(import.meta.url)), core = path.join(here, '../wakezy-theme');
 const out = path.resolve(process.argv[2] || path.join(here, 'dist')), only = process.argv[3];
 const dirs = ['layout', 'config', 'locales', 'assets', 'sections', 'snippets', 'templates'];
@@ -18,8 +19,17 @@ for (const d of designs) {
     write('snippets/fonts.liquid', `{% style %}\n${face.join('\n')}\n:root{--head:${d.head};--body:${d.body};--head-w:${d.headWeight}}\n{% endstyle %}\n`);
     fs.copyFileSync(path.join(here, 'styles', d.slug + '.css'), path.join(t, 'assets/design.css'));
     if (d.tube === 'dark') fs.copyFileSync(path.join(here, 'assets/hero-tube-dark.webp'), path.join(t, 'assets/hero-tube.webp'));
+    if (d.nl) {
+      // Dutch is the shop's main language, and these shops bring their own photos
+      fs.renameSync(path.join(t, 'locales/nl.json'), path.join(t, 'locales/nl.default.json')); fs.renameSync(path.join(t, 'locales/en.default.json'), path.join(t, 'locales/en.json'));
+      fs.readdirSync(path.join(t, 'assets')).filter((f) => /^(serum-|hero-tube)/.test(f)).forEach((f) => fs.rmSync(path.join(t, 'assets', f)));
+      fs.cpSync(path.join(here, 'assets/nl'), path.join(t, 'assets'), { recursive: true });
+      for (const f of ['tiles', 'story', 'fact-sheet']) fs.rmSync(path.join(t, `sections/${f}.liquid`));
+      const product = JSON.parse(fs.readFileSync(path.join(t, 'templates/product.json'), 'utf8')); product.sections.steps.settings.heading = 'Zo gebruik je het'; product.sections.related.settings.heading = 'Meer uit de shop'; write('templates/product.json', product);
+      const pass = JSON.parse(fs.readFileSync(path.join(t, 'templates/password.json'), 'utf8')); pass.sections.main.settings.text = 'We gaan bijna open.'; write('templates/password.json', pass);
+    }
     const sections = {};
-    for (const [k, { blocks, block_type, ...s }] of Object.entries(d.home)) sections[k] = blocks ? { ...s, blocks: Object.fromEntries(Object.entries(blocks).map(([b, [label, value]]) => [b, { type: block_type, settings: { label, value } }])), block_order: Object.keys(blocks) } : s;
+    for (const [k, { blocks, block_type, list, ...s }] of Object.entries(d.home)) sections[k] = list ? { ...s, blocks: Object.fromEntries(list.map((b, i) => [`b${i + 1}`, b])), block_order: list.map((b, i) => `b${i + 1}`) } : blocks ? { ...s, blocks: Object.fromEntries(Object.entries(blocks).map(([b, [label, value]]) => [b, { type: block_type, settings: { label, value } }])), block_order: Object.keys(blocks) } : s;
     write('templates/index.json', { sections, order: Object.keys(sections) });
   }
   write('config/settings_schema.json', schema);

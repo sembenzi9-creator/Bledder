@@ -1,4 +1,7 @@
 {%- liquid
+  if product == blank
+    assign product = section.settings.product | default: collections.all.products.first
+  endif
   assign pick = product.selected_or_first_available_variant
   assign benefits = product.metafields.custom.benefits.value
 -%}
@@ -97,11 +100,12 @@
 <script type="application/ld+json">{{ product | structured_data }}</script>
 {% schema %}
 {"name":"Product","settings":[
+  {"type":"product","id":"product","label":"Product","info":"Only used outside product pages."},
   {"type":"checkbox","id":"show_express","label":"Show express checkout button","default":true}
 ],"blocks":[
   {"type":"tab","name":"Extra info","settings":[
     {"type":"text","id":"title","label":"Title","default":"Good to know"},
     {"type":"richtext","id":"text","label":"Text","default":"<p>Shown on every product.</p>"}
   ]}
-]}
+],"presets":[{"name":"Product"}]}
 {% endschema %}

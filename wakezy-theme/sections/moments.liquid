@@ -1,0 +1,14 @@
+<section class="moments">
+  {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}
+  <ul>
+    {%- for block in section.blocks -%}
+      <li {{ block.shopify_attributes }}><a href="{{ block.settings.link | default: routes.all_products_collection_url }}">
+        {% render 'photo', image: block.settings.image, sample: block.settings.sample, alt: '', sizes: '(min-width: 800px) 33vw, 100vw' %}
+        <div><h3>{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p></div>
+      </a></li>
+    {%- endfor -%}
+  </ul>
+</section>
+{% schema %}
+{"name":"Photo tiles with links","settings":[{"type":"text","id":"heading","label":"Heading"}],"blocks":[{"type":"tile","name":"Tile","settings":[{"type":"text","id":"title","label":"Title"},{"type":"text","id":"text","label":"Text"},{"type":"url","id":"link","label":"Link"},{"type":"image_picker","id":"image","label":"Photo"},{"type":"text","id":"sample","label":"Built-in photo"}]}],"presets":[{"name":"Photo tiles with links"}]}
+{% endschema %}

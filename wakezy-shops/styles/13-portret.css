@@ -1,0 +1,21 @@
+/* Portret: één gezicht, weinig woorden */
+h1,h2,h3,.brand,.foot-brand{letter-spacing:-.025em;line-height:1.08}
+h1{font-size:clamp(38px,4.3vw,66px)}h2{font-size:clamp(32px,3.5vw,54px)}h3{font-size:20px;font-weight:400}
+body{font-size:19px}.lead{font-size:21px}
+.brand{font-size:27px;letter-spacing:.02em}.btn{border-radius:0;border-width:1px;min-height:54px;font-weight:400;padding-inline:36px}
+.t-index .top{background:#dcdadd}
+.hero{min-height:calc(100svh - 76px);margin:0;padding-bottom:clamp(30px,4vw,56px);grid-template-columns:minmax(0,420px) 1fr;align-content:end;row-gap:22px;background:linear-gradient(90deg,#d2d0d4,#dcdadd 45%)}
+.hero::after,.hero-pic{display:none}
+.hero-bg{left:42%}.hero-bg img{object-position:50% 24%}.hero-bg::after{content:"";position:absolute;inset:0 auto 0 0;width:26%;background:linear-gradient(90deg,#dad8db,transparent)}
+.hero h1{grid-column:1;font-size:clamp(40px,4.5vw,70px);line-height:1.06}
+.hero-buy{grid-column:1;gap:18px}.hero-buy .price{font-size:22px}.hero-text{font-size:20px}
+.steps{padding-block:clamp(60px,9vw,150px)}.steps ol{gap:0}.step-pic{aspect-ratio:3/4}.steps li p{font-size:19px}.steps b{font-size:1.1em;line-height:1.2}
+.feature-pic img{max-height:900px;aspect-ratio:4/5}.feature-txt{font-size:20px;gap:16px}
+.faq summary{font-weight:400}
+.gal-main,.card-media,.gal-nav button,.line-img img{border-radius:0}
+.ticks,.ticks li{border-width:1px;border-color:#c9c5ca}.ticks li{font-size:18px}
+.qty,.qty-in input,.opts span,input:not([type=radio]):not([type=hidden]),textarea,select{border-radius:0;border-width:1px}
+.foot{background:#1b1719;color:#f7f6f7}.foot .btn{background:#f7f6f7;color:#1b1719}.foot input{color:#1b1719}.foot-brand{font-size:clamp(46px,5vw,76px)}.stick{background:#ebe9eb}
+@media(max-width:989px){.hero{grid-template-columns:minmax(0,1fr);background:linear-gradient(transparent 46%,#d9d6d9 72%),#dcdadd}.hero-bg{left:0;bottom:30%}.hero-bg::after{inset:auto 0 0;width:auto;height:36%;background:linear-gradient(transparent,#d9d6d9)}.hero-bg img{object-position:50% 10%}}
+@media(max-width:799px){.hero{row-gap:12px;padding-bottom:26px}.hero h1{font-size:35px}.hero-text{font-size:18px}.hero-buy{gap:12px}.hero-buy .more{min-height:32px}
+  .steps li{border-top:0}.step-pic{aspect-ratio:1}}

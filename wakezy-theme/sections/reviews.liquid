@@ -1,0 +1,13 @@
+{%- if section.blocks.size > 0 -%}
+  <section class="reviews">
+    <h2>{{ section.settings.heading }}</h2>
+    <ul>
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}><p class="stars" role="img" aria-label="{{ 'reviews.stars' | t: count: block.settings.stars }}">{%- for i in (1..block.settings.stars) -%}★{%- endfor -%}</p><blockquote>{{ block.settings.text }}</blockquote><p class="note">{{ block.settings.name }}</p></li>
+      {%- endfor -%}
+    </ul>
+  </section>
+{%- endif -%}
+{% schema %}
+{"name":"Customer reviews","settings":[{"type":"paragraph","content":"Hidden until you add a review. Use only real reviews from your own customers."},{"type":"text","id":"heading","label":"Heading","default":"What customers say"}],"blocks":[{"type":"review","name":"Review","settings":[{"type":"text","id":"name","label":"Name"},{"type":"range","id":"stars","label":"Stars","min":1,"max":5,"step":1,"default":5},{"type":"textarea","id":"text","label":"Review"}]}],"presets":[{"name":"Customer reviews"}]}
+{% endschema %}

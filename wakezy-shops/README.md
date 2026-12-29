@@ -1,6 +1,6 @@
-# Ten Wakezy shops
+# Twenty Wakezy shops
 
-Ten designs for the same store. Each zip in `zips/` is a complete Shopify theme: upload it under **Online Store > Themes > Add theme > Upload zip file**. It stays unpublished until you publish it.
+Twenty designs for the same store. Shops 1 to 10 are in English. Shops 11 to 20 are in Dutch and based on what competitors do (see `COMPETITORS.md`). Each zip in `zips/` is a complete Shopify theme: upload it under **Online Store > Themes > Add theme > Upload zip file**. It stays unpublished until you publish it.
 
 | # | Shop | Look |
 |---|---|---|
@@ -14,12 +14,22 @@ Ten designs for the same store. Each zip in `zips/` is a complete Shopify theme:
 | 8 | Price tag | The price is the headline. Direct, red, made for ads. |
 | 9 | Story | Full-screen slides, with the buy button always there. |
 | 10 | Poster | Huge type and a tilted tube on orange. |
+| 11 | Pakket | Choose one, two or three tubes on the first screen. |
+| 12 | Haartest | Three questions, then advice on how to use it. |
+| 13 | Portret | One big face and very few words. |
+| 14 | Vergelijk | The comb cap next to an ordinary dropper bottle. |
+| 15 | Verhaal | Reads like an article, with the buy button beside it. |
+| 16 | Ingrediënten | Opens with what is inside, shown large. |
+| 17 | Momenten | Soft colors and tiles for each moment of the day. |
+| 18 | Veld | Fresh air, flowers and big cheerful letters. |
+| 19 | Doos | Tube and box on a dark stage. |
+| 20 | Vragen | A conversation with honest answers. |
 
-All ten share the pages, cart and product fields described in `../wakezy-theme/README.md`, so adding a product works the same in each.
+All twenty share the pages, cart and product fields described in `../wakezy-theme/README.md`, so adding a product works the same in each.
 
 ## Changing a design
 
-- `designs.mjs`: name, colors, fonts and home page text of each shop
+- `designs.mjs` (1 to 10) and `designs-nl.mjs` (11 to 20): name, colors, fonts and home page text of each shop
 - `styles/`: the look of each shop
 - `../wakezy-theme/`: everything the shops share (this is also shop 1)
 

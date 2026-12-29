@@ -1,0 +1,49 @@
+{%- liquid
+  assign item = section.settings.product
+  if item == blank
+    assign item = collections.all.products.first
+  endif
+-%}
+<section class="quiz">
+  <div class="quiz-intro">
+    <h1>{{ section.settings.heading }}</h1>
+    <div class="lead">{{ section.settings.text }}</div>
+    <div class="quiz-pic">{% render 'photo', image: section.settings.image, sample: section.settings.sample, alt: section.settings.alt, first: true %}</div>
+  </div>
+  <form class="quiz-card" data-quiz>
+    {%- for block in section.blocks -%}
+      {%- assign answers = block.settings.answers | newline_to_br | split: '<br />' -%}
+      {%- assign tips = block.settings.tips | newline_to_br | split: '<br />' -%}
+      <fieldset data-step {{ block.shopify_attributes }}>
+        <p class="note">{{ 'quiz.step' | t: now: forloop.index, all: section.blocks.size }}</p>
+        <legend>{{ block.settings.question }}</legend>
+        {%- for answer in answers -%}
+          <label><input type="radio" name="q{{ block.id }}" value="{{ forloop.index }}" data-tip="{{ tips[forloop.index0] | strip | escape }}"><span>{{ answer | strip }}</span></label>
+        {%- endfor -%}
+        <button class="btn quiz-next">{{ 'quiz.next' | t }}</button>
+      </fieldset>
+    {%- endfor -%}
+    <div class="quiz-end" data-result tabindex="-1">
+      <h2>{{ section.settings.result }}</h2>
+      <ul data-tips></ul>
+      <p class="note">{{ section.settings.care }}</p>
+    </div>
+  </form>
+  <div class="quiz-buy" data-quiz-buy><p>{{ item.title }}</p>{% render 'quick-buy', item: item %}<button type="button" class="again" data-again>{{ 'quiz.again' | t }}</button></div>
+</section>
+{% schema %}
+{"name":"Hair test","settings":[
+  {"type":"product","id":"product","label":"Product at the end","info":"Empty: the first product in the store."},
+  {"type":"text","id":"heading","label":"Heading","default":"Take the hair test"},
+  {"type":"richtext","id":"text","label":"Text"},
+  {"type":"text","id":"result","label":"Heading of the advice","default":"Your advice"},
+  {"type":"text","id":"care","label":"Safety note"},
+  {"type":"image_picker","id":"image","label":"Photo"},
+  {"type":"text","id":"sample","label":"Built-in photo"},
+  {"type":"text","id":"alt","label":"Photo description"}
+],"blocks":[{"type":"question","name":"Question","settings":[
+  {"type":"text","id":"question","label":"Question","default":"How does your scalp feel?"},
+  {"type":"textarea","id":"answers","label":"Answers","info":"One per line.","default":"Dry\nNormal"},
+  {"type":"textarea","id":"tips","label":"Advice for each answer","info":"One per line, in the same order.","default":"Use it daily.\nUse it when you like."}
+]}],"presets":[{"name":"Hair test","blocks":[{"type":"question"}]}]}
+{% endschema %}

@@ -1,0 +1,23 @@
+{%- liquid
+  assign item = section.settings.product
+  if item == blank
+    assign item = collections.all.products.first
+  endif
+-%}
+<section class="versus">
+  <h2>{{ section.settings.heading }}</h2>
+  <table>
+    <thead><tr><td></td><th scope="col">{{ section.settings.ours }}</th><th scope="col">{{ section.settings.theirs }}</th></tr></thead>
+    <tbody>{%- for block in section.blocks -%}<tr {{ block.shopify_attributes }}><th scope="row">{{ block.settings.label }}</th><td>{{ block.settings.us }}</td><td>{{ block.settings.them }}</td></tr>{%- endfor -%}</tbody>
+  </table>
+  {%- if section.settings.show_buy -%}{% render 'quick-buy', item: item %}{%- endif -%}
+</section>
+{% schema %}
+{"name":"Comparison","settings":[
+  {"type":"product","id":"product","label":"Product","info":"Empty: the first product in the store."},
+  {"type":"text","id":"heading","label":"Heading","default":"What's the difference?"},
+  {"type":"text","id":"ours","label":"First column","default":"This product"},
+  {"type":"text","id":"theirs","label":"Second column","default":"The usual way","info":"Compare with a kind of product, not with a named brand."},
+  {"type":"checkbox","id":"show_buy","label":"Show price and button","default":true}
+],"blocks":[{"type":"row","name":"Row","settings":[{"type":"text","id":"label","label":"What"},{"type":"text","id":"us","label":"First column"},{"type":"text","id":"them","label":"Second column"}]}],"presets":[{"name":"Comparison"}]}
+{% endschema %}

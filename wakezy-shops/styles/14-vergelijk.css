@@ -1,0 +1,24 @@
+/* Vergelijk: twee helften, één keuze */
+h1,h2,h3,.brand,.foot-brand{letter-spacing:-.05em;line-height:.94}
+h2{font-size:clamp(42px,6vw,96px)}h3{font-size:25px}
+.brand{font-size:33px}.btn{border-radius:8px;font-weight:700}
+.t-index .top{background:linear-gradient(90deg,#efecfb 50%,#b7a4ff 50%)}
+.hero{margin:0;padding-top:0;background:linear-gradient(90deg,#efecfb 50%,#b7a4ff 50%);grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(calc(100svh - 76px),800px);column-gap:0;align-content:space-between}
+.hero::after{display:none}
+.hero h1{grid-column:1;grid-row:1;font-size:clamp(54px,7.7vw,126px);padding-right:.3em;align-self:start;padding-top:22px;line-height:.9}
+.hero-pic{grid-column:2;grid-row:1/3;margin:0;display:grid;place-items:center;align-self:center}
+.hero-pic img{max-height:min(82svh,700px);filter:drop-shadow(0 30px 40px rgb(23 16 46/.3))}
+.hero-buy{grid-column:1;grid-row:2;max-width:420px}
+.versus{background:#17102e;color:#fff}
+.versus table{background:#fff;color:#17102e;border-radius:14px;overflow:hidden}
+.versus td:nth-child(2),.versus thead th:nth-child(2){background:#b7a4ff}.versus thead td,.versus thead th{padding-block:26px 20px}.versus tbody th{font-weight:700}
+.versus .btn{background:#b7a4ff;border-color:#b7a4ff;color:#17102e}.versus .btn:hover{background:transparent;color:#fff}.versus .price{font-size:34px}
+.feature-pic img{max-height:680px}
+.steps b{font-size:3.2em;line-height:.7}.steps li p{align-items:end;font-weight:500}
+.faq summary{font-weight:700;font-size:23px}
+.gal-main,.card-media,.gal-nav button,.line-img img{border-radius:10px}.ticks,.ticks li{border-color:#b7a4ff}
+@media(min-width:990px){.t-product .top{background:linear-gradient(90deg,#efecfb 50%,#b7a4ff 50%)}.t-product .pdp{max-width:none;padding:0;gap:0;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;background:linear-gradient(90deg,#efecfb 50%,#b7a4ff 50%)}.gal,.buy{padding:clamp(20px,3.4vw,56px)}.gal{align-self:start}.buy{align-content:start}.gal-main{background:#fff}.buy .ticks,.buy .ticks li{border-color:#17102e}}
+.foot{background:#b7a4ff}.stick{background:#b7a4ff}
+@media(max-width:799px){.t-index .top{background:#efecfb}.hero{background:linear-gradient(#efecfb 0 178px,#b7a4ff 178px);grid-template-columns:minmax(0,1fr);row-gap:14px;min-height:0;padding-bottom:28px}
+  .hero h1{font-size:14.4vw;padding:0;min-height:166px}.hero-pic{grid-column:1;grid-row:2}.hero-pic img{width:auto;max-width:100%;max-height:38svh}.hero-buy{grid-row:3;max-width:none}.steps li p{align-items:center}
+  .versus{padding-inline:12px}.versus h2{padding-inline:6px}.versus thead th{font-size:17px}.versus th,.versus td{font-size:15px}}

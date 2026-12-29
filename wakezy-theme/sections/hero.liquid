@@ -5,20 +5,15 @@
   endif
   assign pick = item.selected_or_first_available_variant
 -%}
-<section class="hero{% if section.settings.photo != blank or section.settings.sample_photo != 'none' %} has-photo{% endif %}">
-  {%- if section.settings.photo != blank -%}
-    <div class="hero-bg">{{ section.settings.photo | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '750,1200,1800,2400', sizes: '100vw' }}</div>
-  {%- elsif section.settings.sample_photo != 'none' -%}
-    {%- assign photo_file = section.settings.sample_photo | append: '.jpg' -%}
-    <div class="hero-bg"><img src="{{ photo_file | asset_url }}" width="1800" height="1800" alt="" fetchpriority="high"></div>
+<section class="hero{% if section.settings.photo != blank or section.settings.sample_photo != blank %} has-photo{% endif %}">
+  {%- if section.settings.photo != blank or section.settings.sample_photo != blank -%}
+    <div class="hero-bg">{% render 'photo', image: section.settings.photo, sample: section.settings.sample_photo, sizes: '100vw', first: true %}</div>
   {%- endif -%}
   <h1>{{ section.settings.heading | default: item.title }}</h1>
   <div class="hero-pic{% if section.settings.image == blank and section.settings.use_sample == false %} hero-photo{% endif %}">
-    {%- if section.settings.image != blank -%}
-      {{ section.settings.image | image_url: width: 1280 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480,720,960,1280', sizes: '(min-width: 990px) 38vw, 74vw', alt: section.settings.image.alt }}
-    {%- elsif section.settings.use_sample -%}
-      <img src="{{ 'hero-tube.webp' | asset_url }}" width="1088" height="1870" alt="{{ item.title | escape }}" fetchpriority="high">
-    {%- elsif item.featured_image and section.settings.photo == blank and section.settings.sample_photo == 'none' -%}
+    {%- if section.settings.image != blank or section.settings.use_sample -%}
+      {% render 'photo', image: section.settings.image, sample: section.settings.sample_cutout, alt: item.title, sizes: '(min-width: 990px) 38vw, 74vw', first: true %}
+    {%- elsif item.featured_image and section.settings.photo == blank and section.settings.sample_photo == blank -%}
       {{ item.featured_image | image_url: width: 1280 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480,720,960,1280', sizes: '(min-width: 990px) 38vw, 74vw' }}
     {%- endif -%}
   </div>
@@ -46,7 +41,8 @@
   {"type":"richtext","id":"text","label":"Text"},
   {"type":"image_picker","id":"image","label":"Product cut-out","info":"A PNG or WebP with a transparent background looks best."},
   {"type":"image_picker","id":"photo","label":"Background photo"},
-  {"type":"select","id":"sample_photo","label":"Background when no photo is chosen","options":[{"value":"none","label":"None"},{"value":"serum-scene","label":"Serum on the counter"},{"value":"serum-face","label":"Serum close-up"},{"value":"serum-comb","label":"Comb close-up"}],"default":"none"},
+  {"type":"text","id":"sample_photo","label":"Built-in background photo","info":"File in the theme, used until you choose a photo."},
+  {"type":"text","id":"sample_cutout","label":"Built-in cut-out","default":"hero-tube.webp"},
   {"type":"checkbox","id":"use_sample","label":"Use the serum cut-out when no image is chosen","default":true}
 ],"presets":[{"name":"Main product banner"}]}
 {% endschema %}
