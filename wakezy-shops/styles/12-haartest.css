@@ -3,19 +3,18 @@
 h1,h2,h3,.brand,.foot-brand{letter-spacing:-.035em;line-height:.96}
 h1{font-size:clamp(52px,7.4vw,120px)}h2{font-size:clamp(38px,4.8vw,76px)}h3{font-size:25px}
 .brand{font-size:34px}.btn{border-radius:40px;font-weight:600}
-.t-index .top{background:#ffcb3d}
-.quiz{background:#ffcb3d;min-height:min(calc(100svh - 76px),860px);padding-top:10px;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:1fr auto;padding-bottom:34px}
+.quiz{background:#fff;min-height:min(calc(100svh - 76px),860px);padding-top:10px;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:1fr auto;padding-bottom:34px}
 .quiz-intro{align-content:center}.quiz-pic img{aspect-ratio:16/10;object-position:50% 40%}
-.quiz-card{align-self:stretch}.quiz label span{min-height:62px;font-size:20px;background:#fff6db;border-color:#fff6db}
+.quiz-card{align-self:stretch;border:4px solid #ffcb3d}.quiz label span{min-height:62px;font-size:20px;background:#fff;border-color:#ffcb3d}
 .quiz-end li{border-color:#ffcb3d}
 .quiz-buy{padding:0 8px}
 .steps ol{gap:16px;padding-inline:clamp(18px,4vw,60px)}.step-pic{border-radius:26px}.steps li p,.steps li:first-child p{padding:18px 4px 0;font-weight:500}
-.feature{margin:0 clamp(12px,2vw,28px);border-radius:36px;overflow:hidden}.feature-pic img{max-height:660px}
-.faq details{border:0;background:#f4f1ea;border-radius:22px;margin-bottom:10px;padding:0 22px}
+.feature{margin:0 clamp(12px,2vw,28px);border-radius:36px;overflow:hidden;border:4px solid #ffcb3d}.feature-pic img{max-height:660px}
+.faq details{border:2px solid #ffcb3d;border-radius:22px;margin-bottom:10px;padding:0 22px}
 .gal-main,.card-media,.gal-nav button,.line-img img{border-radius:22px}.gal-nav button{border-radius:12px}
 .ticks,.ticks li{border-color:#ffcb3d}
 .qty,.qty-in input,.opts span,input:not([type=radio]):not([type=hidden]),textarea,select{border-radius:26px}
-@media(min-width:800px){.buy{background:#ffcb3d;border-radius:36px;padding:clamp(24px,3vw,48px)}.buy .ticks,.buy .ticks li{border-color:#e3a900}}
-.foot{background:#ff8f6b}.stick{background:#ffcb3d}
+@media(min-width:800px){.buy{border:4px solid #ffcb3d;border-radius:36px;padding:clamp(24px,3vw,48px)}}
+.btn{background:#ffcb3d;border-color:#ffcb3d;color:#211a10}.btn:hover{background:#211a10;border-color:#211a10;color:#fff}
 @media(max-width:799px){.quiz{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding-top:0;gap:16px;min-height:0}.quiz h1{font-size:15vw}.quiz .lead{font-size:18px}.quiz-pic{display:none}.quiz-card{min-height:430px;padding:22px 18px}.quiz label span{min-height:56px;font-size:18px}
   .steps li{border-top:0;margin-bottom:12px}.steps li p,.steps li:first-child p{padding:0 0 0 16px}.feature{margin:0 10px}}

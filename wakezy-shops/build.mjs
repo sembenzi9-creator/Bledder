@@ -18,6 +18,7 @@ for (const d of designs) {
     const face = d.fonts.map((f) => { fs.copyFileSync(path.join(here, 'fonts', `${f.file}-normal.woff2`), path.join(t, 'assets', `${f.file}.woff2`)); return `@font-face{font-family:"${f.family}";font-weight:${f.weight};${f.stretch ? `font-stretch:${f.stretch};` : ''}font-display:swap;src:url({{ '${f.file}.woff2' | asset_url }}) format("woff2")}`; });
     write('snippets/fonts.liquid', `{% style %}\n${face.join('\n')}\n:root{--head:${d.head};--body:${d.body};--head-w:${d.headWeight}}\n{% endstyle %}\n`);
     fs.copyFileSync(path.join(here, 'styles', d.slug + '.css'), path.join(t, 'assets/design.css'));
+    if (d.nl) fs.appendFileSync(path.join(t, 'assets/design.css'), fs.readFileSync(path.join(here, 'styles/white.css')));
     if (d.tube === 'dark') fs.copyFileSync(path.join(here, 'assets/hero-tube-dark.webp'), path.join(t, 'assets/hero-tube.webp'));
     if (d.nl) {
       // Dutch is the shop's main language, and these shops bring their own photos

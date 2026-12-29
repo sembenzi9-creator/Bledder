@@ -7,13 +7,13 @@ h1{font-size:clamp(36px,4.3vw,66px)}h2{font-size:clamp(32px,3.6vw,54px)}h3{font-
 .packs{background:var(--field);min-height:min(calc(100svh - 122px),800px);padding-block:20px}
 .packs-pic img{max-height:min(74svh,680px);filter:drop-shadow(0 24px 34px rgb(11 58 47/.28))}
 .packs-txt{gap:14px}.packs h1{max-width:10em}.packs .more{justify-self:start}
-.pack{min-height:76px;border-color:transparent}.pack b{font-weight:650;font-size:19px}
+.pack{min-height:76px}.pack:has(:checked){background:#eef9f4;border-color:#23846c;box-shadow:inset 0 0 0 1px #23846c}.usp{background:#fff;color:var(--ink);border-block:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}.pack b{font-weight:650;font-size:19px}
 .packs .btn{min-height:64px;font-size:19px}
 .steps ol{gap:18px;padding-inline:clamp(18px,4vw,60px)}.step-pic{border-radius:18px}.steps li p,.steps li:first-child p{padding:18px 4px 0}.steps b{color:#23846c}
-.feature{margin-inline:clamp(18px,4vw,60px);border-radius:28px;overflow:hidden}.feature-pic img{max-height:600px}
-.ticks,.ticks li{border-color:#d4efe6}.buy .btn{min-height:62px}
+.f-support{background:#fff;border:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}.feature{margin-inline:clamp(18px,4vw,60px);border-radius:28px;overflow:hidden}.feature-pic img{max-height:600px}
+.ticks,.ticks li{border-color:#8fd3bd}.buy .btn{min-height:62px}
 .gal-main,.card-media,.gal-nav button,.line-img img{border-radius:16px}
-.t-product .pdp{max-width:none;background:#8fd3bd}.gal-main{background:#fff}.buy .ticks,.buy .ticks li{border-color:#5fb399}
-.foot{background:#0b3a2f;color:#fff}.foot-brand{font-size:clamp(56px,6.4vw,102px)}.foot .btn{background:#8fd3bd;border-color:#8fd3bd;color:#0b3a2f}.foot input{color:#0b3a2f}.stick{background:#8fd3bd}
+
+.foot-brand{font-size:clamp(56px,6.4vw,102px)}.foot-brand{color:#23846c}
 @media(max-width:799px){.packs{gap:6px;padding-block:8px 28px;min-height:0}.packs-pic img{max-height:27svh}.packs h1{font-size:31px}.packs .lead{font-size:17px}.pack{min-height:62px;padding:8px 16px}.packs fieldset{gap:8px}
   .steps li{border-top:0;margin-bottom:14px}.steps li p,.steps li:first-child p{padding:0 0 0 16px}.feature{margin-inline:18px}}
