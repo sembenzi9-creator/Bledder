@@ -1,8 +1,8 @@
-# Producttekst voor Bries
+# Producttekst voor PDRN haarserum
 
-**Winkelnaam:** Kruine
+**Winkelnaam:** Maison PDRN
 
-**Titel:** Bries haarserum
+**Titel:** PDRN haarserum
 
 **Beschrijving:**
 

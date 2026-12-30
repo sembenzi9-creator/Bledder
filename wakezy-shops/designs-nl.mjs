@@ -51,7 +51,7 @@ const article = { type: 'story-article', settings: { heading: 'Goede haarverzorg
 
 // Pakket: the chosen shop, with more of its own
 const facts = (...l) => ({ type: 'usp-bar', settings: {}, list: list('fact', l.map((text) => ({ text }))) });
-const parts = { type: 'parts', settings: { heading: 'Van dichtbij', sample: 'studio-tube.webp', sample_alt: 'Tube Bries haarserum van voren' }, list: list('part', [
+const parts = { type: 'parts', settings: { heading: 'Van dichtbij', sample: 'studio-tube.webp', sample_alt: 'Tube PDRN haarserum van voren' }, list: list('part', [
   { title: 'Knijptube', text: 'Er zit 100 ml in. Jij bepaalt hoeveel eruit komt.', side: 'left', x: 9, y: 24 },
   { title: 'Past in je tas', text: 'Ruim 16 cm hoog en 8,5 cm breed.', side: 'right', x: 92, y: 36 },
   { title: 'Kam', text: 'De tandjes leggen je haar opzij. Zo komt het serum op je hoofdhuid.', side: 'left', x: 30, y: 86 },
@@ -63,12 +63,12 @@ const pakketFaq = { type: 'questions', settings: { heading: 'Goed om te weten', 
 export default [
   { slug: '11-pakket', name: 'Pakket', line: 'A dark studio, black-and-white photos and one color: the mint of the tube.', seen: 'Neofollics and Lujaine Hair give a discount from two or three items, and Vitalyn runs a bundle app.',
     colors: { ...PALETTE, support: '#7eb7aa' }, head: '"Gilda Display",Georgia,serif', headWeight: 400, body: '"Hanken Grotesk","Segoe UI",sans-serif', fonts: [v('Gilda Display', 'gilda-display-latin-400', '400'), v('Hanken Grotesk', 'hanken-grotesk-latin-wght')],
-    theme: 'Kruine', settings: { shop_name: 'Kruine', promises: '14 dagen bedenktijd' }, assets: 'nl-pakket',
+    theme: 'Maison PDRN', settings: { shop_name: 'Maison PDRN', promises: '14 dagen bedenktijd' }, assets: 'nl-pakket',
     home: {
-      packs: { type: 'packs', settings: { heading: 'Bries', text: p('Verkoelend haarserum, met de kam in de dop.'), question: 'Hoeveel tubes wil je?', show_bar: true }, list: list('pack', [
+      packs: { type: 'packs', settings: { heading: 'PDRN', text: p('Verkoelend haarserum, met de kam in de dop.'), question: 'Hoeveel tubes wil je?', show_bar: true }, list: list('pack', [
         { quantity: 1, title: '1 tube', note: '100 ml', selected: true, sample: 'studio-1.webp' }, { quantity: 2, title: '2 tubes', note: '200 ml', selected: false, sample: 'studio-2.webp' }, { quantity: 3, title: '3 tubes', note: '300 ml', selected: false, sample: 'studio-3.webp' }]) },
       usp: facts('Kam in de dop', '100 ml', 'Verkoelend', 'Elke dag'), steps: steps('In drie stappen'), parts, compare: compare('Waarom een kam?'), ingredients: pakketIngr, reviews, faq: pakketFaq, grid: grid('Combineer met'),
-      closing: { type: 'feature', settings: { sample: 'lok.jpg', sample_alt: 'Vrouw met lang bruin haar kijkt opzij', heading: 'Begin bij je hoofdhuid', text: p('Bries is een verkoelend serum. Eén tube bevat 100 ml.'), color: 'support', flip: false, show_buy: true } } },
+      closing: { type: 'feature', settings: { sample: 'lok.jpg', sample_alt: 'Vrouw met lang bruin haar kijkt opzij', heading: 'Begin bij je hoofdhuid', text: p('Een verkoelend serum, met de kam in de dop. Eén tube bevat 100 ml.'), color: 'support', flip: false, show_buy: true } } },
     product: { suffix: 'haarserum', sections: { main: { type: 'main-product', settings: { show_express: true, counts: true } }, steps: steps('Zo gebruik je het'), parts, ingredients: pakketIngr, reviews, faq: pakketFaq, related: { type: 'related', settings: { heading: 'Meer uit de shop' } } } } },
   { slug: '12-haartest', name: 'Haartest', line: 'Starts with three questions and ends with personal advice on how to use it.', seen: 'Hairgivers, Chāmpo, Neofollics, Yuaia and Frøya all offer a hair test or routine finder.',
     colors: PALETTE, head: 'Gabarito,"Arial Rounded MT Bold",sans-serif', headWeight: 800, body: 'Figtree,"Segoe UI",sans-serif', fonts: [v('Gabarito', 'gabarito-latin-wght', '400 900'), v('Figtree', 'figtree-latin-wght', '300 900')],

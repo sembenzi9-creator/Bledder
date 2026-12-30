@@ -45,4 +45,4 @@ node wakezy-shops/build.mjs
 - `templates/product.haarserum.json` is the fuller page for the serum. Every other product uses the normal product page.
 - `pakket-product/` has the product photos and the Dutch text for Shopify.
 - People and ingredients turn black and white in the browser, so any photo you add later matches. The accent is `#7eb7aa`, the real color of the cap.
-- Names: the shop is **Kruine** (from *kruin*, the crown of your head) and the serum is **Bries** (a cool breeze). The shop name sits in *Theme settings > Brand > Shop name*.
+- Names: the shop is **Maison PDRN** and the product is **PDRN haarserum**, the same name as on the tube. The shop name sits in *Theme settings > Brand > Shop name*.

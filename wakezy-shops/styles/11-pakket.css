@@ -92,3 +92,8 @@ h1{font-size:clamp(40px,4.5vw,70px)}h2{font-size:clamp(36px,4.1vw,64px)}h3{font-
 /* one short name, so it can be large */
 .packs h1{font-size:clamp(84px,9.6vw,150px);line-height:.95;margin-left:-.04em}.packs .lead{font-size:clamp(20px,1.7vw,25px)}
 @media(max-width:799px){.packs h1{font-size:76px}.packs .lead{font-size:18.5px}.packs-pic img{height:32svh}}
+
+/* two-word shop name: small in the header, stacked in the footer */
+.brand{font-size:32px;white-space:nowrap}.foot-brand{max-width:min-content;line-height:.98}.packs h1{letter-spacing:-.03em}
+@media(max-width:989px){.brand{font-size:24px}}
+@media(max-width:799px){.top{gap:14px}.top-act{gap:16px}.foot-brand{font-size:72px}}
