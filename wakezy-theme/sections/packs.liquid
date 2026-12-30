@@ -23,11 +23,11 @@
   endif
   assign chosen_total = pick.price | times: chosen.settings.quantity
   if has_deals and chosen.settings.quantity > 1
-    assign cut = settings.deal_2
+    assign cut = settings.deal_2_off
     if chosen.settings.quantity > 2
-      assign cut = settings.deal_3
+      assign cut = settings.deal_3_off
     endif
-    assign cut = cut | default: 0 | times: 100
+    assign cut = pick.price | times: cut | divided_by: 100 | floor
     assign chosen_total = chosen_total | minus: cut
   endif
 -%}
@@ -52,17 +52,20 @@
           {%- liquid
             assign full = pick.price | times: block.settings.quantity
             assign off = 0
+            assign deal = ''
             if has_deals and block.settings.quantity == 2
-              assign off = settings.deal_2 | default: 0 | times: 100
+              assign off = pick.price | times: settings.deal_2_off | divided_by: 100 | floor
+              assign deal = settings.deal_2_name
             elsif has_deals and block.settings.quantity > 2
-              assign off = settings.deal_3 | default: 0 | times: 100
+              assign off = pick.price | times: settings.deal_3_off | divided_by: 100 | floor
+              assign deal = settings.deal_3_name
             endif
             assign total = full | minus: off
-            assign each = total | divided_by: block.settings.quantity
+            assign each = total | times: 1.0 | divided_by: block.settings.quantity | round
           -%}
           <label class="pack" {{ block.shopify_attributes }}>
             <input type="radio" name="quantity" value="{{ block.settings.quantity }}" data-total="{{ total | money | escape }}"{% if forloop.index == chosen_at %} checked{% endif %}>
-            <span><b>{{ block.settings.title }}</b>{%- if off > 0 and block.settings.best -%}<em>{{ 'deals.best' | t }}</em>{%- endif -%}
+            <span><b>{{ block.settings.title }}</b>{%- if off > 0 and deal != blank -%}<em>{{ deal }}</em>{%- endif -%}
               {%- if off > 0 -%}
                 <small>{% assign each_price = each | money %}{{ 'deals.each' | t: price: each_price }}, {% assign saving = off | money_without_trailing_zeros %}{{ 'deals.save' | t: amount: saving }}</small>
               {%- elsif block.settings.note != blank -%}<small>{{ block.settings.note }}</small>{%- endif -%}
@@ -99,7 +102,6 @@
   {"type":"text","id":"title","label":"Title","default":"1 tube"},
   {"type":"text","id":"note","label":"Note"},
   {"type":"checkbox","id":"selected","label":"Selected at the start","default":false},
-  {"type":"checkbox","id":"best","label":"Mark as the best deal","info":"Only for the lowest price per piece. Shows when deals are on in Theme settings.","default":false},
   {"type":"image_picker","id":"image","label":"Photo of this pack","info":"Shown when a visitor picks this pack."},
   {"type":"text","id":"sample","label":"Built-in photo"}
 ]}],"presets":[{"name":"Pack chooser","blocks":[{"type":"pack","settings":{"quantity":1,"title":"1 tube","selected":true}},{"type":"pack","settings":{"quantity":2,"title":"2 tubes"}}]}]}

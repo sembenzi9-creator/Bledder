@@ -31,15 +31,15 @@ Een verkoelend serum voor je hoofdhuid. De kam zit in de dop, dus aanbrengen en 
 
 **Bundeldeals**
 
-| Aantal | Prijs | Korting | Per tube |
-|---|---|---|---|
-| 1 tube | €24,95 | geen | €24,95 |
-| 2 tubes | €44,90 | €5 | €22,45 |
-| 3 tubes | €59,85 | €15 | €19,95 |
+| Aantal | Deal | Prijs | Voordeel | Per tube |
+|---|---|---|---|---|
+| 1 tube | geen | €24,95 | geen | €24,95 |
+| 2 tubes | 2e halve prijs | €37,43 | €12,47 | €18,72 |
+| 3 tubes | 2+1 gratis | €49,90 | €24,95 | €16,63 |
 
-Maak eerst deze twee automatische kortingen in Shopify, bij *Kortingen* (Discounts):
+Maak eerst deze twee automatische kortingen in Shopify, bij *Kortingen* (Discounts). Kies *Koop X, krijg Y* (Buy X get Y) en *Automatische korting*:
 
-1. **Duodeal:** €5 korting op PDRN haarserum, vanaf 2 stuks, één keer per bestelling.
-2. **Triodeal:** €15 korting op PDRN haarserum, vanaf 3 stuks, één keer per bestelling.
+1. **2e halve prijs:** klant koopt 1 PDRN haarserum en krijgt 1 PDRN haarserum met 50% korting.
+2. **2+1 gratis:** klant koopt 2 PDRN haarserum en krijgt 1 PDRN haarserum gratis.
 
-Zet daarna *Theme settings > Pack deals* aan. Doe het in deze volgorde: zonder de kortingen betaalt de klant bij het afrekenen de volle prijs.
+Zet daarna *Theme settings > Pack deals* aan. Doe het in deze volgorde: zonder de kortingen betaalt de klant bij het afrekenen de volle prijs. Leg eerst zelf 2 en 3 tubes in je winkelwagen en controleer of de prijs klopt.

@@ -34,7 +34,7 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "Lower prices for 2 or 3 pieces of the main product. First make the same two automatic discounts in Shopify under Discounts. Without them, customers pay the full price at checkout."
+        "content": "Deals on the 2nd and 3rd piece of the main product. First make the same two automatic discounts in Shopify under Discounts (Buy X get Y). Without them, customers pay the full price at checkout."
       },
       {
         "type": "checkbox",
@@ -43,16 +43,36 @@
         "default": false
       },
       {
-        "type": "number",
-        "id": "deal_2",
-        "label": "Money off for 2 pieces",
-        "info": "Whole amount, such as 5."
+        "type": "text",
+        "id": "deal_2_name",
+        "label": "Name of the deal for 2",
+        "info": "Such as 2e halve prijs."
       },
       {
-        "type": "number",
-        "id": "deal_3",
-        "label": "Money off for 3 or more pieces",
-        "info": "Whole amount, such as 15."
+        "type": "range",
+        "id": "deal_2_off",
+        "label": "Discount on the 2nd piece",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "default": 0
+      },
+      {
+        "type": "text",
+        "id": "deal_3_name",
+        "label": "Name of the deal for 3",
+        "info": "Such as 2+1 gratis."
+      },
+      {
+        "type": "range",
+        "id": "deal_3_off",
+        "label": "Discount on the 3rd piece",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "default": 0
       }
     ]
   },

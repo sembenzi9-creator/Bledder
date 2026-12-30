@@ -69,16 +69,19 @@
           {%- for n in (1..3) -%}
             {%- liquid
               assign off = 0
+              assign deal = ''
               if settings.deals_on and product.id == lead.id
                 if n == 2
-                  assign off = settings.deal_2 | default: 0 | times: 100
+                  assign off = pick.price | times: settings.deal_2_off | divided_by: 100 | floor
+                  assign deal = settings.deal_2_name
                 elsif n == 3
-                  assign off = settings.deal_3 | default: 0 | times: 100
+                  assign off = pick.price | times: settings.deal_3_off | divided_by: 100 | floor
+                  assign deal = settings.deal_3_name
                 endif
               endif
               assign total = pick.price | times: n | minus: off
             -%}
-            <label><input type="radio" name="quantity" value="{{ n }}" data-total="{{ total | money | escape }}"{% if n == 1 %} checked{% endif %}><span><b>{{ 'product.pieces' | t: count: n }}</b><small>{{ total | money }}</small>{%- if off > 0 -%}<em>{% assign saving = off | money_without_trailing_zeros %}{{ 'deals.save_short' | t: amount: saving }}</em>{%- endif -%}</span></label>
+            <label><input type="radio" name="quantity" value="{{ n }}" data-total="{{ total | money | escape }}"{% if n == 1 %} checked{% endif %}><span><b>{{ 'product.pieces' | t: count: n }}</b><small>{{ total | money }}</small>{%- if off > 0 and deal != blank -%}<em>{{ deal }}</em>{%- endif -%}</span></label>
           {%- endfor -%}
         </fieldset>
       {%- endif -%}

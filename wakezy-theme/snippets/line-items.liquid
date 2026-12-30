@@ -21,14 +21,16 @@
           {%- liquid
             assign next = item.quantity | plus: 1
             assign now_off = 0
-            assign next_off = settings.deal_2 | default: 0 | times: 100
+            assign next_off = item.variant.price | times: settings.deal_2_off | divided_by: 100 | floor
+            assign deal = settings.deal_2_name
             if item.quantity == 2
               assign now_off = next_off
-              assign next_off = settings.deal_3 | default: 0 | times: 100
+              assign next_off = item.variant.price | times: settings.deal_3_off | divided_by: 100 | floor
+              assign deal = settings.deal_3_name
             endif
             assign extra = item.variant.price | plus: now_off | minus: next_off | money
           -%}
-          <a class="one-more" href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ next }}" data-line="{{ forloop.index }}" data-qty="{{ next }}" rel="nofollow">{{ 'deals.one_more' | t: price: extra }}</a>
+          <a class="one-more" href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ next }}" data-line="{{ forloop.index }}" data-qty="{{ next }}" rel="nofollow">{%- if deal != blank -%}<b>{{ deal }}</b>{%- endif -%}<span>{{ 'deals.one_more' | t: price: extra }}</span></a>
         {%- endif -%}
       </div>
     </li>
