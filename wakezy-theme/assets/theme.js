@@ -58,7 +58,6 @@
   document.addEventListener('change', (e) => {
     if (e.target.matches('[data-autosubmit]')) e.target.form.submit();
     if (e.target.matches('[data-packs] [name=quantity]')) pack(e.target);
-    if (e.target.matches('.counts input')) $$('[data-stick-price]').forEach((n) => (n.textContent = e.target.dataset.total));
   });
 
   // pack chooser: the photo and the total follow the choice
@@ -66,11 +65,12 @@
     const box = input.closest('[data-packs]');
     $$('[data-shot]', box).forEach((s) => s.toggleAttribute('data-on', s.dataset.shot === input.value));
     $$('[data-packs-total]').forEach((n) => (n.textContent = input.dataset.total));
+    if (input.dataset.photo) show(input.dataset.photo, 'instant');
   }
 
-  function show(id) {
+  function show(id, behavior) {
     const n = document.getElementById(id), gal = $('[data-gallery]');
-    if (n && gal) gal.scrollTo({ left: n.offsetLeft - gal.offsetLeft });
+    if (n && gal) gal.scrollTo({ left: n.offsetLeft - gal.offsetLeft, ...(behavior && { behavior }) });
   }
 
   // everything tied to elements on the page; runs again when the theme editor reloads a section

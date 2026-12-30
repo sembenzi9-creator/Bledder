@@ -21,7 +21,7 @@ Een verkoelend serum voor je hoofdhuid. De kam zit in de dop, dus aanbrengen en 
 | `custom.how_to_use` | Was en droog je hoofdhuid. / Kam het serum over je hoofdhuid. / Laat het vanzelf intrekken. |
 | `custom.how_to_use_images` | stap-1.jpg, stap-2.jpg, stap-3.jpg |
 
-**Foto's:** `1` tot en met `7` in deze volgorde bij het product. `stap-1` tot en met `stap-3` horen bij `custom.how_to_use_images`.
+**Foto's:** `1` tot en met `9` in deze volgorde bij het product. Geef foto 8 de alt-tekst `2 tubes PDRN haarserum met doos` en foto 9 `3 tubes PDRN haarserum met doos`. Dan springt de foto mee als iemand 2 of 3 tubes kiest. `stap-1` tot en met `stap-3` horen bij `custom.how_to_use_images`.
 
 **Productpagina:** kies bij het product onder *Themasjabloon* (Theme template) voor `haarserum`. Dan krijgt de pagina de uitleg van de tube, de ingrediënten en de vragen. Andere producten houden de gewone pagina.
 
