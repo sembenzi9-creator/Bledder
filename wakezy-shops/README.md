@@ -14,7 +14,7 @@ Twenty designs for the same store. Shops 1 to 10 are in English. Shops 11 to 20 
 | 8 | Price tag | The price is the headline. Direct, red, made for ads. |
 | 9 | Story | Full-screen slides, with the buy button always there. |
 | 10 | Poster | Huge type and a tilted tube on orange. |
-| 11 | Pakket | Choose one, two or three tubes on the first screen. |
+| 11 | Pakket | A dark studio, black-and-white photos and one color: the mint of the tube. |
 | 12 | Haartest | Three questions, then advice on how to use it. |
 | 13 | Portret | One big face and very few words. |
 | 14 | Vergelijk | The comb cap next to an ordinary dropper bottle. |
@@ -30,7 +30,7 @@ All twenty share the pages, cart and product fields described in `../wakezy-them
 ## Changing a design
 
 - `designs.mjs` (1 to 10) and `designs-nl.mjs` (11 to 20): name, colors, fonts and home page text of each shop
-- `styles/`: the look of each shop. Shops 11 to 20 share one palette in `styles/palette.css`: 60% white (`#ffffff`), 30% black (`#0a0a0a`) and 10% mint (`#4fd8b4`, from the cap of the tube). The last lines of each file say which parts are black or mint
+- `styles/`: the look of each shop. Shops 11 to 20 share one palette in `styles/palette.css`: 60% white (`#ffffff`), 30% black (`#0a0a0a`) and 10% mint (`#4fd8b4`; Pakket uses the calmer `#7eb7aa`). The last lines of each file say which parts are black or mint
 - `../wakezy-theme/`: everything the shops share (this is also shop 1)
 
 Rebuild the zips with Node 18 or newer and `zip`:
@@ -41,6 +41,7 @@ node wakezy-shops/build.mjs
 
 ## Pakket, the chosen shop
 
-- The photo and the total in the button follow the number of tubes (`assets/nl-pakket/pak-1..3.webp`).
+- The photo and the total in the button follow the number of tubes (`assets/nl-pakket/studio-1..3.webp`, cut-outs for a dark background).
 - `templates/product.haarserum.json` is the fuller page for the serum. Every other product uses the normal product page.
 - `pakket-product/` has the product photos and the Dutch text for Shopify.
+- People and ingredients turn black and white in the browser, so any photo you add later matches. The accent is `#7eb7aa`, the real color of the cap.

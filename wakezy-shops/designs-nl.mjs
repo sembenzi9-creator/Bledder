@@ -51,7 +51,7 @@ const article = { type: 'story-article', settings: { heading: 'Goede haarverzorg
 
 // Pakket: the chosen shop, with more of its own
 const facts = (...l) => ({ type: 'usp-bar', settings: {}, list: list('fact', l.map((text) => ({ text }))) });
-const parts = { type: 'parts', settings: { heading: 'Zo zit hij in elkaar', sample: 'hero-tube.webp', sample_alt: 'Tube PDRN haarserum van voren' }, list: list('part', [
+const parts = { type: 'parts', settings: { heading: 'Van dichtbij', sample: 'studio-tube.webp', sample_alt: 'Tube PDRN haarserum van voren' }, list: list('part', [
   { title: 'Knijptube', text: 'Er zit 100 ml in. Jij bepaalt hoeveel eruit komt.', side: 'left', x: 9, y: 24 },
   { title: 'Past in je tas', text: 'Ruim 16 cm hoog en 8,5 cm breed.', side: 'right', x: 92, y: 36 },
   { title: 'Kam', text: 'De tandjes leggen je haar opzij. Zo komt het serum op je hoofdhuid.', side: 'left', x: 30, y: 86 },
@@ -59,14 +59,14 @@ const parts = { type: 'parts', settings: { heading: 'Zo zit hij in elkaar', samp
 const pakketFaq = { type: 'questions', settings: { heading: 'Goed om te weten', open: 1, contact: 'contact', contact_text: 'Staat je vraag er niet bij?', contact_label: 'Stuur ons een bericht' }, list: list('question', [...QA, ['Kan ik mijn bestelling terugsturen?', 'Je hebt 14 dagen bedenktijd nadat je het pakketje hebt ontvangen. Stuur ons een bericht, dan leggen we uit hoe het werkt.']].map(([question, a]) => ({ question, answer: p(a) }))) };
 
 export default [
-  { slug: '11-pakket', name: 'Pakket', line: 'Choose how many tubes you want, right on the first screen.', seen: 'Neofollics and Lujaine Hair give a discount from two or three items, and Vitalyn runs a bundle app.',
-    colors: PALETTE, head: 'Sora,"Segoe UI",sans-serif', headWeight: 650, body: 'Sora,"Segoe UI",sans-serif', fonts: [v('Sora', 'sora-latin-wght', '100 800')],
+  { slug: '11-pakket', name: 'Pakket', line: 'A dark studio, black-and-white photos and one color: the mint of the tube.', seen: 'Neofollics and Lujaine Hair give a discount from two or three items, and Vitalyn runs a bundle app.',
+    colors: { ...PALETTE, support: '#7eb7aa' }, head: '"Gilda Display",Georgia,serif', headWeight: 400, body: '"Hanken Grotesk","Segoe UI",sans-serif', fonts: [v('Gilda Display', 'gilda-display-latin-400', '400'), v('Hanken Grotesk', 'hanken-grotesk-latin-wght')],
     settings: { promises: '14 dagen bedenktijd' }, assets: 'nl-pakket',
-    home: { usp: facts('Kam in de dop', '100 ml', 'Verkoelend', 'Elke dag'),
-      packs: { type: 'packs', settings: { heading: 'Haarserum met de kam in de dop', text: p('Zacht, verkoelend en gemaakt voor elke dag.'), question: 'Hoeveel tubes wil je?', show_bar: true }, list: list('pack', [
-        { quantity: 1, title: '1 tube', note: 'Om te proberen', selected: true, sample: 'pak-1.webp' }, { quantity: 2, title: '2 tubes', note: 'Eén thuis, één in je tas', selected: false, sample: 'pak-2.webp' }, { quantity: 3, title: '3 tubes', note: 'Handig als je deelt', selected: false, sample: 'pak-3.webp' }]) },
-      steps: steps('Zo werkt het'), parts, compare: compare('Waarom een kam?'), ingredients: ingredients('Wat zit erin?', 'De vier bekendste ingrediënten op een rij.'), reviews, faq: pakketFaq, grid: grid('Combineer met'),
-      closing: { type: 'feature', settings: { sample: 'lach.jpg', sample_alt: 'Lachende vrouw met lang bruin haar', heading: 'Begin bij je hoofdhuid', text: p('Eén tube van 100 ml, met de kam in de dop.'), color: 'support', flip: true, show_buy: true } } },
+    home: {
+      packs: { type: 'packs', settings: { heading: 'Haarserum met de kam in de dop', text: p('Zacht en verkoelend. Voor elke dag.'), question: 'Hoeveel tubes wil je?', show_bar: true }, list: list('pack', [
+        { quantity: 1, title: '1 tube', note: '100 ml', selected: true, sample: 'studio-1.webp' }, { quantity: 2, title: '2 tubes', note: '200 ml', selected: false, sample: 'studio-2.webp' }, { quantity: 3, title: '3 tubes', note: '300 ml', selected: false, sample: 'studio-3.webp' }]) },
+      usp: facts('Kam in de dop', '100 ml', 'Verkoelend', 'Elke dag'), steps: steps('In drie stappen'), parts, compare: compare('Waarom een kam?'), ingredients: ingredients('Wat zit erin?', 'De vier bekendste ingrediënten op een rij.'), reviews, faq: pakketFaq, grid: grid('Combineer met'),
+      closing: { type: 'feature', settings: { sample: 'lok.jpg', sample_alt: 'Vrouw met lang bruin haar kijkt opzij', heading: 'Begin bij je hoofdhuid', text: p('Eén tube van 100 ml, met de kam in de dop.'), color: 'support', flip: false, show_buy: true } } },
     product: { suffix: 'haarserum', sections: { main: { type: 'main-product', settings: { show_express: true, counts: true } }, steps: steps('Zo gebruik je het'), parts, ingredients: ingredients('Wat zit erin?', 'De vier bekendste ingrediënten op een rij.'), reviews, faq: pakketFaq, related: { type: 'related', settings: { heading: 'Meer uit de shop' } } } } },
   { slug: '12-haartest', name: 'Haartest', line: 'Starts with three questions and ends with personal advice on how to use it.', seen: 'Hairgivers, Chāmpo, Neofollics, Yuaia and Frøya all offer a hair test or routine finder.',
     colors: PALETTE, head: 'Gabarito,"Arial Rounded MT Bold",sans-serif', headWeight: 800, body: 'Figtree,"Segoe UI",sans-serif', fonts: [v('Gabarito', 'gabarito-latin-wght', '400 900'), v('Figtree', 'figtree-latin-wght', '300 900')],
