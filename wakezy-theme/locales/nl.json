@@ -19,7 +19,11 @@
     "photos": "Productfoto's",
     "photo": "Toon foto {{ number }}",
     "tax_included": "Inclusief btw.",
-    "details": "Productinformatie"
+    "details": "Productinformatie",
+    "pieces": {
+      "one": "{{ count }} stuk",
+      "other": "{{ count }} stuks"
+    }
   },
   "cart": {
     "title": "Winkelwagen",

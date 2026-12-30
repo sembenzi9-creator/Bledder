@@ -4,31 +4,59 @@
     assign item = settings.main_product | default: collections.all.products.first
   endif
   assign pick = item.selected_or_first_available_variant
+  assign chosen = section.blocks.first
+  assign chosen_at = 1
+  assign shots = false
+  for block in section.blocks
+    if block.settings.selected
+      assign chosen = block
+      assign chosen_at = forloop.index
+    endif
+    if block.settings.image != blank or block.settings.sample != blank
+      assign shots = true
+    endif
+  endfor
+  assign chosen_total = pick.price | times: chosen.settings.quantity
 -%}
-<section class="packs">
-  <div class="packs-pic">{% render 'lead-product', item: item, image: section.settings.image, sample: section.settings.sample %}</div>
+<section class="packs" data-packs>
+  {%- if shots -%}
+    <div class="packs-pic pack-shots">
+      {%- for block in section.blocks -%}
+        <div data-shot="{{ block.settings.quantity }}"{% if forloop.index == chosen_at %} data-on{% endif %}>{% render 'photo', image: block.settings.image, sample: block.settings.sample, alt: block.settings.title, sizes: '(min-width: 800px) 45vw, 90vw', first: true %}</div>
+      {%- endfor -%}
+    </div>
+  {%- else -%}
+    <div class="packs-pic">{% render 'lead-product', item: item, image: section.settings.image, sample: section.settings.sample %}</div>
+  {%- endif -%}
   <div class="packs-txt">
     <h1>{{ section.settings.heading | default: item.title }}</h1>
     <div class="lead">{{ section.settings.text }}</div>
-    {% form 'product', item, data-add: '' %}
+    {% form 'product', item, data-add: '', id: 'packs-form' %}
       <input type="hidden" name="id" value="{{ pick.id }}">
       <fieldset>
         <legend>{{ section.settings.question }}</legend>
         {%- for block in section.blocks -%}
           {%- assign total = pick.price | times: block.settings.quantity -%}
           <label class="pack" {{ block.shopify_attributes }}>
-            <input type="radio" name="quantity" value="{{ block.settings.quantity }}"{% if block.settings.selected %} checked{% endif %}>
+            <input type="radio" name="quantity" value="{{ block.settings.quantity }}" data-total="{{ total | money | escape }}"{% if forloop.index == chosen_at %} checked{% endif %}>
             <span><b>{{ block.settings.title }}</b>{%- if block.settings.note != blank -%}<small>{{ block.settings.note }}</small>{%- endif -%}</span>
             <strong>{{ total | money }}</strong>
           </label>
         {%- endfor -%}
       </fieldset>
-      <button class="btn wide"{% unless pick.available %} disabled{% endunless %}>{% if pick.available %}{{ 'product.add' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}</button>
+      <button class="btn wide" data-add-btn{% unless pick.available %} disabled{% endunless %}>{% if pick.available %}{{ 'product.add' | t }} <span data-packs-total>{{ chosen_total | money }}</span>{% else %}{{ 'product.sold_out' | t }}{% endif %}</button>
       <p class="note" role="alert" data-error hidden></p>
     {% endform %}
+    {% render 'promises' %}
     <a class="more" href="{{ item.url }}">{{ 'product.view' | t }}</a>
   </div>
 </section>
+{%- if section.settings.show_bar and pick.available -%}
+  <div class="stick" data-stick hidden>
+    <span>{{ item.title }}</span>
+    <button class="btn" form="packs-form">{{ 'product.add' | t }} <span data-packs-total>{{ chosen_total | money }}</span></button>
+  </div>
+{%- endif -%}
 {% schema %}
 {"name":"Pack chooser","settings":[
   {"type":"paragraph","content":"Prices are the normal price times the number. To give a pack discount, set up an automatic discount in Shopify and name it in the note of that pack."},
@@ -37,11 +65,14 @@
   {"type":"richtext","id":"text","label":"Text"},
   {"type":"text","id":"question","label":"Question above the packs","default":"How many would you like?"},
   {"type":"image_picker","id":"image","label":"Photo"},
-  {"type":"text","id":"sample","label":"Built-in photo","info":"File in the theme, used until you choose a photo."}
+  {"type":"text","id":"sample","label":"Built-in photo","info":"File in the theme, used until you choose a photo."},
+  {"type":"checkbox","id":"show_bar","label":"Show a buy bar on phones while scrolling","default":false}
 ],"blocks":[{"type":"pack","name":"Pack","settings":[
   {"type":"range","id":"quantity","label":"Number","min":1,"max":10,"step":1,"default":1},
   {"type":"text","id":"title","label":"Title","default":"1 tube"},
   {"type":"text","id":"note","label":"Note"},
-  {"type":"checkbox","id":"selected","label":"Selected at the start","default":false}
+  {"type":"checkbox","id":"selected","label":"Selected at the start","default":false},
+  {"type":"image_picker","id":"image","label":"Photo of this pack","info":"Shown when a visitor picks this pack."},
+  {"type":"text","id":"sample","label":"Built-in photo"}
 ]}],"presets":[{"name":"Pack chooser","blocks":[{"type":"pack","settings":{"quantity":1,"title":"1 tube","selected":true}},{"type":"pack","settings":{"quantity":2,"title":"2 tubes"}}]}]}
 {% endschema %}

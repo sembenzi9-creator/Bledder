@@ -24,6 +24,7 @@
       {% endform %}
     {%- endif -%}
   </div>
+  {%- if section.settings.company != blank -%}<p class="foot-legal">{{ section.settings.company | newline_to_br }}</p>{%- endif -%}
   <div class="foot-end">
     <span>© {{ 'now' | date: '%Y' }} {{ shop.name }}</span>
     <span class="social">
@@ -37,6 +38,7 @@
 {% schema %}
 {"name":"Footer","settings":[
   {"type":"link_list","id":"menu","label":"Menu","default":"footer"},
-  {"type":"checkbox","id":"show_newsletter","label":"Show email sign-up","default":true}
+  {"type":"checkbox","id":"show_newsletter","label":"Show email sign-up","default":true},
+  {"type":"textarea","id":"company","label":"Company details","info":"Name, address, email, KvK and VAT number. Dutch web shops must show these."}
 ]}
 {% endschema %}

@@ -1,3 +1,9 @@
+{%- liquid
+  assign item = section.settings.product
+  if item == blank
+    assign item = settings.main_product | default: collections.all.products.first
+  endif
+-%}
 <section class="feature f-{{ section.settings.color }}{% if section.settings.flip %} flip{% endif %}">
   <div class="feature-pic">
     {%- if section.settings.image == blank and section.settings.sample == blank -%}
@@ -10,6 +16,7 @@
     {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}
     {{ section.settings.text }}
     {%- if section.settings.button != blank and section.settings.link != blank -%}<a class="btn" href="{{ section.settings.link }}">{{ section.settings.button }}</a>{%- endif -%}
+    {%- if section.settings.show_buy -%}{% render 'quick-buy', item: item %}{%- endif -%}
   </div>
 </section>
 {% schema %}
@@ -22,6 +29,8 @@
   {"type":"text","id":"button","label":"Button text"},
   {"type":"url","id":"link","label":"Button link"},
   {"type":"select","id":"color","label":"Color","options":[{"value":"support","label":"Second color"},{"value":"field","label":"Main color"},{"value":"ink","label":"Dark"},{"value":"paper","label":"Page background"}],"default":"support"},
-  {"type":"checkbox","id":"flip","label":"Photo on the right","default":false}
+  {"type":"checkbox","id":"flip","label":"Photo on the right","default":false},
+  {"type":"checkbox","id":"show_buy","label":"Show price and buy button","default":false},
+  {"type":"product","id":"product","label":"Product to buy","info":"Empty: the main product from Theme settings."}
 ],"presets":[{"name":"Photo with text"}]}
 {% endschema %}

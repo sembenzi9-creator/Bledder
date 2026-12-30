@@ -13,7 +13,7 @@ for (const d of designs) {
   const schema = JSON.parse(fs.readFileSync(path.join(t, 'config/settings_schema.json'), 'utf8')); schema[0].theme_name = `Wakezy ${d.name}`;
   if (!d.core) {
     for (const s of schema.find((g) => g.name === 'Colors').settings) s.default = d.colors[s.id.replace('color_', '')];
-    write('config/settings_data.json', { current: { ...Object.fromEntries(Object.entries(d.colors).map(([k, c]) => ['color_' + k, c])), logo_width: 120 } });
+    write('config/settings_data.json', { current: { ...Object.fromEntries(Object.entries(d.colors).map(([k, c]) => ['color_' + k, c])), logo_width: 120, ...d.settings } });
     fs.readdirSync(path.join(t, 'assets')).filter((f) => f.startsWith('barlow')).forEach((f) => fs.rmSync(path.join(t, 'assets', f)));
     const face = d.fonts.map((f) => { fs.copyFileSync(path.join(here, 'fonts', `${f.file}-normal.woff2`), path.join(t, 'assets', `${f.file}.woff2`)); return `@font-face{font-family:"${f.family}";font-weight:${f.weight};${f.stretch ? `font-stretch:${f.stretch};` : ''}font-display:swap;src:url({{ '${f.file}.woff2' | asset_url }}) format("woff2")}`; });
     write('snippets/fonts.liquid', `{% style %}\n${face.join('\n')}\n:root{--head:${d.head};--body:${d.body};--head-w:${d.headWeight}}\n{% endstyle %}\n`);
@@ -25,13 +25,14 @@ for (const d of designs) {
       fs.renameSync(path.join(t, 'locales/nl.json'), path.join(t, 'locales/nl.default.json')); fs.renameSync(path.join(t, 'locales/en.default.json'), path.join(t, 'locales/en.json'));
       fs.readdirSync(path.join(t, 'assets')).filter((f) => /^(serum-|hero-tube)/.test(f)).forEach((f) => fs.rmSync(path.join(t, 'assets', f)));
       fs.cpSync(path.join(here, 'assets/nl'), path.join(t, 'assets'), { recursive: true });
+      if (d.assets) fs.cpSync(path.join(here, 'assets', d.assets), path.join(t, 'assets'), { recursive: true });
       for (const f of ['tiles', 'story', 'fact-sheet']) fs.rmSync(path.join(t, `sections/${f}.liquid`));
       const product = JSON.parse(fs.readFileSync(path.join(t, 'templates/product.json'), 'utf8')); product.sections.steps.settings.heading = 'Zo gebruik je het'; product.sections.related.settings.heading = 'Meer uit de shop'; write('templates/product.json', product);
       const pass = JSON.parse(fs.readFileSync(path.join(t, 'templates/password.json'), 'utf8')); pass.sections.main.settings.text = 'We gaan bijna open.'; write('templates/password.json', pass);
     }
-    const sections = {};
-    for (const [k, { blocks, block_type, list, ...s }] of Object.entries(d.home)) sections[k] = list ? { ...s, blocks: Object.fromEntries(list.map((b, i) => [`b${i + 1}`, b])), block_order: list.map((b, i) => `b${i + 1}`) } : blocks ? { ...s, blocks: Object.fromEntries(Object.entries(blocks).map(([b, [label, value]]) => [b, { type: block_type, settings: { label, value } }])), block_order: Object.keys(blocks) } : s;
-    write('templates/index.json', { sections, order: Object.keys(sections) });
+    const unfold = (from) => { const sections = {}; for (const [k, { blocks, block_type, list, ...s }] of Object.entries(from)) sections[k] = list ? { ...s, blocks: Object.fromEntries(list.map((b, i) => [`b${i + 1}`, b])), block_order: list.map((b, i) => `b${i + 1}`) } : blocks ? { ...s, blocks: Object.fromEntries(Object.entries(blocks).map(([b, [label, value]]) => [b, { type: block_type, settings: { label, value } }])), block_order: Object.keys(blocks) } : s; return { sections, order: Object.keys(sections) }; };
+    write('templates/index.json', unfold(d.home));
+    if (d.product) write(`templates/product.${d.product.suffix}.json`, unfold(d.product.sections));
   }
   write('config/settings_schema.json', schema);
   const zip = path.join(here, 'zips', `wakezy-${d.slug}.zip`); fs.rmSync(zip, { force: true });

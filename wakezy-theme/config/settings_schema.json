@@ -19,6 +19,17 @@
     ]
   },
   {
+    "name": "Under the buy button",
+    "settings": [
+      {
+        "type": "textarea",
+        "id": "promises",
+        "label": "Short facts",
+        "info": "One per line, such as delivery time or returns. Only write what you can deliver."
+      }
+    ]
+  },
+  {
     "name": "Colors",
     "settings": [
       {

@@ -38,3 +38,9 @@ Rebuild the zips with Node 18 or newer and `zip`:
 ```sh
 node wakezy-shops/build.mjs
 ```
+
+## Pakket, the chosen shop
+
+- The photo and the total in the button follow the number of tubes (`assets/nl-pakket/pak-1..3.webp`).
+- `templates/product.haarserum.json` is the fuller page for the serum. Every other product uses the normal product page.
+- `pakket-product/` has the product photos and the Dutch text for Shopify.

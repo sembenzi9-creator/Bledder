@@ -1,0 +1,10 @@
+{% doc %}
+  Short facts under the buy button: tax, plus the lines from Theme settings.
+{% enddoc %}
+{%- assign lines = settings.promises | newline_to_br | strip_newlines | split: '<br />' -%}
+{%- if cart.taxes_included or lines.size > 0 -%}
+  <ul class="sure">
+    {%- if cart.taxes_included -%}<li>{{ 'product.tax_included' | t }}</li>{%- endif -%}
+    {%- for line in lines -%}{%- if line != blank -%}<li>{{ line }}</li>{%- endif -%}{%- endfor -%}
+  </ul>
+{%- endif -%}

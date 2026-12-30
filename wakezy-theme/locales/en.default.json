@@ -19,7 +19,11 @@
     "photos": "Product photos",
     "photo": "Show photo {{ number }}",
     "tax_included": "Tax included.",
-    "details": "Product details"
+    "details": "Product details",
+    "pieces": {
+      "one": "{{ count }} piece",
+      "other": "{{ count }} pieces"
+    }
   },
   "cart": {
     "title": "Cart",

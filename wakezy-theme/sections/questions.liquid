@@ -8,6 +8,7 @@
   <div class="faq-head">
     <h2>{{ section.settings.heading }}</h2>
     {%- if section.settings.show_buy -%}<p>{{ item.title }}</p>{% render 'quick-buy', item: item %}{%- endif -%}
+    {%- if section.settings.contact != blank -%}<p class="faq-ask">{{ section.settings.contact_text }} <a href="{{ section.settings.contact.url }}">{{ section.settings.contact_label }}</a></p>{%- endif -%}
   </div>
   <div class="faq-list">
     {%- for block in section.blocks -%}
@@ -16,5 +17,5 @@
   </div>
 </section>
 {% schema %}
-{"name":"Questions and answers","settings":[{"type":"text","id":"heading","label":"Heading","default":"Questions"},{"type":"range","id":"open","label":"Open at the start","min":0,"max":10,"step":1,"default":1},{"type":"checkbox","id":"show_buy","label":"Show price and button","default":false},{"type":"product","id":"product","label":"Product","info":"Empty: the main product from Theme settings."}],"blocks":[{"type":"question","name":"Question","settings":[{"type":"text","id":"question","label":"Question"},{"type":"richtext","id":"answer","label":"Answer"}]}],"presets":[{"name":"Questions and answers"}]}
+{"name":"Questions and answers","settings":[{"type":"text","id":"heading","label":"Heading","default":"Questions"},{"type":"range","id":"open","label":"Open at the start","min":0,"max":10,"step":1,"default":1},{"type":"checkbox","id":"show_buy","label":"Show price and button","default":false},{"type":"product","id":"product","label":"Product","info":"Empty: the main product from Theme settings."},{"type":"page","id":"contact","label":"Contact page","info":"Empty: no contact line."},{"type":"text","id":"contact_text","label":"Contact line"},{"type":"text","id":"contact_label","label":"Contact link"}],"blocks":[{"type":"question","name":"Question","settings":[{"type":"text","id":"question","label":"Question"},{"type":"richtext","id":"answer","label":"Answer"}]}],"presets":[{"name":"Questions and answers"}]}
 {% endschema %}
