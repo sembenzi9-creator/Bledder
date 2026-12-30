@@ -1,6 +1,6 @@
 <footer class="foot">
   <div class="foot-in">
-    <p class="foot-brand">{{ shop.name }}</p>
+    <p class="foot-brand">{{ settings.shop_name | default: shop.name }}</p>
     {%- if section.settings.menu.links.size > 0 -%}
       <nav aria-label="{{ 'general.footer' | t }}">
         {%- for link in section.settings.menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
@@ -26,7 +26,7 @@
   </div>
   {%- if section.settings.company != blank -%}<p class="foot-legal">{{ section.settings.company | newline_to_br }}</p>{%- endif -%}
   <div class="foot-end">
-    <span>© {{ 'now' | date: '%Y' }} {{ shop.name }}</span>
+    <span>© {{ 'now' | date: '%Y' }} {{ settings.shop_name | default: shop.name }}</span>
     <span class="social">
       {%- if settings.social_instagram != blank -%}<a href="{{ settings.social_instagram }}">Instagram</a>{%- endif -%}
       {%- if settings.social_tiktok != blank -%}<a href="{{ settings.social_tiktok }}">TikTok</a>{%- endif -%}

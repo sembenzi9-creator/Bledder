@@ -1,10 +1,11 @@
 {%- if section.settings.notice != blank -%}<p class="notice">{{ section.settings.notice }}</p>{%- endif -%}
 <header class="top">
+  {%- assign name = settings.shop_name | default: shop.name -%}
   <a class="brand" href="{{ routes.root_url }}">
     {%- if settings.logo -%}
-      {{ settings.logo | image_url: width: 480 | image_tag: alt: shop.name, width: settings.logo_width, height: nil, style: 'height:auto' }}
+      {{ settings.logo | image_url: width: 480 | image_tag: alt: name, width: settings.logo_width, height: nil, style: 'height:auto' }}
     {%- else -%}
-      {{ shop.name }}
+      {{ name }}
     {%- endif -%}
   </a>
   {%- assign links = section.settings.menu.links -%}

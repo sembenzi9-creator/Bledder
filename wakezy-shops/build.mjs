@@ -10,7 +10,7 @@ for (const d of designs) {
   const t = path.join(out, d.slug); fs.rmSync(t, { recursive: true, force: true });
   for (const x of dirs) fs.cpSync(path.join(core, x), path.join(t, x), { recursive: true });
   const write = (f, s) => fs.writeFileSync(path.join(t, f), typeof s === 'string' ? s : JSON.stringify(s, null, 2));
-  const schema = JSON.parse(fs.readFileSync(path.join(t, 'config/settings_schema.json'), 'utf8')); schema[0].theme_name = `Wakezy ${d.name}`;
+  const schema = JSON.parse(fs.readFileSync(path.join(t, 'config/settings_schema.json'), 'utf8')); schema[0].theme_name = d.theme || `Wakezy ${d.name}`;
   if (!d.core) {
     for (const s of schema.find((g) => g.name === 'Colors').settings) s.default = d.colors[s.id.replace('color_', '')];
     write('config/settings_data.json', { current: { ...Object.fromEntries(Object.entries(d.colors).map(([k, c]) => ['color_' + k, c])), logo_width: 120, ...d.settings } });

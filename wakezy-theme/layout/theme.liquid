@@ -3,7 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>{{ page_title }}{% if current_page > 1 %} – {{ 'general.page' | t: page: current_page }}{% endif %}{% unless page_title contains shop.name %} – {{ shop.name }}{% endunless %}</title>
+    {%- assign shop_title = settings.shop_name | default: shop.name -%}
+    <title>{{ page_title }}{% if current_page > 1 %} – {{ 'general.page' | t: page: current_page }}{% endif %}{% unless page_title contains shop_title %} – {{ shop_title }}{% endunless %}</title>
     {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
     <link rel="canonical" href="{{ canonical_url }}">
     {% if settings.favicon %}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 96, height: 96 }}">{% endif %}

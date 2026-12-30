@@ -69,6 +69,12 @@
     "name": "Brand",
     "settings": [
       {
+        "type": "text",
+        "id": "shop_name",
+        "label": "Shop name",
+        "info": "Empty: the store name from Shopify. Emails and checkout always use the store name, so change that too."
+      },
+      {
         "type": "image_picker",
         "id": "logo",
         "label": "Logo",

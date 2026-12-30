@@ -88,3 +88,7 @@ h1{font-size:clamp(40px,4.5vw,70px)}h2{font-size:clamp(36px,4.1vw,64px)}h3{font-
 
 /* 60 white, 30 black, 10 mint: which parts are which */
 .parts,.foot{--ink:#fff;--paper:var(--black);background:var(--black);color:#fff}
+
+/* one short name, so it can be large */
+.packs h1{font-size:clamp(84px,9.6vw,150px);line-height:.95;margin-left:-.04em}.packs .lead{font-size:clamp(20px,1.7vw,25px)}
+@media(max-width:799px){.packs h1{font-size:76px}.packs .lead{font-size:18.5px}.packs-pic img{height:32svh}}
