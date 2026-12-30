@@ -87,8 +87,8 @@
   },
   "deals": {
     "each": "{{ price }} each",
-    "save": "you save {{ amount }}",
     "separately": "Bought separately",
-    "one_more": "Add one more for {{ price }}"
+    "one_more": "Add one more for {{ price }}",
+    "choose": "Choose your deal"
   }
 }

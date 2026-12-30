@@ -48,3 +48,4 @@ node wakezy-shops/build.mjs
 - Names: the shop is **Maison PDRN** and the product is **PDRN haarserum**, the same name as on the tube. The shop name sits in *Theme settings > Brand > Shop name*.
 - The steps show without photos and low on the home page (*Show photos* in the section switches them back on). The product page keeps the photos, below the ingredients.
 - Pack deals: *2e halve prijs* for 2 and *2+1 gratis* for 3 (*Theme settings > Pack deals*). They are off in the zip until the matching automatic discounts exist in Shopify; the preview shows them on.
+- With deals on, the deal name is the choice (*2e halve prijs*, *2+1 gratis*) and the number of tubes sits below it. With deals off, the choices read 1, 2 and 3 tubes.

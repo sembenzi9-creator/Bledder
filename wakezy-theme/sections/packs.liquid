@@ -47,7 +47,7 @@
     {% form 'product', item, data-add: '', id: 'packs-form' %}
       <input type="hidden" name="id" value="{{ pick.id }}">
       <fieldset>
-        <legend>{{ section.settings.question }}</legend>
+        <legend>{% if has_deals %}{{ 'deals.choose' | t }}{% else %}{{ section.settings.question }}{% endif %}</legend>
         {%- for block in section.blocks -%}
           {%- liquid
             assign full = pick.price | times: block.settings.quantity
@@ -65,9 +65,9 @@
           -%}
           <label class="pack" {{ block.shopify_attributes }}>
             <input type="radio" name="quantity" value="{{ block.settings.quantity }}" data-total="{{ total | money | escape }}"{% if forloop.index == chosen_at %} checked{% endif %}>
-            <span><b>{{ block.settings.title }}</b>{%- if off > 0 and deal != blank -%}<em>{{ deal }}</em>{%- endif -%}
+            <span{% if off > 0 and deal != blank %} class="is-deal"{% endif %}><b>{% if off > 0 and deal != blank %}{{ deal }}{% else %}{{ block.settings.title }}{% endif %}</b>
               {%- if off > 0 -%}
-                <small>{% assign each_price = each | money %}{{ 'deals.each' | t: price: each_price }}, {% assign saving = off | money_without_trailing_zeros %}{{ 'deals.save' | t: amount: saving }}</small>
+                <small>{% if deal != blank %}{{ block.settings.title }}, {% endif %}{% assign each_price = each | money %}{{ 'deals.each' | t: price: each_price }}</small>
               {%- elsif block.settings.note != blank -%}<small>{{ block.settings.note }}</small>{%- endif -%}
             </span>
             <strong>{{ total | money }}{%- if off > 0 -%}<s><span class="vh">{{ 'deals.separately' | t }}</span> {{ full | money }}</s>{%- endif -%}</strong>

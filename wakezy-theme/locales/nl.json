@@ -87,8 +87,8 @@
   },
   "deals": {
     "each": "{{ price }} per tube",
-    "save": "je bespaart {{ amount }}",
     "separately": "Los gekocht",
-    "one_more": "Nog één erbij voor {{ price }}"
+    "one_more": "Nog één erbij voor {{ price }}",
+    "choose": "Kies je deal"
   }
 }
