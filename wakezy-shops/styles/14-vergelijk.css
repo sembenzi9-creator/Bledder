@@ -9,15 +9,23 @@ h2{font-size:clamp(42px,6vw,96px)}h3{font-size:25px}
 .hero-pic img{max-height:min(82svh,700px);filter:drop-shadow(0 30px 40px rgb(23 16 46/.3))}
 .hero-buy{grid-column:1;grid-row:2;max-width:420px}
 .versus{background:#fff}
-.versus table{background:#fff;color:#17102e;border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px #17102e}
-.versus td:nth-child(2),.versus thead th:nth-child(2){background:#b7a4ff}.versus thead td,.versus thead th{padding-block:26px 20px}.versus tbody th{font-weight:700}
+.versus table{background:#fff;color:var(--black);border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px var(--black)}
+.versus td:nth-child(2),.versus thead th:nth-child(2){background:var(--mint)}.versus thead td,.versus thead th{padding-block:26px 20px}.versus tbody th{font-weight:700}
 .versus .price{font-size:34px}
-.feature-pic img{max-height:680px}
+.feature-pic img{max-height:540px}
 .steps b{font-size:3.2em;line-height:.7}.steps li p{align-items:end;font-weight:500}
 .faq summary{font-weight:700;font-size:23px}
-.gal-main,.card-media,.gal-nav button,.line-img img{border-radius:10px}.ticks,.ticks li{border-color:#b7a4ff}
+.gal-main,.card-media,.gal-nav button,.line-img img{border-radius:10px}.ticks,.ticks li{border-color:var(--mint)}
 @media(min-width:990px){.t-product .pdp{max-width:none;padding:0;gap:0;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.gal,.buy{padding:clamp(20px,3.4vw,56px)}.gal{align-self:start}.buy{align-content:start}.gal-main{background:#fff}}
-.btn{background:#b7a4ff;border-color:#b7a4ff;color:#17102e}.btn:hover{background:#17102e;border-color:#17102e;color:#fff}
+
 @media(max-width:799px){.hero{grid-template-columns:minmax(0,1fr);row-gap:14px;min-height:0;padding-bottom:28px}
   .hero h1{font-size:14.4vw;padding:0;min-height:166px}.hero-pic{grid-column:1;grid-row:2}.hero-pic img{width:auto;max-width:100%;max-height:38svh}.hero-buy{grid-row:3;max-width:none}.steps li p{align-items:center}
   .versus{padding-inline:12px}.versus h2{padding-inline:6px}.versus thead th{font-size:17px}.versus th,.versus td{font-size:15px}}
+
+/* 60 white, 30 black, 10 mint: which parts are which */
+.foot,.steps{--ink:#fff;--paper:var(--black);background:var(--black);color:#fff}
+.f-field{background:var(--mint);color:var(--black)}
+.t-index .top,.hero{background:linear-gradient(90deg,#fff 50%,var(--black) 50%)}.t-index .top-nav,.t-index .top-act{--ink:#fff;--paper:var(--black);color:#fff}
+@media(max-width:989px){.t-index .top{background:#fff}.t-index .top-act{--ink:var(--black);--paper:#fff;color:var(--black)}}
+@media(max-width:799px){.hero{background:linear-gradient(#fff 178px,var(--black) 178px)}.hero-buy{--ink:#fff;color:#fff}}
+.steps{padding-block:clamp(36px,3.2vw,50px)}.steps h2{margin-bottom:26px}

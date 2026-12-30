@@ -1,5 +1,0 @@
-
-/* Shared by the white shops: thin lines take over from color fields */
-.foot{border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
-.stick{border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent);box-shadow:0 -8px 24px rgb(0 0 0/.06)}
-.f-support,.f-field{background:#fff}

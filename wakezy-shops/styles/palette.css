@@ -1,0 +1,12 @@
+/* Shared by shops 11 to 20: 60% white, 30% black, 10% mint.
+   --ink and --paper swap inside black parts, so text, lines and fields follow by themselves. */
+:root{--black:var(--ink);--mint:var(--support)}
+.btn,.btn:hover{background:var(--mint);border-color:var(--mint);color:var(--black)}
+.btn:hover{background:color-mix(in srgb,var(--mint) 76%,var(--black));border-color:transparent}
+.t-index .top [data-cart-count],[data-cart-count]{background:var(--mint);color:var(--black)}
+.ticks,.ticks li{border-color:var(--mint)}
+.quiz-end li{border-color:var(--mint)}
+.stick{background:#fff;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.foot input{color:var(--black);background:#fff!important}
+.foot-brand{color:inherit}
+.gal-nav button[aria-current]{border-color:var(--black)}

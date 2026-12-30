@@ -5,15 +5,20 @@ h2{font-size:clamp(42px,6vw,96px)}h3{font-size:27px}
 .hero{margin:0;padding-top:10px;padding-bottom:clamp(26px,3vw,48px);grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);align-items:end;min-height:calc(100svh - 76px);row-gap:22px}
 .hero::after{display:none}
 .hero>.hero-bg{position:relative;inset:auto;grid-column:1/-1;grid-row:1;height:min(56svh,560px);border-radius:34px}.hero-bg img{object-position:50% 24%}
-.hero h1{grid-column:1;grid-row:2;font-size:clamp(72px,11.6vw,190px);line-height:.84;color:#d93b7b;align-self:end;margin-top:-.52em;position:relative;z-index:1;text-shadow:0 0 0 #fff}
+.hero h1{grid-column:1;grid-row:2;font-size:clamp(72px,11.6vw,190px);line-height:.84;color:var(--black);align-self:end;margin-top:-.52em;position:relative;z-index:1;text-shadow:0 0 0 #fff}
 .hero-pic{position:absolute!important;margin:0;right:clamp(40px,7vw,120px);top:5svh;width:min(14vw,200px)}.hero-pic img{rotate:9deg;filter:drop-shadow(0 18px 24px rgb(20 40 10/.4))}
 .hero-buy{grid-column:2;grid-row:2;gap:12px}
 .steps ol{gap:20px;padding-inline:clamp(18px,4vw,60px)}.step-pic{border-radius:50%;}.steps li p,.steps li:first-child p{padding:20px 10px 0;justify-content:center;text-align:left;font-weight:500}
-.feature-pic img{max-height:760px;object-position:50% 25%}
+.feature-pic img{max-height:560px;object-position:50% 25%}
 .faq summary{font-weight:600}
-.gal-main,.card-media,.gal-nav button,.line-img img{border-radius:26px}.gal-nav button{border-radius:14px}.ticks,.ticks li{border-color:#b9d98b}
+.gal-main,.card-media,.gal-nav button,.line-img img{border-radius:26px}.gal-nav button{border-radius:14px}.ticks,.ticks li{border-color:var(--mint)}
 .qty,.qty-in input,.opts span,input:not([type=radio]):not([type=hidden]),textarea,select{border-radius:30px}
 
-.f-support{background:#fff}.btn{background:#ff9fc6;border-color:#ff9fc6;color:#1f3a17}.btn:hover{background:#1f3a17;border-color:#1f3a17;color:#fff}.foot-brand{font-weight:400;color:#d93b7b;font-size:clamp(56px,6.2vw,100px)}
+.f-support{background:#fff}.foot-brand{font-weight:400;font-size:clamp(56px,6.2vw,100px)}
 @media(max-width:989px){.hero{grid-template-columns:minmax(0,1fr);row-gap:14px;min-height:0}.hero>.hero-bg{height:46svh;border-radius:24px;margin:0 -6px}.hero-bg img{object-position:40% 0}.hero h1{font-size:20vw;margin-top:-.34em}.hero-buy{grid-column:1;grid-row:3}.hero-pic{right:24px;top:28px;width:21vw}}
 @media(max-width:799px){.steps li{border-top:0;margin-bottom:12px}.steps li p,.steps li:first-child p{padding:0 0 0 16px;justify-content:flex-start}}
+
+/* 60 white, 30 black, 10 mint: which parts are which */
+.steps,.foot{--ink:#fff;--paper:var(--black);background:var(--black);color:#fff}
+.f-support{background:var(--mint);color:var(--black)}
+.steps{padding-block:clamp(36px,3.2vw,50px)}.steps h2{margin-bottom:26px}.steps ol{max-width:1160px}

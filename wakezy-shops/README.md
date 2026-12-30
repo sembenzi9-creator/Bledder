@@ -20,9 +20,9 @@ Twenty designs for the same store. Shops 1 to 10 are in English. Shops 11 to 20 
 | 14 | Vergelijk | The comb cap next to an ordinary dropper bottle. |
 | 15 | Verhaal | Reads like an article, with the buy button beside it. |
 | 16 | Ingrediënten | Opens with what is inside, shown large. |
-| 17 | Momenten | Tiles for each moment of the day, with pink details. |
-| 18 | Veld | Fresh air, flowers and big cheerful letters. |
-| 19 | Doos | Tube and box on a white stage. |
+| 17 | Momenten | Tiles for each moment of the day. |
+| 18 | Veld | A flower field and big cheerful letters. |
+| 19 | Doos | Tube and box on a mint stage. |
 | 20 | Vragen | A conversation with honest answers. |
 
 All twenty share the pages, cart and product fields described in `../wakezy-theme/README.md`, so adding a product works the same in each.
@@ -30,7 +30,7 @@ All twenty share the pages, cart and product fields described in `../wakezy-them
 ## Changing a design
 
 - `designs.mjs` (1 to 10) and `designs-nl.mjs` (11 to 20): name, colors, fonts and home page text of each shop
-- `styles/`: the look of each shop. Shops 11 to 20 have a white background everywhere and use their color only on buttons, lines and small details (`styles/white.css` holds what they share)
+- `styles/`: the look of each shop. Shops 11 to 20 share one palette in `styles/palette.css`: 60% white (`#ffffff`), 30% black (`#0a0a0a`) and 10% mint (`#4fd8b4`, from the cap of the tube). The last lines of each file say which parts are black or mint
 - `../wakezy-theme/`: everything the shops share (this is also shop 1)
 
 Rebuild the zips with Node 18 or newer and `zip`:
