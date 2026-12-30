@@ -30,6 +30,33 @@
     ]
   },
   {
+    "name": "Pack deals",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Lower prices for 2 or 3 pieces of the main product. First make the same two automatic discounts in Shopify under Discounts. Without them, customers pay the full price at checkout."
+      },
+      {
+        "type": "checkbox",
+        "id": "deals_on",
+        "label": "The discounts are live, show the deals",
+        "default": false
+      },
+      {
+        "type": "number",
+        "id": "deal_2",
+        "label": "Money off for 2 pieces",
+        "info": "Whole amount, such as 5."
+      },
+      {
+        "type": "number",
+        "id": "deal_3",
+        "label": "Money off for 3 or more pieces",
+        "info": "Whole amount, such as 15."
+      }
+    ]
+  },
+  {
     "name": "Colors",
     "settings": [
       {

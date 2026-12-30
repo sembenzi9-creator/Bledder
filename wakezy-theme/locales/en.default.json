@@ -84,5 +84,13 @@
       "one": "{{ count }} star out of 5",
       "other": "{{ count }} stars out of 5"
     }
+  },
+  "deals": {
+    "best": "Best deal",
+    "each": "{{ price }} each",
+    "save": "you save {{ amount }}",
+    "save_short": "{{ amount }} off",
+    "separately": "Bought separately",
+    "one_more": "Add one more for {{ price }}"
   }
 }

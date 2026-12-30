@@ -111,6 +111,9 @@ main:focus{outline:0}
 .pack-shots{display:grid;align-items:end}.pack-shots>div{grid-area:1/1;visibility:hidden;opacity:0}.pack-shots>[data-on]{visibility:visible;opacity:1}
 .sure{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:16px}
 
+.pack em,.counts em{font-style:normal}.pack strong{text-align:right}.pack strong s{display:block;font-size:.72em;font-weight:400;opacity:.65}
+.one-more{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:6px 14px;background:var(--support);color:#0a0a0a;font-size:16px;text-decoration:none}.one-more:hover{text-decoration:underline}
+
 /* 1, 2 or 3 pieces on the product page */
 .counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.counts legend{font-weight:500;margin-bottom:10px}
 .counts input{position:absolute;opacity:0}.counts span{display:grid;gap:2px;place-items:center;min-height:68px;align-content:center;border:2px solid color-mix(in srgb,var(--ink) 26%,transparent);border-radius:var(--round,6px);cursor:pointer;line-height:1.2}

@@ -110,3 +110,10 @@ h1{font-size:clamp(40px,4.5vw,70px)}h2{font-size:clamp(36px,4.1vw,64px)}h3{font-
   .steps-text ol{gap:0}.steps-text li,.steps-text li.plain{display:block;margin:0;padding:0;border-top:1px solid var(--line)}.steps-text li p,.steps-text li:first-child p{display:flex;align-items:baseline;gap:18px;padding:16px 0;font-size:17.5px}.steps-text b{font-size:28px;min-width:.8em}
 }
 @media(min-width:800px) and (max-width:1180px){.parts{padding-bottom:clamp(90px,11vw,130px)}.parts-stage{--w:min(26vw,270px)}.parts li p{font-size:15.5px}.feature-pic img,.f-paper .feature-pic img{height:min(76svh,62vw)}}
+
+/* deals */
+.pack span{flex-wrap:wrap;gap:0 12px}.pack em{padding:3px 10px 4px;background:var(--mint);color:var(--black);font:500 13.5px/1.2 var(--body);align-self:center}
+.pack:has(em) small,.pack:has(s) small{flex-basis:100%;margin-top:3px;opacity:.82}.pack strong s{font:300 15px/1.2 var(--body);margin-top:3px}
+.counts em{font-size:13.5px;line-height:1.2;margin-top:2px;padding:2px 8px 3px;background:var(--mint);color:var(--black)}.counts label{display:grid}.counts span{min-height:92px;align-content:start;padding:14px 4px 10px}
+.one-more{background:var(--mint)}
+@media(max-width:799px){.packs-pic img{height:27svh}.packs h1{font-size:66px}.pack{padding-block:8px}.pack small{font-size:14.5px}.pack em{font-size:12.5px}}

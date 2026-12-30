@@ -1,3 +1,4 @@
+{%- assign lead = settings.main_product | default: collections.all.products.first -%}
 <ul class="lines">
   {%- for item in cart.items -%}
     <li>
@@ -16,6 +17,19 @@
           </div>
           <strong>{{ item.final_line_price | money }}</strong>
         </div>
+        {%- if settings.deals_on and item.product.id == lead.id and item.quantity < 3 -%}
+          {%- liquid
+            assign next = item.quantity | plus: 1
+            assign now_off = 0
+            assign next_off = settings.deal_2 | default: 0 | times: 100
+            if item.quantity == 2
+              assign now_off = next_off
+              assign next_off = settings.deal_3 | default: 0 | times: 100
+            endif
+            assign extra = item.variant.price | plus: now_off | minus: next_off | money
+          -%}
+          <a class="one-more" href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ next }}" data-line="{{ forloop.index }}" data-qty="{{ next }}" rel="nofollow">{{ 'deals.one_more' | t: price: extra }}</a>
+        {%- endif -%}
       </div>
     </li>
   {%- endfor -%}

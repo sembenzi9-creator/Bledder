@@ -84,5 +84,13 @@
       "one": "{{ count }} van de 5 sterren",
       "other": "{{ count }} van de 5 sterren"
     }
+  },
+  "deals": {
+    "best": "Beste deal",
+    "each": "{{ price }} per tube",
+    "save": "je bespaart {{ amount }}",
+    "save_short": "{{ amount }} korting",
+    "separately": "Los gekocht",
+    "one_more": "Nog één erbij voor {{ price }}"
   }
 }

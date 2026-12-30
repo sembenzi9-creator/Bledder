@@ -28,3 +28,18 @@ Een verkoelend serum voor je hoofdhuid. De kam zit in de dop, dus aanbrengen en 
 **Levertijd:** vul die in bij *Theme settings > Under the buy button*, één regel per feit. Hij staat er nog niet, want dat hangt af van de verzendmethode die je bij CJ kiest.
 
 **Bedrijfsgegevens:** vul naam, adres, e-mail, KvK- en btw-nummer in bij de footer.
+
+**Bundeldeals**
+
+| Aantal | Prijs | Korting | Per tube |
+|---|---|---|---|
+| 1 tube | €24,95 | geen | €24,95 |
+| 2 tubes | €44,90 | €5 | €22,45 |
+| 3 tubes | €59,85 | €15 | €19,95 |
+
+Maak eerst deze twee automatische kortingen in Shopify, bij *Kortingen* (Discounts):
+
+1. **Duodeal:** €5 korting op PDRN haarserum, vanaf 2 stuks, één keer per bestelling.
+2. **Triodeal:** €15 korting op PDRN haarserum, vanaf 3 stuks, één keer per bestelling.
+
+Zet daarna *Theme settings > Pack deals* aan. Doe het in deze volgorde: zonder de kortingen betaalt de klant bij het afrekenen de volle prijs.
