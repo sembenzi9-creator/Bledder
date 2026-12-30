@@ -1,7 +1,7 @@
 {%- liquid
   assign item = section.settings.product
   if item == blank
-    assign item = collections.all.products.first
+    assign item = settings.main_product | default: collections.all.products.first
   endif
 -%}
 <article class="read">
@@ -19,7 +19,7 @@
 </article>
 {% schema %}
 {"name":"Long read","settings":[
-  {"type":"product","id":"product","label":"Product beside the text","info":"Empty: the first product in the store."},
+  {"type":"product","id":"product","label":"Product beside the text","info":"Empty: the main product from Theme settings."},
   {"type":"text","id":"heading","label":"Heading","default":"A story worth reading"},
   {"type":"richtext","id":"text","label":"Introduction"},
   {"type":"image_picker","id":"image","label":"Product photo"},

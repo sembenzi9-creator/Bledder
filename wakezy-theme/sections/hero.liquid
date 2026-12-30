@@ -1,7 +1,7 @@
 {%- liquid
   assign item = section.settings.product
   if item == blank
-    assign item = collections.all.products.first
+    assign item = settings.main_product | default: collections.all.products.first
   endif
   assign pick = item.selected_or_first_available_variant
 -%}
@@ -36,7 +36,7 @@
 </section>
 {% schema %}
 {"name":"Main product banner","settings":[
-  {"type":"product","id":"product","label":"Product","info":"Empty: the first product in the store."},
+  {"type":"product","id":"product","label":"Product","info":"Empty: the main product from Theme settings."},
   {"type":"text","id":"heading","label":"Heading","info":"Empty: the product title.","default":"Cooling scalp serum you comb in"},
   {"type":"richtext","id":"text","label":"Text"},
   {"type":"image_picker","id":"image","label":"Product cut-out","info":"A PNG or WebP with a transparent background looks best."},

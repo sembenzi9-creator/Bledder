@@ -1,6 +1,6 @@
 {%- liquid
   if product == blank
-    assign product = section.settings.product | default: collections.all.products.first
+    assign product = section.settings.product | default: settings.main_product | default: collections.all.products.first
   endif
   assign pick = product.selected_or_first_available_variant
   assign benefits = product.metafields.custom.benefits.value

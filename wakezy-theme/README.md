@@ -20,6 +20,8 @@ The first photo should be the product on a plain white background, square, 2048 
 
 Go to **Online Store > Themes > Customize**. You can pick another main product, change every text and photo, reorder the sections, and change the colors under **Theme settings**.
 
+Choose the product for the home page once, under **Theme settings > Main product**.
+
 The main banner looks best with a cut-out photo (PNG or WebP with a transparent background). It uses the serum cut-out until you choose another one.
 
 ## Metafields the theme reads

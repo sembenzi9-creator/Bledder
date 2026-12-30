@@ -1,7 +1,7 @@
 {%- liquid
   assign item = section.settings.product
   if item == blank
-    assign item = collections.all.products.first
+    assign item = settings.main_product | default: collections.all.products.first
   endif
   assign steps = item.metafields.custom.how_to_use.value
   assign pics = item.metafields.custom.how_to_use_images.value
@@ -40,7 +40,7 @@
 </section>
 {% schema %}
 {"name":"Full-screen story","settings":[
-  {"type":"product","id":"product","label":"Product","info":"Empty: the first product in the store."},
+  {"type":"product","id":"product","label":"Product","info":"Empty: the main product from Theme settings."},
   {"type":"text","id":"heading","label":"First heading","info":"Empty: the product title."},
   {"type":"richtext","id":"text","label":"First text"},
   {"type":"image_picker","id":"image","label":"Product cut-out"},

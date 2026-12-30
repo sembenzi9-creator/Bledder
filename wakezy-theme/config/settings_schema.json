@@ -1,20 +1,103 @@
 [
-  {"name":"theme_info","theme_name":"Wakezy","theme_version":"1.0.0","theme_author":"Wakezy","theme_documentation_url":"https://help.shopify.com","theme_support_url":"https://help.shopify.com"},
-  {"name":"Colors","settings":[
-    {"type":"color","id":"color_field","label":"Main color","info":"The large color area on the home page.","default":"#dff04f"},
-    {"type":"color","id":"color_ink","label":"Text and buttons","default":"#0f2e2d"},
-    {"type":"color","id":"color_paper","label":"Page background","default":"#ffffff"},
-    {"type":"color","id":"color_support","label":"Second color","default":"#62cbc5"},
-    {"type":"color","id":"color_foil","label":"Image background","default":"#eceeef"}
-  ]},
-  {"name":"Brand","settings":[
-    {"type":"image_picker","id":"logo","label":"Logo","info":"Leave empty to show the store name."},
-    {"type":"range","id":"logo_width","label":"Logo width","min":60,"max":240,"step":10,"unit":"px","default":120},
-    {"type":"image_picker","id":"favicon","label":"Browser tab icon"}
-  ]},
-  {"name":"Social media","settings":[
-    {"type":"url","id":"social_instagram","label":"Instagram"},
-    {"type":"url","id":"social_tiktok","label":"TikTok"},
-    {"type":"url","id":"social_facebook","label":"Facebook"}
-  ]}
+  {
+    "name": "theme_info",
+    "theme_name": "Wakezy",
+    "theme_version": "1.0.0",
+    "theme_author": "Wakezy",
+    "theme_documentation_url": "https://help.shopify.com",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "Main product",
+    "settings": [
+      {
+        "type": "product",
+        "id": "main_product",
+        "label": "Main product",
+        "info": "The product on the home page. Empty: the first product in the store."
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_field",
+        "label": "Main color",
+        "info": "The large color area on the home page.",
+        "default": "#dff04f"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Text and buttons",
+        "default": "#0f2e2d"
+      },
+      {
+        "type": "color",
+        "id": "color_paper",
+        "label": "Page background",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "color_support",
+        "label": "Second color",
+        "default": "#62cbc5"
+      },
+      {
+        "type": "color",
+        "id": "color_foil",
+        "label": "Image background",
+        "default": "#eceeef"
+      }
+    ]
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo",
+        "info": "Leave empty to show the store name."
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Logo width",
+        "min": 60,
+        "max": 240,
+        "step": 10,
+        "unit": "px",
+        "default": 120
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Browser tab icon"
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "social_tiktok",
+        "label": "TikTok"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook"
+      }
+    ]
+  }
 ]

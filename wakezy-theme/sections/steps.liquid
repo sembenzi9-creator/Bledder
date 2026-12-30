@@ -4,7 +4,7 @@
     assign item = product
   endif
   if item == blank and template.name == 'index'
-    assign item = collections.all.products.first
+    assign item = settings.main_product | default: collections.all.products.first
   endif
   assign steps = item.metafields.custom.how_to_use.value
   assign pics = item.metafields.custom.how_to_use_images.value

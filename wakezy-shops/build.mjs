@@ -12,7 +12,7 @@ for (const d of designs) {
   const write = (f, s) => fs.writeFileSync(path.join(t, f), typeof s === 'string' ? s : JSON.stringify(s, null, 2));
   const schema = JSON.parse(fs.readFileSync(path.join(t, 'config/settings_schema.json'), 'utf8')); schema[0].theme_name = `Wakezy ${d.name}`;
   if (!d.core) {
-    for (const s of schema[1].settings) s.default = d.colors[s.id.replace('color_', '')];
+    for (const s of schema.find((g) => g.name === 'Colors').settings) s.default = d.colors[s.id.replace('color_', '')];
     write('config/settings_data.json', { current: { ...Object.fromEntries(Object.entries(d.colors).map(([k, c]) => ['color_' + k, c])), logo_width: 120 } });
     fs.readdirSync(path.join(t, 'assets')).filter((f) => f.startsWith('barlow')).forEach((f) => fs.rmSync(path.join(t, 'assets', f)));
     const face = d.fonts.map((f) => { fs.copyFileSync(path.join(here, 'fonts', `${f.file}-normal.woff2`), path.join(t, 'assets', `${f.file}.woff2`)); return `@font-face{font-family:"${f.family}";font-weight:${f.weight};${f.stretch ? `font-stretch:${f.stretch};` : ''}font-display:swap;src:url({{ '${f.file}.woff2' | asset_url }}) format("woff2")}`; });
