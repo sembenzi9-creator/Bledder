@@ -10,11 +10,12 @@
   assign pics = item.metafields.custom.how_to_use_images.value
 -%}
 {%- if steps.size > 0 -%}
-  <section class="steps">
+  <section class="steps{% unless section.settings.photos %} steps-text{% endunless %}">
     <h2>{{ section.settings.heading }}</h2>
     <ol style="--n:{{ steps.size }}">
       {%- for step in steps -%}
-        {%- assign pic = pics[forloop.index0] -%}
+        {%- assign pic = nil -%}
+        {%- if section.settings.photos -%}{%- assign pic = pics[forloop.index0] -%}{%- endif -%}
         <li{% unless pic %} class="plain"{% endunless %}>
           {%- if pic -%}<div class="step-pic">{{ pic | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '360,560,800,1000', sizes: '(min-width: 800px) 33vw, 100vw', alt: '' }}</div>{%- endif -%}
           <p><b>{{ forloop.index }}</b> <span>{{ step }}</span></p>
@@ -27,6 +28,7 @@
 {"name":"How to use","settings":[
   {"type":"paragraph","content":"Shows the How to use steps you fill in on a product. Hidden when a product has none."},
   {"type":"product","id":"product","label":"Product","info":"Empty: the product on the page."},
-  {"type":"text","id":"heading","label":"Heading","default":"How to use"}
+  {"type":"text","id":"heading","label":"Heading","default":"How to use"},
+  {"type":"checkbox","id":"photos","label":"Show photos","default":true}
 ],"presets":[{"name":"How to use"}]}
 {% endschema %}

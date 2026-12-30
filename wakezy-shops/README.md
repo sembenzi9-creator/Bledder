@@ -46,3 +46,4 @@ node wakezy-shops/build.mjs
 - `pakket-product/` has the product photos and the Dutch text for Shopify.
 - People and ingredients turn black and white in the browser, so any photo you add later matches. The accent is `#7eb7aa`, the real color of the cap.
 - Names: the shop is **Maison PDRN** and the product is **PDRN haarserum**, the same name as on the tube. The shop name sits in *Theme settings > Brand > Shop name*.
+- The steps show without photos and low on the home page (*Show photos* in the section switches them back on). The product page keeps the photos, below the ingredients.
